@@ -5847,6 +5847,17 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@types/hoist-non-react-statics@npm:*":
+  version: 3.3.7
+  resolution: "@types/hoist-non-react-statics@npm:3.3.7"
+  dependencies:
+    hoist-non-react-statics: "npm:^3.3.0"
+  peerDependencies:
+    "@types/react": "*"
+  checksum: 10c0/ed8f4e88338f7d021d0f956adf6089d2a12b2e254a03c05292324f2e986d2376eb9efdb8a4f04596823e8fca88c9d06361d20dab4a2a00dc935fb36ac911de55
+  languageName: node
+  linkType: hard
+
 "@types/json-schema@npm:^7.0.15":
   version: 7.0.15
   resolution: "@types/json-schema@npm:7.0.15"
@@ -5956,6 +5967,17 @@ __metadata:
   version: 13.0.6
   resolution: "@types/speakingurl@npm:13.0.6"
   checksum: 10c0/94f1035f53547c14583cdf5e1d262b3538d871d64d31016855ff1835a269d57b3c0c413475460a3224dece47369c435a36f2b15ca8fa93b4ab0ca446bcf6e29a
+  languageName: node
+  linkType: hard
+
+"@types/styled-components@npm:^5.1.36":
+  version: 5.1.36
+  resolution: "@types/styled-components@npm:5.1.36"
+  dependencies:
+    "@types/hoist-non-react-statics": "npm:*"
+    "@types/react": "npm:*"
+    csstype: "npm:^3.2.2"
+  checksum: 10c0/bbbf65e22a852a5bc3e1839aa591372febe084e33b8d4f44712f790e0675df9f5a327c6c6a262bbf5fd08032afe2ac9b265de92c72efca0bfa5dea09d7127c28
   languageName: node
   linkType: hard
 
@@ -9858,7 +9880,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"hoist-non-react-statics@npm:^3.3.2":
+"hoist-non-react-statics@npm:^3.3.0, hoist-non-react-statics@npm:^3.3.2":
   version: 3.3.2
   resolution: "hoist-non-react-statics@npm:3.3.2"
   dependencies:
@@ -11491,6 +11513,7 @@ __metadata:
     "@types/pg": "npm:^8.16.0"
     "@types/react": "npm:^19"
     "@types/react-dom": "npm:^19"
+    "@types/styled-components": "npm:^5.1.36"
     ai: "npm:^6.0.59"
     class-variance-authority: "npm:^0.7.1"
     clsx: "npm:^2.1.1"
@@ -11508,7 +11531,7 @@ __metadata:
     react-dom: "npm:^19"
     sanity: "npm:^4.22.0"
     serwist: "npm:^9.5.0"
-    styled-components: "npm:^6.1"
+    styled-components: "npm:^6.3.8"
     tailwind-merge: "npm:^3.4.0"
     tailwindcss: "npm:^4"
     tailwindcss-animate: "npm:^1.0.7"
@@ -14802,7 +14825,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"styled-components@npm:^6.1":
+"styled-components@npm:^6.3.8":
   version: 6.3.8
   resolution: "styled-components@npm:6.3.8"
   dependencies:
