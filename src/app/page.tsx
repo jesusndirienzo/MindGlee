@@ -2,6 +2,7 @@ import { createClient } from '@/utils/supabase/server'
 import { cookies } from 'next/headers'
 import { signOut } from './login/actions'
 import { Button } from '@/components/ui/button'
+import { NavBar } from '@/components/layout/navbar'
 
 export default async function Home() {
   const cookieStore = await cookies()
@@ -10,7 +11,7 @@ export default async function Home() {
   const { data: { user } } = await supabase.auth.getUser()
 
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center p-24">
+      <><NavBar /><main className="flex min-h-screen flex-col items-center justify-center p-24">
       <div className="z-10 max-w-5xl w-full items-center justify-between font-mono text-sm flex flex-col gap-4">
         <h1 className="text-4xl font-bold">MindGlee</h1>
         {user ? (
@@ -29,6 +30,6 @@ export default async function Home() {
           </div>
         )}
       </div>
-    </main>
+    </main></>
   )
 }
