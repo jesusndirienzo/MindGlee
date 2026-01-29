@@ -32,14 +32,6 @@ export function NavBar() {
             </div>
           </SheetContent>
         </Sheet>
-
-        {/* Desktop menu */}
-        {/* <div className=" gap-6">
-          <Link href="/" className="hover:underline">Home</Link>
-          <Link href="/profile" className="hover:underline">Profile</Link>
-          <Link href="/journey" className="hover:underline">Journey</Link>
-          <Link href="/settings" className="hover:underline">Settings</Link>
-        </div> */}
       </div>
     </nav>
   )
