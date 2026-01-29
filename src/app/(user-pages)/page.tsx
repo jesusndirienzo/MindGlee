@@ -1,6 +1,6 @@
 import { createClient } from '@/utils/supabase/server'
 import { cookies } from 'next/headers'
-import { signOut } from './login/actions'
+import { signOut } from '../login/actions'
 import { Button } from '@/components/ui/button'
 import { NavBar } from '@/components/layout/navbar'
 
