@@ -3,7 +3,7 @@
 import { useState } from "react"
 import { BackButton } from "@/components/back-button/back-button"
 import { DimensionCard } from "@/components/dimension-card/dimension-card"
-import { Button } from "@/components/ui/button"
+import { NavButton } from "@/components/navigation-button/navigation-button"
 import { dimensions } from "@/utils/mock-dimensions"
 
 export default function DimensionSelectPage() {
@@ -34,7 +34,7 @@ export default function DimensionSelectPage() {
         </p>
 
         <div className="w-full space-y-4">
-          {dimensions.map((dim) => (
+          {dimensions.map((dim: any) => (
             <DimensionCard
               key={dim.id}
               name={dim.name}
@@ -49,13 +49,12 @@ export default function DimensionSelectPage() {
       </main>
 
       <footer className=" max-w-md mt-10 pb-10">
-        <Button
-          onClick={handleContinue}
-          disabled={selectedIds.length === 0}
-          className="w-full rounded-full py-7 text-xl font-bold bg-black text-white hover:bg-gray-800 disabled:bg-gray-200 disabled:text-gray-500 hover:scale-105 transition-all"
+        <NavButton
+        onClick={handleContinue}
+        disabled={selectedIds.length === 0}
         >
-          Begin your journey
-        </Button>
+            Begin your journey
+        </NavButton>
       </footer>
     </div>
   )
