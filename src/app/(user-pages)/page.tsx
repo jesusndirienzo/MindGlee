@@ -10,7 +10,7 @@ export default async function Home() {
   const { data: { user } } = await supabase.auth.getUser()
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-6 pt-12">
       <h1 className="text-4xl font-bold">MindGlee</h1>
       {user ? (
         <div className="flex flex-col gap-4">
