@@ -8,7 +8,6 @@ interface DimensionCardProps {
   name: string
   description: string
   icon: LucideIcon
-  color: string
   isSelected: boolean
   onSelect: () => void
 }
@@ -17,7 +16,6 @@ export function DimensionCard({
   name,
   description,
   icon: Icon,
-  color,
   isSelected,
   onSelect,
 }: DimensionCardProps) {
@@ -26,12 +24,11 @@ export function DimensionCard({
       onClick={onSelect}
       className={cn(
         "relative cursor-pointer transition-all duration-200 p-4 flex items-center gap-4 border-2 rounded-[28px] hover:scale-105",
-        color,
-        isSelected ? "border-black" : "border-transparent"
+        isSelected ? "border-black bg-gray-50" : "border-gray-100 bg-white"
       )}
     >
-      <div className="p-3 bg-white rounded-2xl shadow-sm">
-        <Icon className="h-6 w-6 text-gray-800" />
+      <div className="p-3 bg-white rounded-2xl shadow-sm border border-gray-100">
+        <Icon className="h-6 w-6 text-black" />
       </div>
       
       <div className="flex flex-col flex-1">

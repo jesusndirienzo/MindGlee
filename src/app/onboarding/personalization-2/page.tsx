@@ -27,7 +27,7 @@ export default function DimensionSelectPage() {
       </header>
 
       <main className="w-full max-w-md flex-1 flex flex-col">
-        <h1 className="text-3xl font-bold mb-4 text-center">Personalize your journey</h1>
+        <h1 className="text-3xl font-bold mb-4 text-center text-black">Personalize your journey</h1>
         <p className="text-gray-500 mb-10 text-center text-base">
           Choose what feels most helpful for you right now <br />
           You can always change them later
@@ -40,7 +40,6 @@ export default function DimensionSelectPage() {
               name={dim.name}
               description={dim.description}
               icon={dim.icon}
-              color={dim.color}
               isSelected={selectedIds.includes(dim.id)}
               onSelect={() => toggleDimension(dim.id)}
             />
@@ -50,10 +49,10 @@ export default function DimensionSelectPage() {
 
       <footer className=" w-full max-w-md mt-10 pb-10">
         <NavButton
-        onClick={handleContinue}
-        disabled={selectedIds.length === 0}
+          onClick={handleContinue}
+          disabled={selectedIds.length === 0}
         >
-            Begin your journey
+          Begin your journey
         </NavButton>
       </footer>
     </div>
