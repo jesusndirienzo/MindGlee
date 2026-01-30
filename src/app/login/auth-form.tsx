@@ -26,10 +26,47 @@ export default function AuthForm() {
   return (
     <Auth
       supabaseClient={supabase}
-      appearance={{ theme: ThemeSupa }}
-      theme="dark"
+      appearance={{
+        theme: ThemeSupa,
+        variables: {
+          default: {
+            colors: {
+              brand: 'transparent',
+              brandAccent: 'transparent',
+              inputText: 'inherit',
+              inputBackground: 'transparent',
+              inputBorder: '#e4e4e7', // zinc-200
+              inputBorderFocus: '#a1a1aa', // zinc-400
+              inputBorderHover: '#d4d4d8', // zinc-300
+            },
+            space: {
+              buttonPadding: '12px 16px',
+              inputPadding: '12px 16px',
+            },
+            radii: {
+              borderRadiusButton: '9999px', // Pill shape for mobile friendliness
+              inputBorderRadius: '12px',
+            },
+            fontSizes: {
+              baseInputSize: '16px', // Prevents zoom on mobile
+            },
+          },
+        },
+        className: {
+          button:
+            'bg-[linear-gradient(270deg,#ff85a1,#9b67ff,#ff85a1)] bg-[length:200%_200%] [animation:flow_6s_ease_infinite] !text-white border-0 font-medium hover:opacity-90 transition-opacity shadow-lg shadow-pink-200/20',
+          input:
+            'bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 focus:ring-2 focus:ring-zinc-200 dark:focus:ring-zinc-800 transition-all',
+          container: 'gap-4',
+          divider: 'bg-zinc-200 dark:bg-zinc-800',
+          label: 'text-zinc-600 dark:text-zinc-400 font-medium',
+          anchor:
+            'text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-300 transition-colors underline-offset-4',
+        },
+      }}
+      theme='default' // Using default light theme base, styled to be minimal
       providers={['google']}
-      redirectTo="http://localhost:3000/auth/callback"
+      redirectTo='http://localhost:3000/auth/callback'
     />
   )
 }
