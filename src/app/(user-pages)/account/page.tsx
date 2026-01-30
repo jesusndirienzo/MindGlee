@@ -1,11 +1,11 @@
-import FooterNavbar from "@/components/layout/footerNavbar"
+import { ChangeAccountInfo } from "@/components/ChangeAccountInfo"
 
 
 export default function Account() {
   return (
     <div>
-      <h1>Testing account page loads....</h1>
-      <FooterNavbar />
+      <h1>Your account</h1>
+      <ChangeAccountInfo />
     </div>
   )
 }
