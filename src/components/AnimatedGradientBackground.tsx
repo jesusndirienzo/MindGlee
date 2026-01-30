@@ -14,7 +14,8 @@ export default function AnimatedGradientBackground({
 }: AnimatedGradientBackgroundProps) {
   return (
     <div className={className}>
-      <div className="absolute inset-0 -z-10 flex items-center justify-center">
+      {/* Background fixo que cobre toda a viewport */}
+      <div className="fixed inset-0 -z-10">
         <MeshGradient
           speed={0.3}
           distortion={0.5}
@@ -29,10 +30,8 @@ export default function AnimatedGradientBackground({
             "#F9D0B7",
           ]}
           style={{
-            borderRadius: "0px",
-            height: "1000px",
-            rotate: "0deg",
-            width: "2000px",
+            height: "100vh",
+            width: "100vw",
           }}
         />
       </div>
