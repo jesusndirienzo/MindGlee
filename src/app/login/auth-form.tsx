@@ -54,7 +54,7 @@ export default function AuthForm() {
         },
         className: {
           button:
-            'bg-[linear-gradient(270deg,#ff85a1,#9b67ff,#ff85a1)] bg-[length:200%_200%] [animation:flow_6s_ease_infinite] !text-white border-0 font-medium hover:opacity-90 transition-opacity shadow-lg shadow-pink-200/20',
+            'bg-[linear-gradient(270deg,#F2A7B5,#D99CD5,#A496D9,#82A8D9,#BDDEF2,#F9D0B7)] bg-[length:200%_200%] animate-flow !text-white border-0 font-medium hover:opacity-90 transition-opacity shadow-lg shadow-pink-200/50',
           input:
             'bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 focus:ring-2 focus:ring-zinc-200 dark:focus:ring-zinc-800 transition-all',
           container: 'gap-4',

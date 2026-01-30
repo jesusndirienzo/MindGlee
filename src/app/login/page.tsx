@@ -5,19 +5,11 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
-import AuthForm from './auth-form-wrapper'
+import AuthFormWrapper from './auth-form-wrapper'
 
 export default function LoginPage() {
   return (
     <div className="flex flex-col items-center justify-center min-h-[100dvh] bg-white dark:bg-zinc-950 px-6 sm:px-0">
-      <style>{`
-        @keyframes flow {
-          0% { background-position: 0% 50%; }
-          50% { background-position: 100% 50%; }
-          100% { background-position: 0% 50%; }
-        }
-      `}</style>
-      
       <div className="w-full max-w-[350px] space-y-6">
         <div className="flex flex-col space-y-2 text-center">
           <h1 className="text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">MindGlee</h1>
@@ -34,7 +26,7 @@ export default function LoginPage() {
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <AuthForm />
+            <AuthFormWrapper />
           </CardContent>
         </Card>
         
