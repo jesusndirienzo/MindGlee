@@ -10,6 +10,7 @@ import {
   Sheet,
   SheetContent,
   SheetTrigger,
+  SheetTitle,
 } from "@/components/ui/sheet"
 
 export function NavBar() {
@@ -28,7 +29,7 @@ export function NavBar() {
             </SheetTrigger>
             <SheetContent side="right" className="w-[400px] pt-34 flex flex-col">
               <div className="flex-1">
-                <h1 className="text-2xl font-bold mb-8 text-center">Settings</h1>
+                <SheetTitle className="text-2xl font-bold mb-8 text-center">Settings</SheetTitle>
                 <div className="flex flex-col gap-8 items-center">
                   <Link href="/dimensions" onClick={() => setOpen(false)} className={pathname === "/dimensions" ? "text-lg font-bold" : "text-lg"}>Your Dimensions</Link>
                   <Link href="/account" onClick={() => setOpen(false)} className={pathname === "/account" ? "text-lg font-bold" : "text-lg"}>Account</Link>
