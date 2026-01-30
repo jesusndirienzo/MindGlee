@@ -17,10 +17,10 @@ export function NavBar() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname()
   return (
-    <nav className="border-b">
+    <nav className="border-b hidden sm:block">
       <div className="container mx-auto px-4 py-3 flex justify-end items-center">
         {/* Desktop Sheet menu - hidden on mobile */}
-        <div className="hidden sm:block">
+        <div>
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
               <button>
