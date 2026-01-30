@@ -4,17 +4,30 @@ import Link from "next/link"
 
 export default function FooterNavbar() {
   return(
-    <div className="fixed bottom-0 left-0 w-full sm:hidden bg-background border-t z-50">
-      <div className="flex justify-around items-center py-7 px-6 relative">
-        <Link href="/journey" className="flex flex-col items-center gap-1">
-          <ChartNoAxesColumnIncreasing size={40} strokeWidth={1} />
-        </Link>
-        <Link href="/quick-relief" className="absolute left-1/2 -translate-x-1/2 -top-10 flex items-center justify-center bg-background rounded-full p-3 border">
-          <Circle size={50} strokeWidth={0.5} />
-        </Link>
-        <Link href="/settings" className="flex flex-col items-center gap-1">
-          <Settings size={40} strokeWidth={1} />
-        </Link>
+    <div className="fixed bottom-0 left-0 w-full sm:hidden bg-background z-50">
+      <div className="relative">
+        {/* Separator line positioned to intersect circle center */}
+        <Separator className="absolute top-[40px] w-full" />
+        
+        <div className="flex justify-around items-end py-12 px-6 relative">
+          <Link href="/journey" className="flex flex-col items-center gap-1">
+            <ChartNoAxesColumnIncreasing size={40} strokeWidth={1} />
+            <span className="text-xs">Journey</span>
+          </Link>
+          
+          {/* Center circle button positioned on separator */}
+          <div className="flex flex-col items-center gap-1">
+            <Link href="/quick-relief" className="flex items-center justify-center bg-background rounded-full -mt-[65px]">
+              <Circle size={90} strokeWidth={0.25} />
+            </Link>
+            <span className="text-xs">Quick Relief</span>
+          </div>
+          
+          <Link href="/settings" className="flex flex-col items-center gap-1">
+            <Settings size={40} strokeWidth={1} />
+            <span className="text-xs">Settings</span>
+          </Link>
+        </div>
       </div>
     </div>
   )
