@@ -48,7 +48,7 @@ export default function DimensionSelectPage() {
         </div>
       </main>
 
-      <footer className=" max-w-md mt-10 pb-10">
+      <footer className=" w-full max-w-md mt-10 pb-10">
         <NavButton
         onClick={handleContinue}
         disabled={selectedIds.length === 0}
