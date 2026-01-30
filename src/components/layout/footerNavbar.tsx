@@ -1,4 +1,4 @@
-import { Circle, Settings, ChartNoAxesColumnIncreasing } from "lucide-react"
+import { Circle, Settings, ChartNoAxesColumnIncreasing, CircleUserRound } from "lucide-react"
 import { Separator } from "@/components/ui/separator"
 import Link from "next/link"
 
@@ -10,7 +10,7 @@ export default function FooterNavbar() {
         <Separator className="absolute top-[40px] w-full" />
         
         <div className="flex justify-around items-end py-12 px-6 relative">
-          <Link href="/journey" className="flex flex-col items-center gap-1 mt-4">
+          <Link href="/your-journey" className="flex flex-col items-center gap-1 mt-4">
             <ChartNoAxesColumnIncreasing size={30} strokeWidth={1} />
             <span className="text-xs">Journey</span>
           </Link>

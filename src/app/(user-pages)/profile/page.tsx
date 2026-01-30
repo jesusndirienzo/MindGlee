@@ -1,9 +1,9 @@
 import FooterNavbar from "@/components/layout/footerNavbar"
 
-export default function Journey() {
+export default function Profile() {
     return(
         <div>
-        <div>Display journey page</div>
+        <h1 className="text-3xl font-bold">Display profile page</h1>
         <FooterNavbar />
         </div>
     )
