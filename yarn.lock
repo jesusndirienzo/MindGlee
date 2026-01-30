@@ -3759,6 +3759,31 @@ __metadata:
   languageName: node
   linkType: hard
 
+<<<<<<< HEAD
+=======
+"@paper-design/shaders-react@npm:^0.0.71":
+  version: 0.0.71
+  resolution: "@paper-design/shaders-react@npm:0.0.71"
+  dependencies:
+    "@paper-design/shaders": "npm:0.0.71"
+  peerDependencies:
+    "@types/react": ^18 || ^19
+    react: ^18 || ^19
+  peerDependenciesMeta:
+    "@types/react":
+      optional: true
+  checksum: 10c0/4a8fd00e6dd33070ed44088d811df3417f9d8cec98e959f0d34b723194f408cd49debb99e0ecf5db3d82e421baa12dae10aef050642f01e4ea79a439d9555073
+  languageName: node
+  linkType: hard
+
+"@paper-design/shaders@npm:0.0.71":
+  version: 0.0.71
+  resolution: "@paper-design/shaders@npm:0.0.71"
+  checksum: 10c0/29875a2c0cf96db0e75541f7af6cfcc45d241d4df1bbcd375a2408261ecd1bea5e469d0e157167209b7f771cefd459b1543a83820fd007c8d05f54bd0269d5be
+  languageName: node
+  linkType: hard
+
+>>>>>>> main
 "@pkgjs/parseargs@npm:^0.11.0":
   version: 0.11.0
   resolution: "@pkgjs/parseargs@npm:0.11.0"
@@ -4492,6 +4517,7 @@ __metadata:
   languageName: node
   linkType: hard
 
+<<<<<<< HEAD
 "@radix-ui/react-separator@npm:^1.1.8":
   version: 1.1.8
   resolution: "@radix-ui/react-separator@npm:1.1.8"
@@ -4511,6 +4537,8 @@ __metadata:
   languageName: node
   linkType: hard
 
+=======
+>>>>>>> main
 "@radix-ui/react-slot@npm:1.2.3":
   version: 1.2.3
   resolution: "@radix-ui/react-slot@npm:1.2.3"
@@ -11860,12 +11888,19 @@ __metadata:
   dependencies:
     "@ai-sdk/anthropic": "npm:^3.0.29"
     "@ai-sdk/openai": "npm:^3.0.21"
+<<<<<<< HEAD
+=======
+    "@paper-design/shaders-react": "npm:^0.0.71"
+>>>>>>> main
     "@prisma/adapter-pg": "npm:^7.3.0"
     "@prisma/client": "npm:^7.3.0"
     "@radix-ui/react-checkbox": "npm:^1.3.3"
     "@radix-ui/react-dialog": "npm:^1.1.15"
     "@radix-ui/react-label": "npm:^2.1.8"
+<<<<<<< HEAD
     "@radix-ui/react-separator": "npm:^1.1.8"
+=======
+>>>>>>> main
     "@radix-ui/react-slot": "npm:^1.2.4"
     "@sanity/client": "npm:^7.13.2"
     "@sanity/image-url": "npm:1"
