@@ -11,7 +11,7 @@ model User {
   email       String   @unique
   name        String?
   dateOfBirth DateTime?
-  sex         Sex?
+  gender      Gender?
   location    String?  // Initially static, can store city/country
   createdAt   DateTime @default(now())
 
@@ -35,7 +35,7 @@ model AnxietyLog {
 model JourneyPreference {
   id          String @id @default(uuid())
   userId      String
-  dimensionId String // e.g., "ART", "SPORT" - matches CMS tags
+  dimensionId String // e.g., "ART", "SPORT" - matches CMS id
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
@@ -64,7 +64,7 @@ model JourneyLog {
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
-enum Sex {
+enum Gender {
   MALE
   FEMALE
   OTHER
