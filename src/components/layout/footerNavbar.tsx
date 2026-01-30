@@ -10,21 +10,21 @@ export default function FooterNavbar() {
         <Separator className="absolute top-[40px] w-full" />
         
         <div className="flex justify-around items-end py-12 px-6 relative">
-          <Link href="/journey" className="flex flex-col items-center gap-1">
-            <ChartNoAxesColumnIncreasing size={40} strokeWidth={1} />
+          <Link href="/journey" className="flex flex-col items-center gap-1 mt-4">
+            <ChartNoAxesColumnIncreasing size={30} strokeWidth={1} />
             <span className="text-xs">Journey</span>
           </Link>
           
           {/* Center circle button positioned on separator */}
           <div className="flex flex-col items-center gap-1">
             <Link href="/quick-relief" className="flex items-center justify-center bg-background rounded-full -mt-[65px]">
-              <Circle size={90} strokeWidth={0.25} />
+              <Circle size={100} strokeWidth={0.08} />
             </Link>
             <span className="text-xs">Quick Relief</span>
           </div>
           
-          <Link href="/settings" className="flex flex-col items-center gap-1">
-            <Settings size={40} strokeWidth={1} />
+          <Link href="/settings" className="flex flex-col items-center gap-1 mt-4">
+            <Settings size={30} strokeWidth={1} />
             <span className="text-xs">Settings</span>
           </Link>
         </div>
