@@ -23,7 +23,7 @@ export function DimensionCard({
     <Card
       onClick={onSelect}
       className={cn(
-        "relative cursor-pointer transition-all duration-200 p-4 flex items-center gap-4 border-2 rounded-[28px] hover:scale-105",
+        "relative cursor-pointer transition-all duration-200 p-4 flex items-center gap-4 border-2 rounded-full hover:scale-105",
         isSelected ? "border-black bg-gray-50" : "border-gray-100 bg-white"
       )}
     >

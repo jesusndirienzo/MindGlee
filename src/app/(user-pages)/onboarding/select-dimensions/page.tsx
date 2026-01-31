@@ -3,7 +3,7 @@
 import { useState } from "react"
 import { BackButton } from "@/components/back-button/back-button"
 import { DimensionCard } from "@/components/dimension-card/dimension-card"
-import { NavButton } from "@/components/navigation-button/navigation-button"
+import { Button } from "@/components/ui/button"
 import { dimensions } from "@/utils/mock-dimensions"
 
 export default function DimensionSelectPage() {
@@ -27,10 +27,10 @@ export default function DimensionSelectPage() {
       </header>
 
       <main className="w-full max-w-md flex-1 flex flex-col">
-        <h1 className="text-3xl font-bold mb-4 text-center text-black">Personalize your journey</h1>
+        <h1 className="text-3xl font-bold mb-4 text-center text-black">personalize your journey</h1>
         <p className="text-gray-500 mb-10 text-center text-base">
-          Choose what feels most helpful for you right now <br />
-          You can always change them later
+          choose what feels most helpful for you right now <br />
+          you can always change them later
         </p>
 
         <div className="w-full space-y-4">
@@ -48,12 +48,13 @@ export default function DimensionSelectPage() {
       </main>
 
       <footer className=" w-full max-w-md mt-10 pb-10">
-        <NavButton
-          onClick={handleContinue}
+        <Button 
+          onClick={handleContinue} 
           disabled={selectedIds.length === 0}
+          className="w-full rounded-full bg-black text-white hover:bg-gray-800"
         >
-          Begin your journey
-        </NavButton>
+        begin your journey
+        </Button>
       </footer>
     </div>
   )
