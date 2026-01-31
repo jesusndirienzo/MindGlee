@@ -7,6 +7,23 @@
 @theme {
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+
+  /* Colors of the gradient mesh */
+  --color-brand-blue: #bddef2;
+  --color-brand-dark-blue: #82a8d9;
+  --color-brand-purple: #a496d9;
+  --color-brand-pink: #d99cd5;
+  --color-brand-peach: #f2a7b5;
+  --color-brand-apricot: #f9d0b7;
+  --color-brand-green: #c1d996;
+
+  --animate-flow: flow 6s ease infinite;
+
+  @keyframes flow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
 }
 
 @theme inline {
