@@ -10,9 +10,9 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "border border-black shadow-sm hover:bg-accent hover:text-accent-foreground rounded-2xl ",
+          "border border-black shadow-sm hover:bg-accent hover:text-accent-foreground cursor-pointer rounded-2xl",
         outline:
-          "border border-input text-primary-foreground shadow-sm cursor-pointer hover:border-gray-300 hover:text-gray-300 rounded-2xl",
+          "border border-input text-primary-foreground shadow-sm hover:border-gray-300 hover:text-gray-300 cursor-pointer rounded-2xl",
         SCNdefault:
           "bg-primary text-primary-foreground shadow hover:bg-primary/90",
         destructive:
