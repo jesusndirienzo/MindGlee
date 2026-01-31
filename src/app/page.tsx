@@ -1,13 +1,15 @@
-import { createClient } from '@/utils/supabase/server'
-import { cookies } from 'next/headers'
-import { signOut } from './login/actions'
-import { Button } from '@/components/ui/button'
+import { createClient } from "@/utils/supabase/server";
+import { cookies } from "next/headers";
+import { signOut } from "./login/actions";
+import { Button } from "@/components/ui/button";
 
 export default async function Home() {
-  const cookieStore = await cookies()
-  const supabase = createClient(cookieStore)
+  const cookieStore = await cookies();
+  const supabase = createClient(cookieStore);
 
-  const { data: { user } } = await supabase.auth.getUser()
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
 
   return (
     <main className="flex min-h-screen flex-col items-center justify-center p-24">
@@ -15,9 +17,14 @@ export default async function Home() {
         <h1 className="text-4xl font-bold">MindGlee</h1>
         {user ? (
           <div className="flex flex-col items-center gap-4">
-            <p>Logged in as: <span className="font-bold">{user.email}</span></p>
+            <p>
+              Logged in as: <span className="font-bold">{user.email}</span>
+            </p>
+
             <form>
-              <Button formAction={signOut} variant="outline">Sign out</Button>
+              <Button formAction={signOut} variant="outline">
+                Sign out
+              </Button>
             </form>
           </div>
         ) : (
@@ -30,5 +37,5 @@ export default async function Home() {
         )}
       </div>
     </main>
-  )
+  );
 }
