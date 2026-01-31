@@ -30,7 +30,7 @@ export default async function Home() {
           <div className="flex flex-col gap-4">
             <p>You are not logged in.</p>
             <a href="/login">
-              <Button>Log in</Button>
+              <Button variant="outline">Log in</Button>
             </a>
           </div>
         )}
