@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useRef, useEffect } from "react";
-import { NextButton } from "./NextButton";
+import { NextButton } from "../NextButton";
 import type { MoodSelectorProps, Position } from "./types";
 import { getMood, getColor, getPosition } from "./helpers";
 
@@ -116,7 +116,7 @@ export default function MoodSelector({
         </div>
 
         {/* Debug information (optional) */}
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 text-white/50 text-xs text-center">
+        {/* <div className="absolute bottom-8 left-1/2 -translate-x-1/2 text-white/50 text-xs text-center">
           <div>
             Position: ({Math.round(pos.x)}, {Math.round(pos.y)})
           </div>
@@ -128,7 +128,7 @@ export default function MoodSelector({
             />
             <span>{bg}</span>
           </div>
-        </div>
+        </div> */}
       </div>
     </div>
   );
