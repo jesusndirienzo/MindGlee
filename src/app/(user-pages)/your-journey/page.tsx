@@ -1,11 +1,9 @@
-import FooterNavbar from "@/components/layout/footerNavbar"
+import YourJourney from "@/components/YourJourney";
 
-export default function Journey() {
-        return(
-            <div>
-            <h1 className="text-3xl font-bold">Display journey page</h1>
-            <FooterNavbar />
-            </div>
-        )
-
+export default function YourJourneyPage() {
+  return (
+    <div>
+      <YourJourney></YourJourney>
+    </div>
+  );
 }
