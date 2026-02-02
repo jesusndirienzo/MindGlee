@@ -1,6 +1,6 @@
 "use client";
 
-import MoodSelector from "@/components/MoodSelector";
+import MoodSelector from "@/components/mood-selector/MoodSelector";
 
 export default function MoodPage() {
   return <MoodSelector />;

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useRef, useEffect, useCallback } from "react";
+import { NextButton } from "./NextButton";
 
 // ============= TYPES =============
 
@@ -178,9 +179,8 @@ const MoodSelector: React.FC<MoodSelectorProps> = ({
 
       {/* Content */}
       <div className="relative z-10 flex flex-col items-center justify-start w-full h-full">
-        {/* Título */}
         <div className="text-center mb-8 px-4">
-          <h1 className="text-white text-lg mb-2 font-light tracking-wide">
+          <h1 className="text-white text-2xl mb-2 font-light tracking-wide">
             how are you feeling right now?
           </h1>
           <p className="text-white/70 text-sm font-light">slide the handle</p>
@@ -189,35 +189,36 @@ const MoodSelector: React.FC<MoodSelectorProps> = ({
         {/* Interactive area */}
         <div
           ref={containerRef}
-          className="relative w-full max-w-md h-96 cursor-move select-none"
+          className="relative w-full max-w-md h-120 cursor-move select-none touch-none mt-10"
           onMouseDown={handleMouseDown}
           onTouchStart={handleTouchStart}
+          style={{ touchAction: "none" }}
         >
           {/* Guide lines */}
           <div className="absolute inset-0">
             {/* Vertical line */}
-            <div className="absolute left-1/2 top-0 bottom-0 w-px bg-white/20" />
+            <div className="absolute left-1/2 top-0 bottom-0 w-px bg-white" />
             {/* Horizontal line */}
-            <div className="absolute top-1/2 left-0 right-0 h-px bg-white/20" />
+            <div className="absolute top-1/2 left-0 right-0 h-px bg-white" />
           </div>
 
           {/* Labels */}
-          <div className="absolute top-4 left-1/2 -translate-x-1/2 text-white/50 text-xs font-light">
+          <div className="absolute left-1/2 -translate-x-1/2 -translate-y-5 text-white text-xs">
             anxious
           </div>
-          <div className="absolute bottom-4 left-1/2 -translate-x-1/2 text-white/50 text-xs font-light">
+          <div className="absolute top-122 left-1/2 -translate-x-1/2 text-white text-xs">
             calm
           </div>
-          <div className="absolute left-4 top-1/2 -translate-y-1/2 text-white/50 text-xs font-light">
+          <div className="absolute top-1/2 -translate-y-5 text-white text-xs">
             stressed
           </div>
-          <div className="absolute right-4 top-1/2 -translate-y-1/2 text-white/50 text-xs font-light">
+          <div className="absolute right-1 top-1/2 -translate-y-5 text-white text-xs">
             fine
           </div>
 
           {/* Dragable circle */}
           <div
-            className={`absolute w-12 h-12 rounded-full bg-white shadow-lg transition-transform ${
+            className={`absolute w-7 h-7 rounded-full bg-white shadow-lg transition-transform ${
               isDragging ? "scale-110" : "scale-100"
             }`}
             style={{
@@ -226,14 +227,15 @@ const MoodSelector: React.FC<MoodSelectorProps> = ({
               transform: "translate(-50%, -50%)",
               cursor: isDragging ? "grabbing" : "grab",
             }}
-          >
-            {/* Glow effect on the circle */}
-            <div className="absolute inset-0 rounded-full bg-gradient-to-br from-white/40 to-transparent" />
-          </div>
+          ></div>
+        </div>
+
+        <div className="fixed bottom-8 right-8 z-20">
+          <NextButton />
         </div>
 
         {/* Debug information (optional) */}
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 text-white/50 text-xs text-center">
+        {/* <div className="absolute bottom-8 left-1/2 -translate-x-1/2 text-white/50 text-xs text-center">
           <div>
             Posição: ({Math.round(position.x)}, {Math.round(position.y)})
           </div>
@@ -245,7 +247,7 @@ const MoodSelector: React.FC<MoodSelectorProps> = ({
             />
             <span>{backgroundColor}</span>
           </div>
-        </div>
+        </div> */}
       </div>
     </div>
   );
