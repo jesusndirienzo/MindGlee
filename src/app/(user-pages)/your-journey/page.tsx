@@ -1,5 +1,5 @@
 import FooterNavbar from "@/components/layout/footerNavbar";
-import { MoodTrigger } from "@/components/mood-selector/MoodTrigger";
+import { MoodTrigger } from "@/components/MoodTrigger";
 
 export default function Journey() {
   return (

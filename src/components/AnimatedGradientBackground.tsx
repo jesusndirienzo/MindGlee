@@ -14,7 +14,6 @@ export default function AnimatedGradientBackground({
 }: AnimatedGradientBackgroundProps) {
   return (
     <div className={className}>
-      {/* Background fixo que cobre toda a viewport */}
       <div className="fixed inset-0 -z-10">
         <MeshGradient
           speed={0.3}

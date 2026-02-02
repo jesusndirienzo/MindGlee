@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useRef, useEffect } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { NextButton } from "../NextButton";
 import type { MoodSelectorProps, Position } from "./types";
 import { getMood, getColor, getPosition } from "./helpers";
@@ -9,52 +9,40 @@ export default function MoodSelector({
   onColorChange,
   onNext,
 }: MoodSelectorProps) {
-  const ref = useRef<HTMLDivElement>(null);
+  const areaRef = useRef<HTMLDivElement>(null);
+  const draggingRef = useRef(false);
+
   const [pos, setPos] = useState<Position>({ x: 50, y: 50 });
-  const [dragging, setDragging] = useState(false);
+  const [isDragging, setIsDragging] = useState(false);
+
+  const bg = useMemo(() => getColor(pos.x, pos.y), [pos.x, pos.y]);
 
   useEffect(() => {
-    const color = getColor(pos.x, pos.y);
-    onColorChange?.({ ...pos, color, mood: getMood(pos.x, pos.y) });
-  }, [pos.x, pos.y, onColorChange]);
+    onColorChange?.({ ...pos, color: bg, mood: getMood(pos.x, pos.y) });
+  }, [pos, bg, onColorChange]);
 
-  useEffect(() => {
-    if (!dragging || !ref.current) return;
-
-    const move = (e: MouseEvent | TouchEvent) => {
-      const [x, y] =
-        "touches" in e
-          ? [e.touches[0].clientX, e.touches[0].clientY]
-          : [e.clientX, e.clientY];
-      setPos(getPosition(x, y, ref.current!.getBoundingClientRect()));
-    };
-
-    const stop = () => setDragging(false);
-
-    window.addEventListener("mousemove", move);
-    window.addEventListener("touchmove", move);
-    window.addEventListener("mouseup", stop);
-    window.addEventListener("touchend", stop);
-
-    return () => {
-      window.removeEventListener("mousemove", move);
-      window.removeEventListener("touchmove", move);
-      window.removeEventListener("mouseup", stop);
-      window.removeEventListener("touchend", stop);
-    };
-  }, [dragging]);
-
-  const start = (e: React.MouseEvent | React.TouchEvent) => {
-    if (!ref.current) return;
-    setDragging(true);
-    const [x, y] =
-      "touches" in e
-        ? [e.touches[0].clientX, e.touches[0].clientY]
-        : [e.clientX, e.clientY];
-    setPos(getPosition(x, y, ref.current.getBoundingClientRect()));
+  const updateFromPointer = (clientX: number, clientY: number) => {
+    const el = areaRef.current;
+    if (!el) return;
+    setPos(getPosition(clientX, clientY, el.getBoundingClientRect()));
   };
 
-  const bg = getColor(pos.x, pos.y);
+  const onPointerDown = (e: React.PointerEvent) => {
+    draggingRef.current = true;
+    setIsDragging(true);
+    e.currentTarget.setPointerCapture(e.pointerId);
+    updateFromPointer(e.clientX, e.clientY);
+  };
+
+  const onPointerMove = (e: React.PointerEvent) => {
+    if (!draggingRef.current) return;
+    updateFromPointer(e.clientX, e.clientY);
+  };
+
+  const onPointerUp = () => {
+    draggingRef.current = false;
+    setIsDragging(false);
+  };
 
   return (
     <div className="relative w-full h-screen flex flex-col items-center justify-center overflow-hidden">
@@ -71,19 +59,18 @@ export default function MoodSelector({
           <p className="text-white/70 text-sm font-light">slide the handle</p>
         </div>
 
-        {/* Interactive area */}
         <div
-          ref={ref}
-          className="relative w-full max-w-md h-120 cursor-move select-none touch-none mt-20"
-          onMouseDown={start}
-          onTouchStart={start}
+          ref={areaRef}
+          className="relative w-full max-w-md h-120 cursor-move select-none mt-20"
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={onPointerUp}
+          onPointerCancel={onPointerUp}
           style={{ touchAction: "none" }}
         >
           {/* Guide lines */}
           <div className="absolute inset-0">
-            {/* Vertical line */}
             <div className="absolute left-1/2 top-0 bottom-0 w-px bg-white" />
-            {/* Horizontal line */}
             <div className="absolute top-1/2 left-0 right-0 h-px bg-white" />
           </div>
 
@@ -102,7 +89,9 @@ export default function MoodSelector({
           </div>
 
           <div
-            className={`absolute w-7 h-7 rounded-full bg-white shadow-lg transition-transform ${dragging ? "scale-110" : "scale-100"}`}
+            className={`absolute w-7 h-7 rounded-full bg-white shadow-lg transition-transform ${
+              isDragging ? "scale-110" : "scale-100"
+            }`}
             style={{
               left: `${pos.x}%`,
               top: `${pos.y}%`,
@@ -117,18 +106,18 @@ export default function MoodSelector({
 
         {/* Debug information (optional) */}
         {/* <div className="absolute bottom-8 left-1/2 -translate-x-1/2 text-white/50 text-xs text-center">
-          <div>
-            Position: ({Math.round(pos.x)}, {Math.round(pos.y)})
-          </div>
-          <div>Mood: {getMood(pos.x, pos.y)}</div>
-          <div className="flex items-center justify-center gap-2 mt-2">
-            <div
-              className="w-8 h-8 rounded border-2 border-white/50"
-              style={{ backgroundColor: bg }}
-            />
-            <span>{bg}</span>
-          </div>
-        </div> */}
+        <div>
+          Position: ({Math.round(pos.x)}, {Math.round(pos.y)})
+        </div>
+        <div>Mood: {getMood(pos.x, pos.y)}</div>
+        <div className="flex items-center justify-center gap-2 mt-2">
+          <div
+            className="w-8 h-8 rounded border-2 border-white/50"
+            style={{ backgroundColor: bg }}
+          />
+          <span>{bg}</span>
+        </div>
+      </div> */}
       </div>
     </div>
   );
