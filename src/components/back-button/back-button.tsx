@@ -1,0 +1,32 @@
+"use client"
+
+import { useRouter } from "next/navigation"
+import { Button } from "@/components/ui/button"
+import { ArrowLeft } from "lucide-react"
+
+interface BackButtonProps {
+  fallbackRoute?: string 
+}
+
+export function BackButton({ fallbackRoute }: BackButtonProps) {
+  const router = useRouter()
+
+  const handleBack = () => {
+    if (fallbackRoute) {
+      router.push(fallbackRoute)
+    } else {
+      router.back()
+    }
+  }
+
+  return (
+    <Button 
+      variant="outline" 
+      size="icon"
+      onClick={handleBack} 
+      className="rounded-full h-12 w-12 border-2 border-black hover:bg-gray-100 transition-colors"
+    >
+      <ArrowLeft className="h-6 w-6 text-black" />
+    </Button>
+  )
+}
