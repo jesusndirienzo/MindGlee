@@ -48,18 +48,18 @@ const MoodSelector: React.FC<MoodSelectorProps> = ({
   const calculateColor = useCallback((x: number, y: number): string => {
     const hue = x * 5;
     const lightness = 70 - y * 0.1;
-    const saturation = 40 + Math.abs(50 - x) * 0.4;
+    const saturation = 30 + Math.abs(50 - x) * 0.4;
     return `hsl(${hue}, ${saturation}%, ${lightness}%)`;
   }, []);
 
   // Determine the mood label based on position
   const getMoodLabel = useCallback((x: number, y: number): MoodLabel => {
-    const isPleasant = x > 50;
-    const isHighEnergy = y < 50;
+    const isFine = x > 50;
+    const isAnxious = y < 50;
 
-    if (isPleasant && isHighEnergy) return "Stressed";
-    if (isPleasant && !isHighEnergy) return "Fine";
-    if (!isPleasant && isHighEnergy) return "Anxious";
+    if (isFine && isAnxious) return "Stressed";
+    if (isFine && !isAnxious) return "Fine";
+    if (!isFine && isAnxious) return "Anxious";
     return "Calm";
   }, []);
 
@@ -235,7 +235,7 @@ const MoodSelector: React.FC<MoodSelectorProps> = ({
         </div>
 
         {/* Debug information (optional) */}
-        {/* <div className="absolute bottom-8 left-1/2 -translate-x-1/2 text-white/50 text-xs text-center">
+        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 text-white/50 text-xs text-center">
           <div>
             Posição: ({Math.round(position.x)}, {Math.round(position.y)})
           </div>
@@ -247,7 +247,7 @@ const MoodSelector: React.FC<MoodSelectorProps> = ({
             />
             <span>{backgroundColor}</span>
           </div>
-        </div> */}
+        </div>
       </div>
     </div>
   );
