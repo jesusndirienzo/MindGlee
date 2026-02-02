@@ -10,9 +10,10 @@ model User {
   id          String   @id @default(uuid())
   email       String   @unique
   name        String?
-  dateOfBirth DateTime?
-  gender      Gender?
+  age         Int?     // this was date of birth before, but we are asking the user his age
+  gender      Gender? 
   location    String?  // Initially static, can store city/country
+  helpContext String?  // This is for the "What would you like to have help with?" question
   createdAt   DateTime @default(now())
 
   // Relations
