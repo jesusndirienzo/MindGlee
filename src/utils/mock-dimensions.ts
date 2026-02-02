@@ -3,37 +3,37 @@ import { Palette, Music, Theater, Sparkles, Dumbbell, Apple } from "lucide-react
 export const dimensions = [
   { 
     id: "art", 
-    name: "art Therapy", 
+    name: "Art Therapy", 
     icon: Palette, 
     description: "express through colors" 
   },
   { 
     id: "music", 
-    name: "music Therapy", 
+    name: "Music Therapy", 
     icon: Music, 
     description: "healing through sound" 
   },
   { 
     id: "drama", 
-    name: "drama Therapy", 
+    name: "Drama Therapy", 
     icon: Theater, 
     description: "explore through roleplay" 
   },
   { 
     id: "spiritual", 
-    name: "spirituality", 
+    name: "Spirituality", 
     icon: Sparkles, 
     description: "inner connection" 
   },
   { 
     id: "physical", 
-    name: "physical Exercise", 
+    name: "Physical Exercise", 
     icon: Dumbbell, 
     description: "movement and energy" 
   },
   { 
     id: "nutrition", 
-    name: "nutrition", 
+    name: "Nutrition", 
     icon: Apple, 
     description: "mindful eating" 
   }
