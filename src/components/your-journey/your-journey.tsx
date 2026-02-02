@@ -1,10 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { Button } from "../ui/button";
+import { useState } from "react";
 import { BackButton } from "../back-button/back-button";
-import { Card } from "../ui/card";
-// import { createClient } from "@supabase/supabase-js";
+import { DimensionCard } from "../dimension-card/dimension-card";
 import FooterNavbar from "../layout/footerNavbar";
 import { dimensions } from "@/utils/mock-dimensions";
 
@@ -69,26 +67,28 @@ export default function YourJourney() {
 
   return (
     <>
-      <div className="min-h-screen flex flex-col overflow-hidden">
-        <header className="flex justify-between">
+      <div className="min-h-screen bg-white p-6 flex flex-col">
+        <header className="w-full max-w-md mb-8 flex justify-start mx-auto">
           <BackButton fallbackRoute="/onboarding/select-dimensions" />
         </header>
 
-        <main className="flex-1 flex justify-center">
-          <div className="flex flex-col items-center gap-4 w-full max-w-md px-4">
-            <span className="text-2xl mt-8">your journey</span>
+        <main className="w-full max-w-md flex-1 flex flex-col mx-auto">
+          <h1 className="text-2xl font-bold mb-4 text-center text-black py-10">your journey</h1>
 
+          <div className="w-full space-y-4">
             {userDimensions.length > 0 ? (
               userDimensions.map((dim) => (
-                <div
+                <DimensionCard
                   key={dim.id}
-                  className="w-full rounded-full border border-gray-400 px-8 py-3 text-center"
-                >
-                  {dim.name}
-                </div>
+                  name={dim.name}
+                  description={dim.description}
+                  icon={dim.icon}
+                  isSelected={false}
+                  onSelect={() => {}}
+                />
               ))
             ) : (
-              <p className="text-gray-500 text-sm">No dimensions selected yet</p>
+              <p className="text-gray-500 text-sm text-center">No dimensions selected yet</p>
             )}
           </div>
         </main>
