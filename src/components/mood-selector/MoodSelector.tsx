@@ -1,219 +1,68 @@
 "use client";
 
-import React, { useState, useRef, useEffect, useCallback } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import { NextButton } from "./NextButton";
+import type { MoodSelectorProps, Position } from "./types";
+import { getMood, getColor, getPosition } from "./helpers";
 
-// ============= TYPES =============
-
-export interface Position {
-  x: number;
-  y: number;
-}
-
-export interface ColorData {
-  h: number;
-  s: number;
-  l: number;
-  css: string;
-}
-
-export interface MoodData {
-  x: number;
-  y: number;
-  color: string;
-  mood: string;
-}
-
-export interface MoodSelectorProps {
-  onColorChange?: (data: MoodData) => void;
-  initialPosition?: Position;
-  className?: string;
-}
-
-type MoodLabel =
-  // Top line (anxious)
-  | "Very Anxious"
-  | "Anxious"
-  | "Slightly Anxious"
-  // Middle line (neutral)
-  | "Stressed"
-  | "Neutral"
-  | "Fine"
-  // Bottom line (calm)
-  | "Very Stressed"
-  | "Calm"
-  | "Very Fine";
-
-// ============= COMPONENT =============
-
-const MoodSelector: React.FC<MoodSelectorProps> = ({
+export default function MoodSelector({
   onColorChange,
-  initialPosition = { x: 50, y: 50 },
-  className = "",
-}) => {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const [isDragging, setIsDragging] = useState<boolean>(false);
-  const [position, setPosition] = useState<Position>(initialPosition);
-  const [backgroundColor, setBackgroundColor] = useState<string>("");
+  onNext,
+}: MoodSelectorProps) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [pos, setPos] = useState<Position>({ x: 50, y: 50 });
+  const [dragging, setDragging] = useState(false);
 
-  // Calculate color based on position
-  const calculateColor = useCallback((x: number, y: number): string => {
-    const hue = x * 5;
-    const lightness = 70 - y * 0.1;
-    const saturation = 30 + Math.abs(50 - x) * 0.4;
-    return `hsl(${hue}, ${saturation}%, ${lightness}%)`;
-  }, []);
-
-  // Determine the mood label based on position
-  const getMoodLabel = useCallback((x: number, y: number): MoodLabel => {
-    // Divide into 3 horizontal zones (X)
-    let horizontalZone: "left" | "center" | "right";
-    if (x < 33)
-      horizontalZone = "left"; // Stressed side
-    else if (x < 66)
-      horizontalZone = "center"; // Neutral
-    else horizontalZone = "right"; // Fine side
-
-    // Divide into 3 vertical zones (Y)
-    let verticalZone: "top" | "middle" | "bottom";
-    if (y < 33)
-      verticalZone = "top"; // Anxious side
-    else if (y < 66)
-      verticalZone = "middle"; // Neutral
-    else verticalZone = "bottom"; // Calm side
-
-    if (verticalZone === "top") {
-      if (horizontalZone === "left") return "Very Anxious";
-      if (horizontalZone === "center") return "Anxious";
-      return "Slightly Anxious";
-    }
-
-    if (verticalZone === "middle") {
-      if (horizontalZone === "left") return "Stressed";
-      if (horizontalZone === "center") return "Neutral";
-      return "Fine";
-    }
-
-    if (horizontalZone === "left") return "Very Stressed";
-    if (horizontalZone === "center") return "Calm";
-    return "Very Fine";
-  }, []);
-
-  // Update color when position changes
   useEffect(() => {
-    const color = calculateColor(position.x, position.y);
-    setBackgroundColor(color);
+    const color = getColor(pos.x, pos.y);
+    onColorChange?.({ ...pos, color, mood: getMood(pos.x, pos.y) });
+  }, [pos.x, pos.y, onColorChange]);
 
-    // Notifies the parent component about the change
-    if (onColorChange) {
-      onColorChange({
-        x: position.x,
-        y: position.y,
-        color: color,
-        mood: getMoodLabel(position.x, position.y),
-      });
-    }
-  }, [position.x, position.y, onColorChange, calculateColor, getMoodLabel]);
-
-  // Convert mouse/touch coordinates to percentage position
-  const getPositionFromEvent = useCallback(
-    (clientX: number, clientY: number): Position | null => {
-      if (!containerRef.current) return null;
-
-      const rect = containerRef.current.getBoundingClientRect();
-      const x = ((clientX - rect.left) / rect.width) * 100;
-      const y = ((clientY - rect.top) / rect.height) * 100;
-
-      return {
-        x: Math.max(0, Math.min(100, x)),
-        y: Math.max(0, Math.min(100, y)),
-      };
-    },
-    [],
-  );
-
-  // Handlers (desktop)
-  const handleMouseDown = useCallback(
-    (e: React.MouseEvent<HTMLDivElement>) => {
-      setIsDragging(true);
-      const newPos = getPositionFromEvent(e.clientX, e.clientY);
-      if (newPos) setPosition(newPos);
-    },
-    [getPositionFromEvent],
-  );
-
-  const handleMouseMove = useCallback(
-    (e: MouseEvent) => {
-      if (!isDragging) return;
-      const newPos = getPositionFromEvent(e.clientX, e.clientY);
-      if (newPos) setPosition(newPos);
-    },
-    [isDragging, getPositionFromEvent],
-  );
-
-  const handleMouseUp = useCallback(() => {
-    setIsDragging(false);
-  }, []);
-
-  // Handlers (mobile)
-  const handleTouchStart = useCallback(
-    (e: React.TouchEvent<HTMLDivElement>) => {
-      setIsDragging(true);
-      const touch = e.touches[0];
-      const newPos = getPositionFromEvent(touch.clientX, touch.clientY);
-      if (newPos) setPosition(newPos);
-    },
-    [getPositionFromEvent],
-  );
-
-  const handleTouchMove = useCallback(
-    (e: TouchEvent) => {
-      if (!isDragging) return;
-      const touch = e.touches[0];
-      const newPos = getPositionFromEvent(touch.clientX, touch.clientY);
-      if (newPos) setPosition(newPos);
-    },
-    [isDragging, getPositionFromEvent],
-  );
-
-  const handleTouchEnd = useCallback(() => {
-    setIsDragging(false);
-  }, []);
-
-  // Add global listeners when dragging
   useEffect(() => {
-    if (isDragging) {
-      window.addEventListener("mousemove", handleMouseMove);
-      window.addEventListener("mouseup", handleMouseUp);
-      window.addEventListener("touchmove", handleTouchMove);
-      window.addEventListener("touchend", handleTouchEnd);
+    if (!dragging || !ref.current) return;
 
-      return () => {
-        window.removeEventListener("mousemove", handleMouseMove);
-        window.removeEventListener("mouseup", handleMouseUp);
-        window.removeEventListener("touchmove", handleTouchMove);
-        window.removeEventListener("touchend", handleTouchEnd);
-      };
-    }
-  }, [
-    isDragging,
-    handleMouseMove,
-    handleMouseUp,
-    handleTouchMove,
-    handleTouchEnd,
-  ]);
+    const move = (e: MouseEvent | TouchEvent) => {
+      const [x, y] =
+        "touches" in e
+          ? [e.touches[0].clientX, e.touches[0].clientY]
+          : [e.clientX, e.clientY];
+      setPos(getPosition(x, y, ref.current!.getBoundingClientRect()));
+    };
+
+    const stop = () => setDragging(false);
+
+    window.addEventListener("mousemove", move);
+    window.addEventListener("touchmove", move);
+    window.addEventListener("mouseup", stop);
+    window.addEventListener("touchend", stop);
+
+    return () => {
+      window.removeEventListener("mousemove", move);
+      window.removeEventListener("touchmove", move);
+      window.removeEventListener("mouseup", stop);
+      window.removeEventListener("touchend", stop);
+    };
+  }, [dragging]);
+
+  const start = (e: React.MouseEvent | React.TouchEvent) => {
+    if (!ref.current) return;
+    setDragging(true);
+    const [x, y] =
+      "touches" in e
+        ? [e.touches[0].clientX, e.touches[0].clientY]
+        : [e.clientX, e.clientY];
+    setPos(getPosition(x, y, ref.current.getBoundingClientRect()));
+  };
+
+  const bg = getColor(pos.x, pos.y);
 
   return (
-    <div
-      className={`relative w-full h-screen flex flex-col items-center justify-center overflow-hidden ${className}`}
-    >
-      {/* Background */}
+    <div className="relative w-full h-screen flex flex-col items-center justify-center overflow-hidden">
       <div
-        className="fixed -z-10 inset-0 transition-colors duration-300 ease-out"
-        style={{ backgroundColor }}
+        className="fixed -z-10 inset-0 transition-colors duration-300"
+        style={{ backgroundColor: bg }}
       />
 
-      {/* Content */}
       <div className="relative z-10 flex flex-col items-center justify-start w-full h-full">
         <div className="text-center mb-8 px-4 mt-5">
           <h1 className="text-white text-2xl mb-2 font-light tracking-wide">
@@ -224,10 +73,10 @@ const MoodSelector: React.FC<MoodSelectorProps> = ({
 
         {/* Interactive area */}
         <div
-          ref={containerRef}
-          className="relative w-full max-w-md h-120 cursor-move select-none touch-none mt-15"
-          onMouseDown={handleMouseDown}
-          onTouchStart={handleTouchStart}
+          ref={ref}
+          className="relative w-full max-w-md h-120 cursor-move select-none touch-none mt-20"
+          onMouseDown={start}
+          onTouchStart={start}
           style={{ touchAction: "none" }}
         >
           {/* Guide lines */}
@@ -246,47 +95,26 @@ const MoodSelector: React.FC<MoodSelectorProps> = ({
             calm
           </div>
           <div className="absolute top-1/2 -translate-y-5 text-white text-xs">
-            stressed
-          </div>
-          <div className="absolute right-1 top-1/2 -translate-y-5 text-white text-xs">
             fine
           </div>
+          <div className="absolute right-1 top-1/2 -translate-y-5 text-white text-xs">
+            stressed
+          </div>
 
-          {/* Dragable circle */}
           <div
-            className={`absolute w-7 h-7 rounded-full bg-white shadow-lg transition-transform ${
-              isDragging ? "scale-110" : "scale-100"
-            }`}
+            className={`absolute w-7 h-7 rounded-full bg-white shadow-lg transition-transform ${dragging ? "scale-110" : "scale-100"}`}
             style={{
-              left: `${position.x}%`,
-              top: `${position.y}%`,
+              left: `${pos.x}%`,
+              top: `${pos.y}%`,
               transform: "translate(-50%, -50%)",
-              cursor: isDragging ? "grabbing" : "grab",
             }}
-          ></div>
+          />
         </div>
 
         <div className="fixed bottom-8 right-8 z-20">
           <NextButton />
         </div>
-
-        {/* Debug information (optional) */}
-        {/* <div className="absolute bottom-8 left-1/2 -translate-x-1/2 text-white/50 text-xs text-center">
-          <div>
-            Posição: ({Math.round(position.x)}, {Math.round(position.y)})
-          </div>
-          <div>Humor: {getMoodLabel(position.x, position.y)}</div>
-          <div className="flex items-center justify-center gap-2 mt-2">
-            <div
-              className="w-8 h-8 rounded border-2 border-white/50"
-              style={{ backgroundColor }}
-            />
-            <span>{backgroundColor}</span>
-          </div>
-        </div> */}
       </div>
     </div>
   );
-};
-
-export default MoodSelector;
+}
