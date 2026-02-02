@@ -23,18 +23,19 @@ export default function DimensionSelectPage() {
   return (
     <div className="min-h-screen bg-white p-6 flex flex-col items-center">
       <header className="w-full max-w-md mb-8 flex justify-start">
-        <BackButton />
+        <BackButton fallbackRoute="/onboarding/about-you" /> 
+
       </header>
 
       <main className="w-full max-w-md flex-1 flex flex-col">
-        <h1 className="text-3xl font-bold mb-4 text-center text-black">personalize your journey</h1>
-        <p className="text-gray-500 mb-10 text-center text-base">
+        <h1 className="text-2xl font-bold mb-4 text-center text-black">personalize your journey</h1>
+        <p className="text-gray-500 mb-10 text-center text-sm">
           choose what feels most helpful for you right now <br />
           you can always change them later
         </p>
 
         <div className="w-full space-y-4">
-          {dimensions.map((dim: any) => (
+          {dimensions.map((dim) => (
             <DimensionCard
               key={dim.id}
               name={dim.name}
@@ -51,7 +52,7 @@ export default function DimensionSelectPage() {
         <Button 
           onClick={handleContinue} 
           disabled={selectedIds.length === 0}
-          className="w-full rounded-full bg-black text-white hover:bg-gray-800"
+          className="w-full rounded-full bg-black text-white hover:bg-gray-800 text-sm"
         >
         begin your journey
         </Button>
