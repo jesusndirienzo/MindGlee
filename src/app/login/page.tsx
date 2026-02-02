@@ -9,8 +9,8 @@ import AuthFormWrapper from "./auth-form-wrapper";
 
 export default function LoginPage() {
   return (
-    <div className="flex flex-col items-center justify-center min-h-[100dvh] bg-white dark:bg-zinc-950 px-6 sm:px-0">
-      <div className="w-full max-w-[350px] space-y-6">
+    <div className="flex flex-col items-center justify-center min-h-dvh bg-white dark:bg-zinc-950 px-6 sm:px-0">
+      <div className="w-full max-w-87.5 space-y-6">
         <div className="flex flex-col space-y-2 text-center">
           <h1 className="text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
             MindGlee
