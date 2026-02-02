@@ -18,6 +18,8 @@ export default function DimensionSelectPage() {
 
   const handleContinue = () => {
     if (selectedIds.length === 0) return
+    // Store selected dimensions in localStorage
+    localStorage.setItem("selectedDimensions", JSON.stringify(selectedIds))
     console.log("Selected dimensions:", selectedIds)
   }
 

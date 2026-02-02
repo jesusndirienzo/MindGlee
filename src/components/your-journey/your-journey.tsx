@@ -1,12 +1,12 @@
 "use client";
 
-// import { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "../ui/button";
 import { BackButton } from "../back-button/back-button";
 import { Card } from "../ui/card";
 // import { createClient } from "@supabase/supabase-js";
 import FooterNavbar from "../layout/footerNavbar";
-// import Dimensions from "@/app/(user-pages)/dimensions/page";
+import { dimensions } from "@/utils/mock-dimensions";
 
 // const supabase = createClient(
 //   process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -55,7 +55,17 @@ import FooterNavbar from "../layout/footerNavbar";
 //   }, []);
 
 export default function YourJourney() {
-  const userDimensions = [{dimensionId: 1}, {dimensionId: 2}, {dimensionId: 3}];
+  const [selectedDimensionIds, setSelectedDimensionIds] = useState<string[]>(() => {
+    // Initialize state from localStorage
+    if (typeof window !== 'undefined') {
+      const stored = localStorage.getItem("selectedDimensions");
+      return stored ? JSON.parse(stored) : [];
+    }
+    return [];
+  });
+
+  // Get the full dimension objects for selected IDs
+  const userDimensions = dimensions.filter(d => selectedDimensionIds.includes(d.id));
 
   return (
     <>
@@ -64,38 +74,25 @@ export default function YourJourney() {
           <BackButton fallbackRoute="/onboarding/select-dimensions" />
         </header>
 
-        <main className="flex-1  flex justify-center">
-          <div className="flex flex-col items-center gap-13">
-            <span className="text-2xl mt-15">your journey</span>
+        <main className="flex-1 flex justify-center">
+          <div className="flex flex-col items-center gap-4 w-full max-w-md px-4">
+            <span className="text-2xl mt-8">your journey</span>
 
-            {/* {userDimensions.map((d, i) => (
-              <Button
-                key={d.dimensionId || i}
-                variant="outline"
-                size="lg"
-                className="rounded-full px-30 py-9 border-gray-400"
-              >
-                <span className="text-base">dimension name {dimensionId}</span>
-              </Button>
-            ))} */}
-            <Button
-              variant="outline"
-              size="lg"
-              className="rounded-full px-29 py-9  border-gray-400"
-            >
-              <span className="text-base">dimension name</span>
-            </Button>
-            <Button
-              variant="outline"
-              size="lg"
-              className="rounded-full px-29 py-9  border-gray-400"
-            >
-              <span className="text-base">dimension name</span>
-            </Button>
+            {userDimensions.length > 0 ? (
+              userDimensions.map((dim) => (
+                <div
+                  key={dim.id}
+                  className="w-full rounded-full border border-gray-400 px-8 py-3 text-center"
+                >
+                  {dim.name}
+                </div>
+              ))
+            ) : (
+              <p className="text-gray-500 text-sm">No dimensions selected yet</p>
+            )}
           </div>
         </main>
-          <FooterNavbar />
-
+        <FooterNavbar />
       </div>
     </>
   );
