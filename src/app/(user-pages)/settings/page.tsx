@@ -8,6 +8,9 @@ export default function Settings() {
       <h1 className="text-2xl text-center pt-16 pb-8 font-semibold">settings</h1>
       
       <div className="flex flex-col gap-16 items-center w-full font-semibold text-black/70 font-size[11px] mt-12">
+        <Link href="/profile" className="text-black/70">
+          your profile
+        </Link>
         <Link href="/dimensions" className="text-black/70">
           your dimensions
         </Link>

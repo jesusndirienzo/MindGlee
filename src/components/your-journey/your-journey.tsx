@@ -3,8 +3,10 @@
 import { useState } from "react";
 import { BackButton } from "../back-button/back-button";
 import { DimensionCard } from "../dimension-card/dimension-card";
+import { Button } from "../ui/button";
 import FooterNavbar from "../layout/footerNavbar";
 import { dimensions } from "@/utils/mock-dimensions";
+import Link from "next/link";
 
 // const supabase = createClient(
 //   process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -90,6 +92,14 @@ export default function YourJourney() {
             ) : (
               <p className="text-gray-500 text-sm text-center">No dimensions selected yet</p>
             )}
+          </div>
+          
+          <div className="mt-8 text-center py-3">
+            <Link href="dimensions">
+              <Button size="sm" className=" text-xs hover:bg-destructive/10">
+                reselect your dimensions
+              </Button>
+            </Link>
           </div>
         </main>
         <FooterNavbar />
