@@ -1,11 +1,11 @@
 "use client";
 
 // import { useEffect, useState } from "react";
-import { Button } from "./ui/button";
-import { BackButton } from "./back-button/back-button";
-import { Card } from "./ui/card";
+import { Button } from "../ui/button";
+import { BackButton } from "../back-button/back-button";
+import { Card } from "../ui/card";
 // import { createClient } from "@supabase/supabase-js";
-import FooterNavbar from "./layout/footerNavbar";
+import FooterNavbar from "../layout/footerNavbar";
 // import Dimensions from "@/app/(user-pages)/dimensions/page";
 
 // const supabase = createClient(
