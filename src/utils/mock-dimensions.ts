@@ -3,19 +3,19 @@ import { Palette, Music, Theater, Sparkles, Dumbbell, Apple } from "lucide-react
 export const dimensions = [
   { 
     id: "art", 
-    name: "art Therapy", 
+    name: "art therapy", 
     icon: Palette, 
     description: "express through colors" 
   },
   { 
     id: "music", 
-    name: "music Therapy", 
+    name: "music therapy", 
     icon: Music, 
     description: "healing through sound" 
   },
   { 
     id: "drama", 
-    name: "drama Therapy", 
+    name: "drama therapy", 
     icon: Theater, 
     description: "explore through roleplay" 
   },
