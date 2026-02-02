@@ -2,8 +2,8 @@
 
 // import { useEffect, useState } from "react";
 import { Button } from "./ui/button";
+import { BackButton } from "./back-button/back-button";
 import { Card } from "./ui/card";
-import { CircleArrowLeftIcon } from "lucide-react";
 // import { createClient } from "@supabase/supabase-js";
 import FooterNavbar from "./layout/footerNavbar";
 // import Dimensions from "@/app/(user-pages)/dimensions/page";
@@ -61,9 +61,7 @@ export default function YourJourney() {
     <>
       <div className="min-h-screen flex flex-col overflow-hidden">
         <header className="flex justify-between">
-          <div>
-            <CircleArrowLeftIcon className="h-10 w-10" strokeWidth={0.5} />
-          </div>
+          <BackButton fallbackRoute="/onboarding/select-dimensions" />
         </header>
 
         <main className="flex-1  flex justify-center">

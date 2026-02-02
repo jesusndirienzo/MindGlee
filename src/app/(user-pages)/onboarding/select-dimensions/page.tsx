@@ -5,6 +5,7 @@ import { BackButton } from "@/components/back-button/back-button"
 import { DimensionCard } from "@/components/dimension-card/dimension-card"
 import { Button } from "@/components/ui/button"
 import { dimensions } from "@/utils/mock-dimensions"
+import Link from "next/link"
 
 export default function DimensionSelectPage() {
   const [selectedIds, setSelectedIds] = useState<string[]>([])
@@ -49,13 +50,14 @@ export default function DimensionSelectPage() {
       </main>
 
       <footer className=" w-full max-w-md mt-10 pb-10">
-        <Button 
+        <Link href="/your-journey"> <Button 
           onClick={handleContinue} 
           disabled={selectedIds.length === 0}
           className="w-full rounded-full bg-black text-white hover:bg-gray-800 text-sm"
         >
         begin your journey
-        </Button>
+        </Button></Link>
+       
       </footer>
     </div>
   )
