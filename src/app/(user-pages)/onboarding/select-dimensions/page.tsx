@@ -27,7 +27,7 @@ export default function DimensionSelectPage() {
 
       </header>
 
-      <main className="w-full max-w-md flex-1 flex flex-col">
+      <main className="w-full max-w-md flex-1 flex flex-col"> 
         <h1 className="text-2xl font-bold mb-4 text-center text-black">personalize your journey</h1>
         <p className="text-gray-500 mb-10 text-center text-sm">
           choose what feels most helpful for you right now <br />
