@@ -114,6 +114,21 @@ export default function MoodSelector({
         <div className="fixed bottom-8 right-8 z-20">
           <NextButton />
         </div>
+
+        {/* Debug information (optional) */}
+        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 text-white/50 text-xs text-center">
+          <div>
+            Position: ({Math.round(pos.x)}, {Math.round(pos.y)})
+          </div>
+          <div>Mood: {getMood(pos.x, pos.y)}</div>
+          <div className="flex items-center justify-center gap-2 mt-2">
+            <div
+              className="w-8 h-8 rounded border-2 border-white/50"
+              style={{ backgroundColor: bg }}
+            />
+            <span>{bg}</span>
+          </div>
+        </div>
       </div>
     </div>
   );
