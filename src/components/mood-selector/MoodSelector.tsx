@@ -112,7 +112,7 @@ export default function MoodSelector({
         </div>
 
         <div className="fixed bottom-8 right-8 z-20">
-          <NextButton />
+          <NextButton onClick={onNext} />
         </div>
 
         {/* Debug information (optional) */}

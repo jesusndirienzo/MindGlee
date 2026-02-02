@@ -7,9 +7,15 @@ import React, {
   useEffect,
   ReactNode,
 } from "react";
-import type { MoodData } from "@/components/mood-selector/MoodSelector";
 
-// TYPES
+// ============= TYPES =============
+
+export interface MoodData {
+  x: number;
+  y: number;
+  color: string;
+  mood: string;
+}
 
 interface MoodHistoryItem extends MoodData {
   timestamp: string;
@@ -25,14 +31,14 @@ interface MoodContextType {
   isLoading: boolean;
 }
 
-// CONTEXT
+// ============= CONTEXT =============
 
 const MoodContext = createContext<MoodContextType | undefined>(undefined);
 
 const STORAGE_KEY = "user-mood-data";
 const MAX_HISTORY = 10;
 
-// PROVIDER
+// ============= PROVIDER =============
 
 export const MoodProvider: React.FC<{ children: ReactNode }> = ({
   children,
@@ -41,7 +47,7 @@ export const MoodProvider: React.FC<{ children: ReactNode }> = ({
   const [moodHistory, setMoodHistory] = useState<MoodHistoryItem[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
-  // Load from localStorage on startup (client only)
+  // Carregar do localStorage ao iniciar
   useEffect(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
@@ -51,13 +57,13 @@ export const MoodProvider: React.FC<{ children: ReactNode }> = ({
         setMoodHistory(data.history || []);
       }
     } catch (error) {
-      console.error("Error loading mood data from localStorage:", error);
+      console.error("Error loading mood data:", error);
     } finally {
       setIsLoading(false);
     }
   }, []);
 
-  // Save to localStorage when change
+  // Salvar no localStorage quando mudar
   useEffect(() => {
     if (!isLoading) {
       try {
@@ -68,7 +74,7 @@ export const MoodProvider: React.FC<{ children: ReactNode }> = ({
         };
         localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
       } catch (error) {
-        console.error("Error saving mood data to localStorage:", error);
+        console.error("Error saving mood data:", error);
       }
     }
   }, [currentMood, moodHistory, isLoading]);
@@ -108,7 +114,7 @@ export const MoodProvider: React.FC<{ children: ReactNode }> = ({
   );
 };
 
-// HOOK
+// ============= HOOK =============
 
 export const useMood = (): MoodContextType => {
   const context = useContext(MoodContext);

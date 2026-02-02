@@ -4,11 +4,12 @@ import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 
-interface BackButtonProps {
+interface NextButtonProps {
   fallbackRoute?: string;
+  onClick?: () => void;
 }
 
-export function NextButton({ fallbackRoute }: BackButtonProps) {
+export function NextButton({ fallbackRoute, onClick }: NextButtonProps) {
   const router = useRouter();
 
   const handleBack = () => {
