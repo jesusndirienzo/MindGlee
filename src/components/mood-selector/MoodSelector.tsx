@@ -30,7 +30,19 @@ export interface MoodSelectorProps {
   className?: string;
 }
 
-type MoodLabel = "Stressed" | "Fine" | "Anxious" | "Calm";
+type MoodLabel =
+  // Top line (anxious)
+  | "Very Anxious"
+  | "Anxious"
+  | "Slightly Anxious"
+  // Middle line (neutral)
+  | "Stressed"
+  | "Neutral"
+  | "Fine"
+  // Bottom line (calm)
+  | "Very Stressed"
+  | "Calm"
+  | "Very Fine";
 
 // ============= COMPONENT =============
 
@@ -54,13 +66,37 @@ const MoodSelector: React.FC<MoodSelectorProps> = ({
 
   // Determine the mood label based on position
   const getMoodLabel = useCallback((x: number, y: number): MoodLabel => {
-    const isFine = x > 50;
-    const isAnxious = y < 50;
+    // Divide into 3 horizontal zones (X)
+    let horizontalZone: "left" | "center" | "right";
+    if (x < 33)
+      horizontalZone = "left"; // Stressed side
+    else if (x < 66)
+      horizontalZone = "center"; // Neutral
+    else horizontalZone = "right"; // Fine side
 
-    if (isFine && isAnxious) return "Stressed";
-    if (isFine && !isAnxious) return "Fine";
-    if (!isFine && isAnxious) return "Anxious";
-    return "Calm";
+    // Divide into 3 vertical zones (Y)
+    let verticalZone: "top" | "middle" | "bottom";
+    if (y < 33)
+      verticalZone = "top"; // Anxious side
+    else if (y < 66)
+      verticalZone = "middle"; // Neutral
+    else verticalZone = "bottom"; // Calm side
+
+    if (verticalZone === "top") {
+      if (horizontalZone === "left") return "Very Anxious";
+      if (horizontalZone === "center") return "Anxious";
+      return "Slightly Anxious";
+    }
+
+    if (verticalZone === "middle") {
+      if (horizontalZone === "left") return "Stressed";
+      if (horizontalZone === "center") return "Neutral";
+      return "Fine";
+    }
+
+    if (horizontalZone === "left") return "Very Stressed";
+    if (horizontalZone === "center") return "Calm";
+    return "Very Fine";
   }, []);
 
   // Update color when position changes
@@ -179,7 +215,7 @@ const MoodSelector: React.FC<MoodSelectorProps> = ({
 
       {/* Content */}
       <div className="relative z-10 flex flex-col items-center justify-start w-full h-full">
-        <div className="text-center mb-8 px-4">
+        <div className="text-center mb-8 px-4 mt-5">
           <h1 className="text-white text-2xl mb-2 font-light tracking-wide">
             how are you feeling right now?
           </h1>
@@ -189,7 +225,7 @@ const MoodSelector: React.FC<MoodSelectorProps> = ({
         {/* Interactive area */}
         <div
           ref={containerRef}
-          className="relative w-full max-w-md h-120 cursor-move select-none touch-none mt-10"
+          className="relative w-full max-w-md h-120 cursor-move select-none touch-none mt-15"
           onMouseDown={handleMouseDown}
           onTouchStart={handleTouchStart}
           style={{ touchAction: "none" }}
@@ -235,7 +271,7 @@ const MoodSelector: React.FC<MoodSelectorProps> = ({
         </div>
 
         {/* Debug information (optional) */}
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 text-white/50 text-xs text-center">
+        {/* <div className="absolute bottom-8 left-1/2 -translate-x-1/2 text-white/50 text-xs text-center">
           <div>
             Posição: ({Math.round(position.x)}, {Math.round(position.y)})
           </div>
@@ -247,7 +283,7 @@ const MoodSelector: React.FC<MoodSelectorProps> = ({
             />
             <span>{backgroundColor}</span>
           </div>
-        </div>
+        </div> */}
       </div>
     </div>
   );
