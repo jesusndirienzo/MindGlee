@@ -1,13 +1,12 @@
 import { NavBar } from "@/components/layout/navbar";
 import { createClient } from "@/utils/supabase/server";
-import {cookies} from "next/headers";
+import { cookies } from "next/headers";
 
 export default async function ProfilePagesLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-
   const cookieStore = await cookies();
   const supabase = createClient(cookieStore);
 
@@ -16,7 +15,7 @@ export default async function ProfilePagesLayout({
   } = await supabase.auth.getUser();
   return (
     <div className="min-h-screen flex flex-col">
-      {user && <NavBar/>}
+      {user && <NavBar />}
       <main className="flex-1 container mx-auto px-4 pt-16 pb-8 max-w-4xl">
         {children}
       </main>
