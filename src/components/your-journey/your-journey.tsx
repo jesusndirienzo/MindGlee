@@ -56,7 +56,6 @@ import Link from "next/link";
 
 export default function YourJourney() {
   const [selectedDimensionIds, setSelectedDimensionIds] = useState<string[]>(() => {
-    // Initialize state from localStorage
     if (typeof window !== 'undefined') {
       const stored = localStorage.getItem("selectedDimensions");
       return stored ? JSON.parse(stored) : [];
