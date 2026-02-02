@@ -3,5 +3,5 @@ export default function Dimensions() {
     <div>
       <h1>Testing dimensions page loads....</h1>
     </div>
-  )
+  );
 }
