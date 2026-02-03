@@ -12,7 +12,11 @@ interface NextButtonProps {
 export function NextButton({ fallbackRoute, onClick }: NextButtonProps) {
   const router = useRouter();
 
-  const handleBack = () => {
+  const handleClick = () => {
+    if (onClick) {
+      onClick();
+      return;
+    }
     if (fallbackRoute) {
       router.push(fallbackRoute);
     } else {
@@ -24,7 +28,7 @@ export function NextButton({ fallbackRoute, onClick }: NextButtonProps) {
     <Button
       variant="outline"
       size="icon"
-      onClick={handleBack}
+      onClick={handleClick}
       className="rounded-full h-9 w-9 border-white hover:bg-gray-100 transition-colors"
     >
       <ArrowRight className="h-6 w-6 text-white" />

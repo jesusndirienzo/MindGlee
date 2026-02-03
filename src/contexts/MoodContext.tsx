@@ -8,7 +8,7 @@ import React, {
   ReactNode,
 } from "react";
 
-// ============= TYPES =============
+// TYPES
 
 export interface MoodData {
   x: number;
@@ -31,14 +31,14 @@ interface MoodContextType {
   isLoading: boolean;
 }
 
-// ============= CONTEXT =============
+// CONTEXT
 
 const MoodContext = createContext<MoodContextType | undefined>(undefined);
 
 const STORAGE_KEY = "user-mood-data";
 const MAX_HISTORY = 10;
 
-// ============= PROVIDER =============
+// PROVIDER
 
 export const MoodProvider: React.FC<{ children: ReactNode }> = ({
   children,
@@ -63,7 +63,7 @@ export const MoodProvider: React.FC<{ children: ReactNode }> = ({
     }
   }, []);
 
-  // Salvar no localStorage quando mudar
+  // Save to localStorage when change
   useEffect(() => {
     if (!isLoading) {
       try {
@@ -114,7 +114,7 @@ export const MoodProvider: React.FC<{ children: ReactNode }> = ({
   );
 };
 
-// ============= HOOK =============
+// HOOK
 
 export const useMood = (): MoodContextType => {
   const context = useContext(MoodContext);
