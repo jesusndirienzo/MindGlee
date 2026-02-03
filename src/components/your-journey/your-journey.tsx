@@ -76,7 +76,7 @@ export default function YourJourney() {
           <BackButton fallbackRoute="/onboarding/select-dimensions" />
         </header>
 
-        <main className="w-full max-w-md flex-1 flex flex-col mx-auto px-6 overflow-y-auto pb-48 sm:pb-20">
+        <main className="w-full max-w-md flex-1 flex flex-col mx-auto px-10 overflow-y-auto pb-48 sm:pb-20">
           <h1 className="text-2xl font-bold mb-4 text-center text-black py-6">your journey</h1>
 
           <div className="w-full space-y-4 flex-1">
@@ -95,9 +95,9 @@ export default function YourJourney() {
               <p className="text-gray-500 text-sm text-center">No dimensions selected yet</p>
             )}
           </div>
-          <div className="mt-6 mb-4 text-center py-3 flex-shrink-0">
+          <div className="w-full mt-6 mb-4 py-3 flex-shrink-0">
             <Link href="dimensions">
-              <Button size="sm" className="w-full rounded-full bg-black text-white hover:bg-gray-800 text-sm">
+              <Button size="sm" className="w-full rounded-full bg-black text-white hover:bg-gray-800 text-sm py-4">
                 reselect your dimensions
               </Button>
             </Link>
