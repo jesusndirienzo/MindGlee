@@ -55,9 +55,11 @@ export default function DimensionSelectPage() {
         <p className="text-gray-500 text-sm text-center">
           You can change these anytime in settings
         </p>
+        <Link href="/anxiety-level">
         <Button onClick={handleContinue} disabled={selectedIds.length === 0}>
           begin your journey
         </Button>
+        </Link>
       </footer>
     </div>
   );
