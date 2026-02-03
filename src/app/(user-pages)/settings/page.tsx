@@ -1,6 +1,6 @@
-import Link from "next/link"
-import { signOut } from '@/app/login/actions'
-import { Button } from "@/components/ui/button"
+import Link from 'next/link'
+import { signOut } from '@/app/(user-pages)/login/actions'
+import { Button } from '@/components/ui/button'
 
 export default function Settings() {
   return (
@@ -14,17 +14,16 @@ export default function Settings() {
         <Link href="/dimensions" className="text-black/70">
           your dimensions
         </Link>
-        <Link href="/account">
-          account
-        </Link>
-        <Link href="/notifications">
-          notifications
-        </Link>
+        <Link href='/account'>account</Link>
+        <Link href='/notifications'>notifications</Link>
       </div>
-      
-      <div className="mt-auto mb-4 w-3/4 max-w-sm">
+
+      <div className='mt-auto mb-4 w-3/4 max-w-sm'>
         <form>
-          <Button formAction={signOut} className="w-full rounded-full font-semibold">
+          <Button
+            formAction={signOut}
+            className='w-full rounded-full font-semibold'
+          >
             sign out
           </Button>
         </form>
