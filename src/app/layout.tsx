@@ -1,30 +1,29 @@
-import type { Metadata } from "next";
-import { Work_Sans } from "next/font/google";
-import "./globals.css";
-
+import type { Metadata } from 'next'
+import { Work_Sans } from 'next/font/google'
+import './globals.css'
 
 const workSans = Work_Sans({
-  variable: "--font-work-sans",
-  subsets: ["latin"],
-});
+  variable: '--font-work-sans',
+  subsets: ['latin'],
+})
 
 export const metadata: Metadata = {
-  title: "MindGlee",
-  description: "A mental wellness application",
-};
+  title: 'MindGlee',
+  description: 'A mental wellness application',
+}
 
 export default function RootLayout({
   children,
 }: Readonly<{
-  children: React.ReactNode;
+  children: React.ReactNode
 }>) {
   return (
-    <html lang="en">
+    <html lang='en'>
       <body
         className={`${workSans.variable} font-sans antialiased min-h-full h-full text-foreground`}
       >
         {children}
       </body>
     </html>
-  );
+  )
 }
