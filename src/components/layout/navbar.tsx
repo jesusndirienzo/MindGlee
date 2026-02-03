@@ -4,7 +4,7 @@ import { Menu } from 'lucide-react';
 import { useState } from "react";
 import { usePathname } from 'next/navigation'
 import { Button } from "@/components/ui/button"
-import { signOut } from '@/app/login/actions'
+import { signOut } from '@/app/(user-pages)/login/actions'
 
 import {
   Sheet,
