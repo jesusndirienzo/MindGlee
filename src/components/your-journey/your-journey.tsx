@@ -96,7 +96,7 @@ export default function YourJourney() {
             )}
           </div>
           <div className="w-full mt-6 mb-4 py-3 flex-shrink-0">
-            <Link href="dimensions">
+            <Link href="onboarding/select-dimensions">
               <Button size="sm" className="w-full rounded-full bg-black text-white hover:bg-gray-800 text-sm py-4">
                 reselect your dimensions
               </Button>
