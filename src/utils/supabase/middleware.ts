@@ -31,7 +31,23 @@ export const updateSession = async (request: NextRequest) => {
   })
 
   // refreshing the auth token
-  await supabase.auth.getUser()
+  const {
+    data: { user },
+  } = await supabase.auth.getUser()
+
+  if (user && request.nextUrl.pathname === '/') {
+    const url = request.nextUrl.clone()
+    url.pathname = '/your-journey'
+    const redirectResponse = NextResponse.redirect(url)
+
+    // Copy cookies from supabaseResponse (which might have been updated by setAll)
+    const cookies = supabaseResponse.cookies.getAll()
+    cookies.forEach((cookie) => {
+      redirectResponse.cookies.set(cookie.name, cookie.value, cookie)
+    })
+
+    return redirectResponse
+  }
 
   return supabaseResponse
 }
