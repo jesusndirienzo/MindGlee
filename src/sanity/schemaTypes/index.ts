@@ -1,5 +1,5 @@
 // import { postType } from "./postType";
 
-import { exerciseType } from "./exercises";
+import { exerciseType } from './exercises'
 
-export const schemaTypes = [exerciseType];
+export const schemaTypes = [exerciseType]

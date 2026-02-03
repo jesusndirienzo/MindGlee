@@ -1,16 +1,10 @@
 import AuthFormWrapper from './auth-form-wrapper'
-import { createClient } from '@/utils/supabase/server'
-import { cookies } from 'next/headers'
+import { getAuthenticatedUser } from '@/lib/auth'
 import { redirect } from 'next/navigation'
 import { BackButton } from '@/components/back-button/back-button'
 
 export default async function LoginPage() {
-  const cookieStore = await cookies()
-  const supabase = createClient(cookieStore)
-
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
+  const user = await getAuthenticatedUser()
 
   if (user) {
     redirect('/your-journey')

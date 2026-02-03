@@ -1,0 +1,9 @@
+.next
+node_modules
+dist
+build
+.yarn
+.pnp.cjs
+.pnp.loader.mjs
+coverage
+public
