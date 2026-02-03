@@ -27,7 +27,7 @@ export const dimensions = [
   },
   { 
     id: "physical", 
-    name: "physical exercise", 
+    name: "physical therapy", 
     icon: Dumbbell, 
     description: "movement and energy" 
   },
