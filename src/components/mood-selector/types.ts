@@ -13,4 +13,5 @@ export interface MoodData {
 export interface MoodSelectorProps {
   onColorChange?: (data: MoodData) => void;
   onNext?: () => void;
+  initialPosition?: Position;
 }

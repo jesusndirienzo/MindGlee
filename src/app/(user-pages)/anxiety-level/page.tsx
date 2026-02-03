@@ -15,5 +15,13 @@ export default function AnxietyLevelPage() {
     router.back();
   };
 
-  return <MoodSelector onColorChange={setCurrentMood} onNext={handleNext} />;
+  return (
+    <MoodSelector
+      initialPosition={
+        currentMood ? { x: currentMood.x, y: currentMood.y } : undefined
+      }
+      onColorChange={setCurrentMood}
+      onNext={handleNext}
+    />
+  );
 }

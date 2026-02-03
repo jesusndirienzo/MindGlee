@@ -8,11 +8,12 @@ import { getMood, getColor, getPosition } from "./helpers";
 export default function MoodSelector({
   onColorChange,
   onNext,
+  initialPosition,
 }: MoodSelectorProps) {
   const areaRef = useRef<HTMLDivElement>(null);
   const draggingRef = useRef(false);
 
-  const [pos, setPos] = useState<Position>({ x: 50, y: 50 });
+  const [pos, setPos] = useState<Position>(initialPosition || { x: 50, y: 50 });
   const [isDragging, setIsDragging] = useState(false);
 
   const bg = useMemo(() => getColor(pos.x, pos.y), [pos.x, pos.y]);
