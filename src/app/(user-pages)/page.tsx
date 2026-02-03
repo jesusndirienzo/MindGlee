@@ -7,7 +7,7 @@ import AnimatedGradientBackground from "@/components/AnimatedGradientBackground"
 export default async function Home() {
   const cookieStore = await cookies();
   const supabase = createClient(cookieStore);
-  
+
   const {
     data: { user },
   } = await supabase.auth.getUser();
