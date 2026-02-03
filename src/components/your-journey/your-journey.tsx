@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { BackButton } from "../back-button/back-button";
 import { DimensionCard } from "../dimension-card/dimension-card";
 import { Button } from "../ui/button";
 import FooterNavbar from "../layout/footerNavbar";
@@ -71,12 +70,11 @@ export default function YourJourney() {
 
   return (
     <>
-      <div className="fixed inset-0 bg-white flex flex-col">
+      <div className="min-h-screen bg-white flex flex-col">
         <header className="w-full max-w-md px-6 pt-6 pb-4 flex justify-start mx-auto flex-shrink-0">
-          <BackButton fallbackRoute="/onboarding/select-dimensions" />
         </header>
 
-        <main className="w-full max-w-md flex-1 flex flex-col mx-auto px-10 overflow-y-auto pb-48 sm:pb-20">
+        <main className="w-full max-w-md flex-1 flex flex-col mx-auto px-10 pb-48 sm:pb-20">
           <h1 className="text-2xl font-bold mb-4 text-center text-black py-6">your journey</h1>
 
           <div className="w-full space-y-4 flex-1">
