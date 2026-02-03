@@ -3,5 +3,5 @@ export default function Dimensions() {
     <div>
       <h1 className="text-3xl font-bold">Your selected dimensions....</h1>
     </div>
-  )
+  );
 }
