@@ -17,7 +17,7 @@ export default function FooterNavbar() {
     <div className="fixed bottom-0 left-0 w-full sm:hidden bg-background z-50">
       <div className="relative">
         {/* Separator line positioned to intersect circle center */}
-        <Separator className="absolute top-[40px] w-full" />
+        <Separator className="absolute top-10 w-full" />
 
         <div className="flex justify-around items-end py-12 px-6 relative">
           {isJourneyPage ? (
@@ -42,9 +42,9 @@ export default function FooterNavbar() {
           <div className="flex flex-col items-center gap-1">
             <Link
               href="/quick-relief"
-              className="absolute left-1/2 -translate-x-1/2 top-0 w-[80px] h-[80px] rounded-full border border-foreground bg-background flex items-center justify-center"
+              className="absolute left-1/2 -translate-x-1/2 top-0 w-20 h-20 rounded-full border border-foreground bg-background flex items-center justify-center"
             ></Link>
-            <span className="text-xs mt-[50px]">quick relief</span>
+            <span className="text-xs mt-12.5">quick relief</span>
           </div>
 
           <Link
