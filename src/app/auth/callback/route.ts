@@ -15,34 +15,38 @@ export async function GET(request: Request) {
   if (code) {
     const { error } = await supabase.auth.exchangeCodeForSession(code)
     if (error) {
-       return NextResponse.redirect(`${origin}/auth/auth-code-error`)
+      return NextResponse.redirect(`${origin}/auth/auth-code-error`)
     }
   }
 
   // Check for session (whether from code exchange or existing cookie)
-  const { data: { user } } = await supabase.auth.getUser()
+  const {
+    data: { user },
+  } = await supabase.auth.getUser()
 
   if (user) {
-    console.log("Checking user in DB:", user.id);
+    console.log('Checking user in DB:', user.id)
     const dbUser = await prisma.user.findUnique({
-      where: { id: user.id }
+      where: { id: user.id },
     })
-    console.log("DB User found:", dbUser);
+    console.log('DB User found:', dbUser)
 
     if (!dbUser) {
-      console.log("User not found in DB. Creating new user and redirecting to onboarding.");
+      console.log(
+        'User not found in DB. Creating new user and redirecting to onboarding.',
+      )
       await prisma.user.create({
         data: {
           id: user.id,
           email: user.email!,
-        }
+        },
       })
-      return NextResponse.redirect(`${origin}/onboarding`)
+      return NextResponse.redirect(`${origin}/onboarding/about-you`)
     } else if (!dbUser.name) {
-      console.log("User found but name is missing. Redirecting to onboarding.");
-      return NextResponse.redirect(`${origin}/onboarding`)
+      console.log('User found but name is missing. Redirecting to onboarding.')
+      return NextResponse.redirect(`${origin}/onboarding/about-you`)
     }
-    
+
     // User is fully onboarded, proceed to next
     const forwardedHost = request.headers.get('x-forwarded-host') // original origin before load balancer
     const isLocalEnv = process.env.NODE_ENV === 'development'
