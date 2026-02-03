@@ -92,17 +92,26 @@ export default function YourJourney() {
               <p className="text-gray-500 text-sm text-center">No dimensions selected yet</p>
             )}
           </div>
-          
           <div className="mt-8 text-center py-3">
             <Link href="dimensions">
-              <Button size="sm" className=" text-xs hover:bg-destructive/10">
+              <Button size="sm" className="w-full rounded-full bg-black text-white hover:bg-gray-800 text-sm">
                 reselect your dimensions
               </Button>
             </Link>
           </div>
+          
         </main>
         <FooterNavbar />
       </div>
     </>
   );
+
+
+      //  <Link href="/your-journey"> <Button 
+      //     onClick={handleContinue} 
+      //     disabled={selectedIds.length === 0}
+      //     className="w-full rounded-full bg-black text-white hover:bg-gray-800 text-sm"
+      //   >
+      //   begin your journey
+      //   </Button></Link>
 }
