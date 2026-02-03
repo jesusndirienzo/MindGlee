@@ -18,7 +18,7 @@ export default async function ProfilePagesLayout({
     <MoodProvider>
       <div className='min-h-screen flex flex-col'>
         {user && <NavBar />}
-        <main className='flex-1 container mx-auto px-4 max-w-4xl'>
+        <main className='flex-1 container mx-auto px-4 max-w-4xl pt-10'>
           {children}
         </main>
         <footer className='border-t py-6 mt-auto hidden md:block'>
