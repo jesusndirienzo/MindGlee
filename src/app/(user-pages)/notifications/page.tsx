@@ -1,11 +1,10 @@
-
 export default function Notifications() {
   return (
-    <div className="space-y-6">
+    <div className='space-y-6'>
       <div>
-        <h1 className="text-3xl font-bold">Notifications</h1>
-        <p className="text-muted-foreground mt-2">Set your notifications.</p>
+        <h1 className='text-3xl font-bold'>Notifications</h1>
+        <p className='text-muted-foreground mt-2'>Set your notifications.</p>
       </div>
-          </div>
+    </div>
   )
 }

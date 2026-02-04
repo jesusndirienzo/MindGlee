@@ -1,13 +1,8 @@
 import { ChangeAccountInfo } from '@/components/ChangeAccountInfo'
-import { createClient } from '@/utils/supabase/server'
-import { cookies } from 'next/headers'
+import { getAuthenticatedUser } from '@/lib/auth'
 
 export default async function Account() {
-  const cookieStore = await cookies()
-  const supabase = createClient(cookieStore)
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
+  const user = await getAuthenticatedUser()
 
   return (
     <div className='container mx-auto px-4 py-8 max-w-4xl'>

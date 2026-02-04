@@ -33,7 +33,7 @@ export async function GET(request: Request) {
 
     if (!dbUser) {
       console.log(
-        'User not found in DB. Creating new user and redirecting to onboarding.',
+        'User not found in DB. Creating new user and redirecting to onboarding.'
       )
       await prisma.user.create({
         data: {

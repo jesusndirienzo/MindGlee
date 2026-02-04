@@ -1,10 +1,10 @@
-import FooterNavbar from "@/components/layout/footerNavbar";
+import YourJourney from '@/components/your-journey/your-journey'
+import { MoodTrigger } from '@/components/MoodTrigger'
 
-export default function Journey() {
+export default function YourJourneyPage() {
   return (
     <div>
-      <h1 className="text-3xl font-bold">Display journey page</h1>
-      <FooterNavbar />
+      <YourJourney />
     </div>
-  );
+  )
 }

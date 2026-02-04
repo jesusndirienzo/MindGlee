@@ -1,24 +1,18 @@
 import { NavBar } from '@/components/layout/navbar'
 import { MoodProvider } from '@/contexts/MoodContext'
-import { createClient } from '@/utils/supabase/server'
-import { cookies } from 'next/headers'
+import { getAuthenticatedUser } from '@/lib/auth'
 
 export default async function ProfilePagesLayout({
   children,
 }: {
   children: React.ReactNode
 }) {
-  const cookieStore = await cookies()
-  const supabase = createClient(cookieStore)
-
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
+  const user = await getAuthenticatedUser()
   return (
     <MoodProvider>
       <div className='min-h-screen flex flex-col'>
         {user && <NavBar />}
-        <main className='flex-1 container mx-auto px-4 max-w-4xl'>
+        <main className='flex-1 container mx-auto px-4 max-w-4xl pt-10'>
           {children}
         </main>
         <footer className='border-t py-6 mt-auto hidden md:block'>
