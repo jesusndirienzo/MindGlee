@@ -4,11 +4,14 @@ import { Button } from '@/components/ui/button'
 
 export default function Settings() {
   return (
-    <div className='flex flex-col items-center min-h-[90vh] pt-56 text-label text-bold font-semibold text-black/70'>
-      <h1 className='text-2xl text-center pb-8 font-semibold'>settings</h1>
-
-      <div className='flex flex-col gap-16 items-center w-full font-semibold text-black/70 font-size[11px] mt-12'>
-        <Link href='/dimensions' className='text-black/70'>
+    <div className="flex flex-col items-center min-h-[85vh] text-label text-bold font-semibold text-black/70">
+      <h1 className="text-2xl text-center pt-16 pb-8 font-semibold">settings</h1>
+      
+      <div className="flex flex-col gap-16 items-center w-full font-semibold text-black/70 font-size[11px] mt-12">
+        <Link href="/profile" className="text-black/70">
+          your profile
+        </Link>
+        <Link href="/dimensions" className="text-black/70">
           your dimensions
         </Link>
         <Link href='/account'>account</Link>

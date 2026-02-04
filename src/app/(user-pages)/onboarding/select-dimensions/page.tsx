@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
-import { BackButton } from "@/components/back-button/back-button";
-import { DimensionCard } from "@/components/dimension-card/dimension-card";
-import { Button } from "@/components/ui/button";
-import { dimensions } from "@/utils/mock-dimensions";
+import { useState } from "react"
+import { BackButton } from "@/components/back-button/back-button"
+import { DimensionCard } from "@/components/dimension-card/dimension-card"
+import { Button } from "@/components/ui/button"
+import { dimensions } from "@/utils/mock-dimensions"
+import Link from "next/link"
 
 export default function DimensionSelectPage() {
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
@@ -16,9 +17,11 @@ export default function DimensionSelectPage() {
   };
 
   const handleContinue = () => {
-    if (selectedIds.length === 0) return;
-    console.log("Selected dimensions:", selectedIds);
-  };
+    if (selectedIds.length === 0) return
+    // Store selected dimensions in localStorage
+    localStorage.setItem("selectedDimensions", JSON.stringify(selectedIds))
+    console.log("Selected dimensions:", selectedIds)
+  }
 
   return (
     <div className="min-h-screen bg-white p-6 flex flex-col items-center">
@@ -52,9 +55,11 @@ export default function DimensionSelectPage() {
         <p className="text-gray-500 text-sm text-center">
           You can change these anytime in settings
         </p>
+        <Link href="/anxiety-level">
         <Button onClick={handleContinue} disabled={selectedIds.length === 0}>
           begin your journey
         </Button>
+        </Link>
       </footer>
     </div>
   );
