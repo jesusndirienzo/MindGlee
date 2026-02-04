@@ -29,7 +29,7 @@ export default function AuthForm() {
       appearance={{
         theme: ThemeSupa,
         className: {
-          container: 'flex flex-col-reverse gap-3',
+          container: 'flex gap-3',
           button:
             'w-full py-4 border !border-black !rounded-full text-sm font-medium hover:!bg-gray-50 transition-all !bg-white !text-black h-auto',
           input:
@@ -62,7 +62,7 @@ export default function AuthForm() {
         },
       }}
       theme='default'
-      providers={['google']}
+      providers={['google', 'apple']}
       redirectTo={`${typeof window !== 'undefined' ? window.location.origin : ''}/auth/callback`}
     />
   )
