@@ -1,17 +1,26 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { BackButton } from '@/components/back-button/back-button'
 import { Button } from '@/components/ui/button'
+import { createClient } from '@/utils/supabase/client'
 
 export default function AboutYouPage() {
   const router = useRouter()
+  const supabase = createClient()
 
+  const [userId, setUserId] = useState<string | null>(null)
   const [formData, setFormData] = useState({
     name: '',
     age: '',
-    gender: '' as 'MALE' | 'FEMALE' | 'OTHER' | 'PREFER_NOT_TO_SAY' | '',
+    gender: '' as
+      | 'MALE'
+      | 'FEMALE'
+      | 'NON_BINARY'
+      | 'OTHER'
+      | 'PREFER_NOT_TO_SAY'
+      | '',
   })
 
   const [selectedKeywords, setSelectedKeywords] = useState<string[]>([])
@@ -50,6 +59,18 @@ export default function AboutYouPage() {
     '65+',
   ]
 
+  useEffect(() => {
+    const getUser = async () => {
+      const {
+        data: { user },
+      } = await supabase.auth.getUser()
+      if (user) {
+        setUserId(user.id)
+      }
+    }
+    getUser()
+  }, [supabase])
+
   const toggleKeyword = (word: string) => {
     setSelectedKeywords((prev) =>
       prev.includes(word)
@@ -66,9 +87,28 @@ export default function AboutYouPage() {
     formData.gender &&
     selectedKeywords.length > 0
 
-  const handleContinue = () => {
+  const handleContinue = async () => {
     if (!isFormValid) return
-    router.push('/onboarding/select-dimensions')
+
+    try {
+      const response = await fetch('/api/onboarding/user', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          userId: userId,
+          name: formData.name,
+          ageRange: formData.age,
+          gender: formData.gender,
+          topics: selectedKeywords,
+        }),
+      })
+
+      if (response.ok) {
+        router.push('/onboarding/select-dimensions')
+      }
+    } catch (error) {
+      console.error(error)
+    }
   }
 
   const inputClasses =
@@ -93,7 +133,7 @@ export default function AboutYouPage() {
         <div className='w-full space-y-6'>
           <div className='space-y-2'>
             <label className='text-lg font-bold text-black ml-1'>
-              what is your name?
+              what should we call you?
             </label>
             <input
               type='text'
@@ -148,6 +188,7 @@ export default function AboutYouPage() {
               </option>
               <option value='MALE'>male</option>
               <option value='FEMALE'>female</option>
+              <option value='NON_BINARY'>non-binary</option>
               <option value='OTHER'>other</option>
               <option value='PREFER_NOT_TO_SAY'>prefer not to say</option>
             </select>

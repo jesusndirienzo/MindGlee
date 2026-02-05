@@ -1,0 +1,20 @@
+meta {
+  name: Get Unique User
+  type: http
+  seq: 2
+}
+
+get {
+  url: http://localhost:3000/api/onboarding/user?userId=6e2c1515-e074-4d28-9413-08963e1080fc
+  body: none
+  auth: inherit
+}
+
+params:query {
+  userId: 6e2c1515-e074-4d28-9413-08963e1080fc
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
