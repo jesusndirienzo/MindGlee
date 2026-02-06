@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { Work_Sans } from 'next/font/google'
 import './globals.css'
+import { Toaster } from 'sonner'
 
 const workSans = Work_Sans({
   variable: '--font-work-sans',
@@ -23,6 +24,7 @@ export default function RootLayout({
         className={`${workSans.variable} font-sans antialiased min-h-full h-full text-foreground`}
       >
         {children}
+        <Toaster />
       </body>
     </html>
   )

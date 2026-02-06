@@ -6,6 +6,8 @@ import {Slider} from '@/components/ui/slider'
 import { useRouter } from 'next/navigation'
 import { createAssessmentLog } from '@/app/actions/anxiety-assessment'
 import {AssessmentType} from './types'
+import { toast } from "sonner"
+
 
 export default function AnxietyAssessmentContainer() {
   const [sliderValueAnxiety, setSliderValueAnxiety] = useState<number[]>([2])
@@ -30,12 +32,14 @@ const [error, setError] = useState<string | null>(null)
       )
       
       if (result.success) {
+        toast.success('Assessment saved successfully!')
         router.push('/onboarding/select-dimensions')
       } else {
+        toast.error('Failed to save assessment. Please try again')
         console.error('Failed to save assessment:', result.error)
       }
     } catch (error) {
-        setError('Failed to save assessment. Please try again')
+        toast.error('Failed to save assessment. Please try again')
       console.error('Error saving assessment:', error)
     } finally {
       setIsLoading(false)
@@ -62,11 +66,13 @@ const [error, setError] = useState<string | null>(null)
             className='w-full'
           />
           
-          <div className='text-center mt-6'>
-            <p className='text-lg font-semibold'>
-              {currentLevelAnxiety.label}
-            </p>
-          </div>
+          {hasInteractedAnxiety && (
+            <div className='text-center mt-6'>
+              <p className='text-lg font-semibold'>
+                {currentLevelAnxiety.label}
+              </p>
+            </div>
+          )}
         </div>
         <h2>How often do you avoid situations that trigger anxious thoughts or feelings?</h2>
               <div className='space-y-4'>
@@ -82,11 +88,13 @@ const [error, setError] = useState<string | null>(null)
             className='w-full'
           />
           
-          <div className='text-center mt-6'>
-            <p className='text-lg font-semibold'>
-              {currentLevelAvoidance.label}
-            </p>
-          </div>
+          {hasInteractedAvoidance && (
+            <div className='text-center mt-6'>
+              <p className='text-lg font-semibold'>
+                {currentLevelAvoidance.label}
+              </p>
+            </div>
+          )}
         </div>
       </div>
       {error && <p>{error}</p>}
