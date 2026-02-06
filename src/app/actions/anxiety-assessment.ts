@@ -21,7 +21,7 @@ export async function createAssessmentLog(anxietyLevel: AssessmentLevel, avoidan
   }
 
   try {
-    const log = await prisma.anxietyAssessment.create({
+    const log = await prisma.anxietyAssessment.create({ 
       data: {
         userId: user.id,
         anxietyLevel: anxietyLevel,
@@ -29,7 +29,7 @@ export async function createAssessmentLog(anxietyLevel: AssessmentLevel, avoidan
       },
     })
 
-    return { success: true, data: log }
+    return { success: true, data: log } 
   } catch (error) {
     return { success: false, error }
   }

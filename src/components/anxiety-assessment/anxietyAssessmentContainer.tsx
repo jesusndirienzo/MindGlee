@@ -10,39 +10,36 @@ import { toast } from "sonner"
 
 
 export default function AnxietyAssessmentContainer() {
-  const [sliderValueAnxiety, setSliderValueAnxiety] = useState<number[]>([2])
+  const [sliderValueAnxiety, setSliderValueAnxiety] = useState<number[]>([2]) //why is this an array of numbers? And why default to two?
   const [sliderValueAvoidance, setSliderValueAvoidance] = useState<number[]>([2])
   const [hasInteractedAnxiety, setHasInteractedAnxiety] = useState(false)
     const [hasInteractedAvoidance, setHasInteractedAvoidance] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
   const router = useRouter()
-const [error, setError] = useState<string | null>(null)
 
 
-  const currentLevelAnxiety = AssessmentType[sliderValueAnxiety[0]]
+  const currentLevelAnxiety = AssessmentType[sliderValueAnxiety[0]] //how do this work?
   const currentLevelAvoidance = AssessmentType[sliderValueAvoidance[0]]
 
   const handleSubmit = async () => {
-    setError(null)
-    setIsLoading(true)
+    setIsLoading(true) //say we're loading an answer
     try {
-      const result = await createAssessmentLog(
-        currentLevelAnxiety.value,
+      const result = await createAssessmentLog( //share the result with the  createAssessmentLog function in actions/anxiety-assessment.ts
+        currentLevelAnxiety.value, 
         currentLevelAvoidance.value
       )
       
-      if (result.success) {
-        toast.success('Assessment saved successfully!')
+      if (result.success) { //if this works, move us to the select dimensions page
         router.push('/onboarding/select-dimensions')
       } else {
-        toast.error('Failed to save assessment. Please try again')
+        toast.error('Failed to save assessment. Please try again') //otherwise, provide a toast please try again message
         console.error('Failed to save assessment:', result.error)
       }
     } catch (error) {
-        toast.error('Failed to save assessment. Please try again')
+        toast.error('Failed to save assessment. Please try again') //catch any errors and provide a toast please try again message. is both an else and a catch statement necessary?
       console.error('Error saving assessment:', error)
     } finally {
-      setIsLoading(false)
+      setIsLoading(false) //set to false once we're done loading, whether it succeeded or failed
     }
   }
 
@@ -62,13 +59,13 @@ const [error, setError] = useState<string | null>(null)
             }}
             min={0}
             max={4}
-            step={1}
-            className='w-full slider-beige'
+            step={1} //is this where the 2 comes in? We start in the middle of the slider? is this something added based on radix documentation?
+            className='w-full slider-beige' //this is the global css class for the slider
           />
           
-          {hasInteractedAnxiety && (
+          {hasInteractedAnxiety && ( //if the user has interacted with the slider, display the label
             <div className='text-center mt-6'>
-              <p className='text-lg font-semibold'>
+              <p className='text-lg'>
                 {currentLevelAnxiety.label}
               </p>
             </div>
@@ -90,7 +87,7 @@ const [error, setError] = useState<string | null>(null)
           
           {hasInteractedAvoidance && (
             <div className='text-center mt-6'>
-              <p className='text-lg font-semibold'>
+              <p className='text-lg'>
                 {currentLevelAvoidance.label}
               </p>
             </div>
@@ -100,7 +97,7 @@ const [error, setError] = useState<string | null>(null)
       <div className='fixed bottom-12 left-0 right-0 px-4 flex justify-center'>
         <Button 
           onClick={handleSubmit}
-          disabled={isLoading || !hasInteractedAnxiety || !hasInteractedAvoidance}
+          disabled={isLoading || !hasInteractedAnxiety || !hasInteractedAvoidance} //keep button disabled until user has interacted with both sliders and while loading
         >
           {isLoading ? 'Saving...' : 'Continue'}
         </Button>
