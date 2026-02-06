@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { Work_Sans } from 'next/font/google'
 import './globals.css'
-import { AppWrapper } from '@/components/app-wrapper/AppWrapper'
+import { AppDesignWrapper } from '@/components/app-wrapper/AppDesignWrapper'
 
 const workSans = Work_Sans({
   variable: '--font-work-sans',
@@ -21,9 +21,9 @@ export default function RootLayout({
   return (
     <html lang='es'>
       <body className='bg-color-main'>
-        <AppWrapper>
+        <AppDesignWrapper>
           <main>{children}</main>
-        </AppWrapper>
+        </AppDesignWrapper>
       </body>
     </html>
   )

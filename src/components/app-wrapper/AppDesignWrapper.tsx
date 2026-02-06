@@ -1,6 +1,6 @@
 import React from 'react'
 
-export function AppWrapper({ children }: { children: React.ReactNode }) {
+export function AppDesignWrapper({ children }: { children: React.ReactNode }) {
   return (
     <div
       className='
