@@ -44,4 +44,16 @@ export const dimensions = [
     icon: Apple,
     description: 'mindful eating',
   },
+  {
+    id: '1',
+    name: 'nutrition',
+    icon: Apple,
+    description: 'mindful eating',
+  },
+  {
+    id: '2',
+    name: 'nutrition',
+    icon: Apple,
+    description: 'mindful eating',
+  },
 ]

@@ -14,7 +14,7 @@ export default async function ProfilePagesLayout({
         {user && <NavBar />}
 
         <main className='flex-1 overflow-hidden'>
-          <div className='px-5 py-5'>{children}</div>
+          <div>{children}</div>
         </main>
 
         <footer className='border-t py-6 mt-auto hidden md:block'>

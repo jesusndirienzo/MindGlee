@@ -23,7 +23,7 @@ export function DimensionCard({
     <Card
       onClick={onSelect}
       className={cn(
-        'flex items-center gap-5 h-21 px-5',
+        'flex items-center gap-5 h-[80px] px-5',
         'transition-colors duration-300',
         isSelected ? color : 'bg-inherent'
       )}

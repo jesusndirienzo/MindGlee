@@ -5,6 +5,7 @@ import { BackButton } from '@/components/ui/BackButton'
 import { DimensionCard } from '@/components/ui/DimensionCard'
 import { dimensions } from '@/utils/mock-dimensions'
 import { FixedButton } from '@/components/ui/FixedButton'
+import PageLayout from '@/components/page-layout/PageLayout'
 
 const CARD_COLORS = [
   'bg-violet',
@@ -44,27 +45,21 @@ export default function DimensionSelectPage() {
   }
 
   return (
-    <div className='relative flex flex-col h-[calc(100vh-64px-80px)]'>
-      <div className='absolute top-0 left-0 z-20'>
-        <BackButton fallbackRoute='/onboarding/about-you' />
-      </div>
-
-      {/* FIXED TITLE */}
-      <div className='h-18' />
-      <div className='flex-shrink-0'>
-        <div className='h-34 flex flex-col items-center gap-2 text-center'>
-          <h1 className='title'>personalize your journey</h1>
-          <p className='secondary text-gray-500'>
-            choose what feels most helpful for you
-            <br />
-            you can always change them later
-          </p>
-        </div>
-      </div>
-
-      {/* SCROLLABLE CONTENT */}
-      <div className='flex-1 overflow-y-auto'>
-        <div className='w-full space-y-4 pb-4'>
+    <div className='relative flex flex-col h-screen'>
+      <PageLayout
+        leftComponent={<BackButton fallbackRoute='/onboarding/about-you' />}
+        title={
+          <div>
+            <h1 className='title'>personalize your journey</h1>
+            <p className='secondary text-gray-500'>
+              choose what feels most helpful for you
+              <br />
+              you can always change them later
+            </p>
+          </div>
+        }
+      >
+        <div className='w-full space-y-[20px] pb-4'>
           {dimensionsWithColors.map((dim) => (
             <DimensionCard
               key={dim.id}
@@ -77,7 +72,7 @@ export default function DimensionSelectPage() {
             />
           ))}
         </div>
-      </div>
+      </PageLayout>
 
       {/* Footer */}
       <div className='flex-shrink-0'>

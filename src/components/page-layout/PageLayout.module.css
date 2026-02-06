@@ -1,0 +1,111 @@
+.container {
+  min-height: 0;
+  height: 100%;
+  background-color: var(--bg-color-main);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.content {
+  flex: 1;
+  min-height: 0; /* CRÍTICO */
+  display: flex;
+  flex-direction: column;
+  overflow: hidden; /* scroll NÃO é aqui */
+
+  padding-top: var(--spacing-vertical-main);
+  padding-left: var(--spacing-horizontal-main);
+  padding-right: var(--spacing-horizontal-main);
+}
+
+.titleContainer {
+  flex-shrink: 0; /* não deixa o título “comer” a área scroll */
+  margin-bottom: 16px; /* opcional */
+  display: flex;
+}
+
+.scrollArea {
+  flex: 1;
+  min-height: 0; /* CRÍTICO */
+  overflow-y: auto; /* scroll É aqui */
+  overflow-x: hidden;
+  padding-bottom: 16px; /* opcional */
+}
+
+.header {
+  position: relative;
+  height: 80px;
+  z-index: 10;
+  flex-shrink: 0;
+}
+
+.headerLeft {
+  position: absolute;
+  left: var(--spacing-horizontal-main);
+  top: var(--spacing-vertical-main);
+  z-index: 11;
+}
+
+.headerRight {
+  position: absolute;
+  right: var(--spacing-horizontal-main);
+  top: var(--spacing-vertical-main);
+  z-index: 11;
+}
+
+.titleContainer[data-align='center'] {
+  justify-content: center;
+  text-align: center;
+}
+
+/* Scrollbar customizado */
+.content::-webkit-scrollbar {
+  width: 1px;
+}
+
+.content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.content::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+/* Responsivo - usando breakpoints do projeto */
+@media (max-width: 768px) {
+  /* var(--breakpoint-tablet) */
+  .header {
+    height: 70px;
+  }
+
+  .headerLeft,
+  .headerRight {
+    top: 20px;
+  }
+
+  .content {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .titleContainer {
+    margin-bottom: 68px;
+  }
+}
+
+@media (max-width: 640px) {
+  /* var(--breakpoint-mobile) */
+  .headerLeft {
+    left: 20px;
+  }
+
+  .headerRight {
+    right: 20px;
+  }
+
+  .content {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
