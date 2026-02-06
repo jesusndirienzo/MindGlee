@@ -7,3 +7,11 @@ export const AssessmentType: { value: AssessmentLevel; label: string }[] = [
   { value: 'VERY', label: 'Very' },
   { value: 'EXTREMELY', label: 'Extremely' },
 ]
+
+export interface AssessmentSliderProps {
+  question: string
+  value: number[]
+  onValueChange: (value: number[]) => void
+  onInteract: () => void
+  hasInteracted: boolean
+}
