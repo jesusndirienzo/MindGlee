@@ -2,11 +2,11 @@
 
 import { useState } from 'react'
 import { Button } from '@/components/ui/button'
-import { Slider } from '@/components/ui/slider'
 import { useRouter } from 'next/navigation'
 import { createAssessmentLog } from '@/app/actions/anxiety-assessment'
-import { AssessmentType } from './types'
 import { toast } from 'sonner'
+import AssessmentSlider from './assessmentSlider'
+import { AssessmentType } from './types'
 
 export default function AnxietyAssessmentContainer() {
   const [sliderValueAnxiety, setSliderValueAnxiety] = useState<number[]>([2])
@@ -50,52 +50,21 @@ export default function AnxietyAssessmentContainer() {
       </h1>
 
       <div className='space-y-6'>
-        <h2 className='font-bold text-lg text-center py-14'>
-          How often have you felt anxious this past month?
-        </h2>
+        <AssessmentSlider
+          question='How often have you felt anxious this past month?'
+          value={sliderValueAnxiety}
+          onValueChange={setSliderValueAnxiety}
+          onInteract={() => setHasInteractedAnxiety(true)}
+          hasInteracted={hasInteractedAnxiety}
+        />
 
-        <div className='space-y-4'>
-          <Slider
-            value={sliderValueAnxiety}
-            onValueChange={(value) => {
-              setSliderValueAnxiety(value)
-              setHasInteractedAnxiety(true)
-            }}
-            min={0}
-            max={4}
-            step={1}
-            className='w-full slider-beige'
-          />
-
-          {hasInteractedAnxiety && (
-            <div className='text-center mt-6'>
-              <p className='text-lg'>{currentLevelAnxiety.label}</p>
-            </div>
-          )}
-        </div>
-        <h2 className='font-bold text-lg text-center py-10'>
-          How often have you avoided situations that trigger anxious thoughts or
-          feelings this past month?
-        </h2>
-        <div className='space-y-4'>
-          <Slider
-            value={sliderValueAvoidance}
-            onValueChange={(value) => {
-              setSliderValueAvoidance(value)
-              setHasInteractedAvoidance(true)
-            }}
-            min={0}
-            max={4}
-            step={1}
-            className='w-full slider-beige'
-          />
-
-          {hasInteractedAvoidance && (
-            <div className='text-center mt-6'>
-              <p className='text-lg'>{currentLevelAvoidance.label}</p>
-            </div>
-          )}
-        </div>
+        <AssessmentSlider
+          question='How often have you avoided situations that trigger anxious thoughts or feelings this past month?'
+          value={sliderValueAvoidance}
+          onValueChange={setSliderValueAvoidance}
+          onInteract={() => setHasInteractedAvoidance(true)}
+          hasInteracted={hasInteractedAvoidance}
+        />
       </div>
       <div className='fixed bottom-12 left-0 right-0 px-4 flex justify-center'>
         <Button
