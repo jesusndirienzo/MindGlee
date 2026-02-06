@@ -9,7 +9,8 @@ const features = [
   {
     icon: Compass,
     title: 'Custom Journeys',
-    description: 'Long-term growth tailored to your specific goals.',
+    description:
+      'Combine techniques from different disciplines into a path that fits your goals.',
   },
   {
     icon: BarChart3,
@@ -30,12 +31,12 @@ export default function MoreDetails() {
     <div className='flex flex-col min-h-screen items-center text-white text-center font-semibold drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)] px-6 py-12'>
       <motion.div className='space-y-2' layoutId='title-container'>
         <motion.p
-          className='text-xl'
+          className='landing-welcome'
           layoutId='welcome-text'
           animate={{ opacity: 0, height: 0 }}
           transition={{ duration: 0.3 }}
         />
-        <motion.h1 className='text-5xl tracking-tighter' layoutId='title'>
+        <motion.h1 className='logo-md' layoutId='title'>
           mindglee
         </motion.h1>
       </motion.div>
@@ -45,13 +46,11 @@ export default function MoreDetails() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
       >
-        <h2 className='text-2xl font-bold tracking-tight'>
-          Your Science-Backed Path to Social Ease
-        </h2>
-        <p className='text-base font-semibold opacity-90 leading-relaxed'>
-          Mindglee creates a personalized roadmap for social anxiety using only
-          the methods you trust—from clinical psychology to nutrition and art
-          therapy.
+        <h2 className='landing-heading'>A Holistic Path to Calm</h2>
+        <p className='landing-body opacity-90'>
+          Mindglee blends multiple disciplines—clinical psychology, nutrition,
+          movement, and art therapy—into one personalized journey. You choose
+          the approaches that resonate with you.
         </p>
       </motion.div>
 
@@ -66,8 +65,8 @@ export default function MoreDetails() {
               <feature.icon className='w-5 h-5' />
             </div>
             <div>
-              <h3 className='text-lg font-bold'>{feature.title}</h3>
-              <p className='text-sm font-normal opacity-90'>
+              <h3 className='landing-feature-title'>{feature.title}</h3>
+              <p className='landing-feature-desc opacity-90'>
                 {feature.description}
               </p>
             </div>
@@ -88,6 +87,11 @@ export default function MoreDetails() {
         <Link href='/login'>
           <Button variant='fill' className='w-full'>
             Start Your Journey
+          </Button>
+        </Link>
+        <Link href='/login'>
+          <Button variant='whiteLink'>
+            I already have an account. Log me in
           </Button>
         </Link>
       </motion.div>
