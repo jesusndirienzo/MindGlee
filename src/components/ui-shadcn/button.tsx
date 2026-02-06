@@ -10,7 +10,7 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          'border border-black shadow-sm hover:bg-accent hover:text-accent-foreground cursor-pointer rounded-2xl',
+          'border border-black shadow-sm hover:bg-accent hover:text-accent-foreground cursor-pointer rounded-full',
         outline:
           'border border-input text-primary-foreground shadow-sm hover:border-gray-300 hover:text-gray-300 cursor-pointer rounded-2xl',
         SCNdefault:
@@ -25,7 +25,7 @@ const buttonVariants = cva(
         link: 'text-primary underline-offset-4 hover:underline',
       },
       size: {
-        default: 'h-9 px-4 py-2 w-[320px]',
+        default: 'h-11 px-4 py-2 w-full',
         SCNdefault: 'h-9 px-4 py-2',
         sm: 'h-8 rounded-md px-3 text-xs',
         lg: 'h-10 rounded-md px-8',

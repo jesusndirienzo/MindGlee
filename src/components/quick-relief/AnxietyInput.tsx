@@ -1,6 +1,6 @@
 'use client'
 
-import { Input } from '../ui/input'
+import { Input } from '../ui-shadcn/input'
 
 interface Props {
   value: string

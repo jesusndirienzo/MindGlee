@@ -20,7 +20,7 @@ export default function RootLayout({
   return (
     <html lang='en'>
       <body
-        className={`${workSans.variable} font-sans antialiased min-h-full h-full text-foreground`}
+        className={`${workSans.variable} font-sans antialiased h-full text-foreground`}
       >
         {children}
       </body>

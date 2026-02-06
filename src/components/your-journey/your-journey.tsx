@@ -1,8 +1,8 @@
 'use client'
 
 import { useState } from 'react'
-import { DimensionCard } from '../dimension-card/dimension-card'
-import { Button } from '../ui/button'
+import { DimensionCard } from '../ui/DimensionCard'
+import { Button } from '../ui-shadcn/button'
 import FooterNavbar from '../layout/footerNavbar'
 import { dimensions } from '@/utils/mock-dimensions'
 import Link from 'next/link'

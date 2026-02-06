@@ -2,8 +2,8 @@
 
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
-import { BackButton } from '@/components/back-button/back-button'
-import { Button } from '@/components/ui/button'
+import { BackButton } from '@/components/ui/BackButton'
+import { Button } from '@/components/ui-shadcn/button'
 import { createClient } from '@/utils/supabase/client'
 
 export default function AboutYouPage() {

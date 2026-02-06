@@ -5,7 +5,7 @@ import {
   ChartNoAxesColumnIncreasing,
   CircleUserRound,
 } from 'lucide-react'
-import { Separator } from '@/components/ui/separator'
+import { Separator } from '@/components/ui-shadcn/separator'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 

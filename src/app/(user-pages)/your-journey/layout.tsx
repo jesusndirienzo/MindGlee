@@ -1,7 +1,7 @@
 'use client'
 
-import { BackButton } from '@/components/back-button/back-button'
-import { MoodTrigger } from '@/components/MoodTrigger'
+import { BackButton } from '@/components/ui/BackButton'
+import { MoodTrigger } from '@/components/ui/MoodTrigger'
 import { ReactNode } from 'react'
 
 export default function YourJourneyLayout({

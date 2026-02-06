@@ -1,9 +1,9 @@
 'use client'
 
 import { useState } from 'react'
-import { BackButton } from '@/components/back-button/back-button'
-import { DimensionCard } from '@/components/dimension-card/dimension-card'
-import { Button } from '@/components/ui/button'
+import { BackButton } from '@/components/ui/BackButton'
+import { DimensionCard } from '@/components/ui/DimensionCard'
+import { Button } from '@/components/ui-shadcn/button'
 import { dimensions } from '@/utils/mock-dimensions'
 import Link from 'next/link'
 

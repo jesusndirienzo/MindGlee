@@ -1,4 +1,4 @@
-import { Button } from '@/components/ui/button'
+import { Button } from '@/components/ui-shadcn/button'
 import AnimatedGradientBackground from '@/components/AnimatedGradientBackground'
 import Link from 'next/link'
 

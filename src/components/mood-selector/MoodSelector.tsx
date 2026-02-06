@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useEffect, useMemo, useRef, useState } from 'react'
-import { NextButton } from '../NextButton'
+import { NextButton } from '../ui/NextButton'
 import type { MoodSelectorProps, Position } from './types'
 import { getMood, getColor, getPosition } from './helpers'
 
