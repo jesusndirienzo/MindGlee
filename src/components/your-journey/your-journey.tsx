@@ -74,11 +74,11 @@ export default function YourJourney() {
 
   return (
     <>
-      <div className='min-h-screen bg-white flex flex-col'>
+      <div className='min-h-screen flex flex-col'>
         <header className='w-full max-w-md px-6 pt-6 pb-4 flex justify-start mx-auto flex-shrink-0'></header>
 
         <main className='w-full max-w-md flex-1 flex flex-col mx-auto px-10 pb-48 sm:pb-20'>
-          <h1 className='text-2xl font-bold mb-4 text-center text-black py-6'>
+          <h1 className='title mb-4 text-center text-black py-6'>
             your journey
           </h1>
 
@@ -95,7 +95,7 @@ export default function YourJourney() {
                 />
               ))
             ) : (
-              <p className='text-gray-500 text-sm text-center'>
+              <p className='text-gray-500 subtitle text-center'>
                 No dimensions selected yet
               </p>
             )}

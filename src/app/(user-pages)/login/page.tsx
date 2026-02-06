@@ -11,7 +11,7 @@ export default async function LoginPage() {
   }
 
   return (
-    <div className='flex flex-col items-center min-h-screen bg-white px-8 font-sans tracking-tight'>
+    <div className='flex flex-col items-center min-h-screen px-8 font-sans tracking-tight'>
       {/* Top Navigation */}
       <div className='w-full flex justify-start mt-6 mb-12'>
         <BackButton />
