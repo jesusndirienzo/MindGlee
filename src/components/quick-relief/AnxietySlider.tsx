@@ -7,11 +7,11 @@ interface Props {
   onChange: (val: number[]) => void
 }
 
-export default function TimeSlider({ value, onChange }: Props) {
+export default function AnxietySlider({ value, onChange }: Props) {
   return (
     <div className='w-full space-y-6'>
       <p className='text-center text-slate-500 text-sm font-light'>
-        how long do you want to spend?
+        rate your current anxiety level?
       </p>
       <div className='relative pt-2 px-2'>
         <Slider
@@ -24,7 +24,7 @@ export default function TimeSlider({ value, onChange }: Props) {
         />
         <div className='flex justify-center mt-4'>
           <span className='text-sm text-slate-400 font-light'>
-            {value[0]} min
+            {value[0]} 
           </span>
         </div>
       </div>

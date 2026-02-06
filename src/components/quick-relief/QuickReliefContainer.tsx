@@ -1,25 +1,24 @@
 'use client'
 
 import { useState } from 'react'
-import AnxietyInput from './AnxietyInput'
-import TimeSlider from './TimeSlider'
+import AnxietySlider from './AnxietySlider'
 import { Button } from '@/components/ui/button'
 import { createQuickReliefLog } from '@/app/actions/quick-relief'
 import { useRouter } from 'next/navigation'
-
+import { AssessmentType } from './types'
 export default function QuickReliefContainer() {
-  const [reason, setReason] = useState('')
-  const [minutes, setMinutes] = useState<number[]>([5])
   const [isLoading, setIsLoading] = useState(false)
+  const [anxietyLevel, setAnxietyLevel] = useState<number[]>([1])
+  const [hasInteracted, setHasInteracted] = useState(false)
 
   const router = useRouter()
 
   const handleStart = async () => {
-    if (!reason.trim()) return
 
-    setIsLoading(true)
+    setIsLoading(true)  
     try {
-      const result = await createQuickReliefLog(reason, minutes[0])
+      // You may want to pass reason and minutes, but for now just pass anxietyLevel
+      const result = await createQuickReliefLog('', 0, AssessmentType[anxietyLevel[0]].value)
 
       if (result.success) {
         router.push(`/quick-relief/exercise/${result.data?.id}`)
@@ -35,14 +34,14 @@ export default function QuickReliefContainer() {
 
   return (
     <div className='flex-1 flex flex-col justify-center space-y-16 pb-40'>
-      <AnxietyInput value={reason} onChange={setReason} />
-
-      <TimeSlider value={minutes} onChange={setMinutes} />
-
+      <AnxietySlider value={anxietyLevel} onChange={(val: number[]) => {
+        setAnxietyLevel(val)
+        setHasInteracted(true)
+      }} />
       <div className='w-full'>
         <Button
           onClick={handleStart}
-          disabled={isLoading || !reason.trim()}
+          disabled={isLoading || !hasInteracted}
           variant='outline'
           className='w-full h-14 rounded-full border-black text-slate-800 text-lg font-normal hover:bg-slate-50 transition-all active:scale-[0.98]'
         >
