@@ -7,14 +7,15 @@ datasource db {
 }
 
 model User {
-  id          String   @id @default(uuid())
-  email       String   @unique
+  id          String    @id @default(uuid())
+  email       String    @unique
   name        String?
-  age         Int?     // this was date of birth before, but we are asking the user his age
+  // Changed from age (Int) to ageRange (Enum) to better categorize users for tailored content
+  ageRange    AgeRange? 
   gender      Gender? 
-  location    String?  // Initially static, can store city/country
-  helpContext String?  // This is for the "What would you like to have help with?" question
-  createdAt   DateTime @default(now())
+  location    String?   // Initially static, can store city/country
+  helpContext String?   // This is for the "What would you like to have help with?" question
+  createdAt   DateTime  @default(now())
 
   // Relations
   anxietyLogs         AnxietyLog[]
@@ -22,6 +23,19 @@ model User {
   quickReliefLogs     QuickReliefLog[]
   journeyLogs         JourneyLog[]
   anxietyAssessments  AnxietyAssessment[]
+  
+  // Relation to allow choosing between 1 and 3 topics
+  situationTopics   SituationTopic[]
+}
+
+model SituationTopic {
+  id          String @id @default(uuid())
+  sanityId    String @unique // Matches the _id from Sanity
+  name        String
+  title       String
+
+  // Back-relation to users
+  users       User[]
 }
 
 model AnxietyLog {
@@ -41,16 +55,16 @@ model JourneyPreference {
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  @@unique([userId, dimensionId]) // Prevent duplicate preferences
+  @@unique([userId, dimensionId]) 
 }
 
 model QuickReliefLog {
   id                String   @id @default(uuid())
   userId            String
-  userInput         String   // Raw natural language input
-  llmCategory       String   // The category decided by the LLM
-  requestedDuration Int?     // In minutes
-  sanityActivityId  String   // Reference to Sanity CMS document ID
+  userInput         String   
+  llmCategory       String   
+  requestedDuration Int?     
+  sanityActivityId  String   
   completedAt       DateTime @default(now())
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
@@ -59,8 +73,8 @@ model QuickReliefLog {
 model JourneyLog {
   id               String   @id @default(uuid())
   userId           String
-  sanityActivityId String   // Reference to Sanity CMS document ID
-  duration         Int?     // In minutes - actual or requested duration
+  sanityActivityId String   
+  duration         Int?     
   completedAt      DateTime @default(now())
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
@@ -79,6 +93,7 @@ model AnxietyAssessment {
 enum Gender {
   MALE
   FEMALE
+  NON_BINARY
   OTHER
   PREFER_NOT_TO_SAY
 }
@@ -89,4 +104,14 @@ enum AssessmentLevel {
   MODERATELY
   VERY
   EXTREMELY
+}
+
+enum AgeRange {
+  UNDER_18
+  FROM_18_TO_24
+  FROM_25_TO_34
+  FROM_35_TO_44
+  FROM_45_TO_54
+  FROM_55_TO_64
+  OVER_65
 }

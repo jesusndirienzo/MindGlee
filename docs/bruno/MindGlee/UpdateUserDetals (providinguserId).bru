@@ -1,0 +1,26 @@
+meta {
+  name: UpdateUserDetals (providinguserId)
+  type: http
+  seq: 1
+}
+
+post {
+  url: http://localhost:3000/api/onboarding/user
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "userId": "e2773983-bced-485c-801e-8fff97d638b4",
+    "name": "Nafe Bruno Test",
+    "ageRange": "25-34",
+    "gender": "MALE",
+    "topics": ["Public speaking", "Dating"]
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
