@@ -10,10 +10,10 @@ interface Props {
 
 export default function AnxietySlider({ value, onChange }: Props) {
   return (
-    <div className='w-full space-y-6'>
-      <h1 className='text-center font-light'>
-        rate your current anxiety level?
-      </h1>
+    <div className='w-full'>
+<h1 className='text-2xl font-bold mb-4 text-center text-black'>
+  how is your anxiety right now?
+</h1>
       <div className='relative pt-2 px-2'>
         <Slider
           value={value}
@@ -21,10 +21,10 @@ export default function AnxietySlider({ value, onChange }: Props) {
           max={10}
           step={1}
           onValueChange={onChange}
-          className='w-full max-w-4-xl cursor-pointer'
+          className='w-full max-w-4-xl cursor-pointer pt-10 pb-5'
         />
         <div className='flex justify-center mt-4'>
-          <span className='text-sm text-slate-400 font-light'>
+          <span className='text-sm text-slate-400 font-light pb-5'>
             {AssessmentType[value[0] - 1].label} 
           </span>
         </div>

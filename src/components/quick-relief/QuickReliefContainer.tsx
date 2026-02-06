@@ -33,12 +33,12 @@ export default function QuickReliefContainer() {
   }
 
   return (
-    <div className='flex-1 flex flex-col justify-center space-y-16 pb-40'>
+    <div className='flex-1 flex flex-col justify-start space-y-2 pb-20'>
       <AnxietySlider value={anxietyLevel} onChange={(val: number[]) => {
         setAnxietyLevel(val)
         setHasInteracted(true)
       }} />
-      <div className='w-full'>
+      <div className='fixed left-0 right-0 bottom-15 px-4 flex justify-center'>
         <Button
           onClick={handleStart}
           disabled={isLoading || !hasInteracted}
