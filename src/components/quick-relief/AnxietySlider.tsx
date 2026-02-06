@@ -15,6 +15,11 @@ export default function AnxietySlider({ value, onChange }: Props) {
   how is your anxiety right now?
 </h1>
       <div className='relative pt-2 px-2'>
+        <div className='flex justify-center mt-4'>
+          <span className='text-sm text-slate-400 font-medium pb-5' style={{ color: AssessmentType[value[0] - 1].color }}>
+            {AssessmentType[value[0] - 1].label} 
+          </span>
+        </div>
         <Slider
           value={value}
           min={1}
@@ -23,11 +28,6 @@ export default function AnxietySlider({ value, onChange }: Props) {
           onValueChange={onChange}
           className='w-full max-w-4-xl cursor-pointer pt-10 pb-5'
         />
-        <div className='flex justify-center mt-4'>
-          <span className='text-sm text-slate-400 font-light pb-5'>
-            {AssessmentType[value[0] - 1].label} 
-          </span>
-        </div>
       </div>
     </div>
   )
