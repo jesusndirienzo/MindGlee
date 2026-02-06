@@ -48,10 +48,10 @@ const [error, setError] = useState<string | null>(null)
 
   return (
     <div className='flex-1 flex flex-col justify-center space-y-8 pb-40 px-4'>
-      <h1 className='font-bold text-2xl'>Managing your anxiety</h1>
+      <h1 className='font-bold text-2xl text-center py-8'>Managing your anxiety</h1>
       
       <div className='space-y-6'>
-        <h2 className='font-bold text-lg'>How anxious are you feeling right now?</h2>
+        <h2 className='font-bold text-lg text-center py-14'>How often have you felt anxious this past month?</h2>
         
         <div className='space-y-4'>
           <Slider 
@@ -63,7 +63,7 @@ const [error, setError] = useState<string | null>(null)
             min={0}
             max={4}
             step={1}
-            className='w-full'
+            className='w-full slider-beige'
           />
           
           {hasInteractedAnxiety && (
@@ -74,7 +74,7 @@ const [error, setError] = useState<string | null>(null)
             </div>
           )}
         </div>
-        <h2>How often do you avoid situations that trigger anxious thoughts or feelings?</h2>
+        <h2 className='font-bold text-lg text-center py-10'>How often have you avoided situations that trigger anxious thoughts or feelings this past month?</h2>
               <div className='space-y-4'>
           <Slider 
             value={sliderValueAvoidance}
@@ -85,7 +85,7 @@ const [error, setError] = useState<string | null>(null)
             min={0}
             max={4}
             step={1}
-            className='w-full'
+            className='w-full slider-beige'
           />
           
           {hasInteractedAvoidance && (
@@ -98,13 +98,14 @@ const [error, setError] = useState<string | null>(null)
         </div>
       </div>
       {error && <p>{error}</p>}
-      <Button 
-        onClick={handleSubmit}
-        disabled={isLoading || !hasInteractedAnxiety || !hasInteractedAvoidance}
-        className='mt-8'
-      >
-        {isLoading ? 'Saving...' : 'Continue'}
-      </Button>
+      <div className='fixed bottom-12 left-0 right-0 px-4 flex justify-center'>
+        <Button 
+          onClick={handleSubmit}
+          disabled={isLoading || !hasInteractedAnxiety || !hasInteractedAvoidance}
+        >
+          {isLoading ? 'Saving...' : 'Continue'}
+        </Button>
+      </div>
     </div>
   )
 }
