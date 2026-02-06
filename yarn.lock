@@ -15618,7 +15618,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"semver@npm:7.7.3, semver@npm:^7.3.4, semver@npm:^7.3.5, semver@npm:^7.3.8, semver@npm:^7.7.1, semver@npm:^7.7.2, semver@npm:^7.7.3":
+"semver@npm:7.7.3, semver@npm:^7.3.4, semver@npm:^7.3.8, semver@npm:^7.7.1, semver@npm:^7.7.2, semver@npm:^7.7.3":
   version: 7.7.3
   resolution: "semver@npm:7.7.3"
   bin:
@@ -15633,6 +15633,15 @@ __metadata:
   bin:
     semver: bin/semver.js
   checksum: 10c0/e3d79b609071caa78bcb6ce2ad81c7966a46a7431d9d58b8800cfa9cb6a63699b3899a0e4bcce36167a284578212d9ae6942b6929ba4aa5015c079a67751d42d
+  languageName: node
+  linkType: hard
+
+"semver@npm:^7.3.5":
+  version: 7.7.4
+  resolution: "semver@npm:7.7.4"
+  bin:
+    semver: bin/semver.js
+  checksum: 10c0/5215ad0234e2845d4ea5bb9d836d42b03499546ddafb12075566899fc617f68794bb6f146076b6881d755de17d6c6cc73372555879ec7dce2c2feee947866ad2
   languageName: node
   linkType: hard
 
@@ -16425,8 +16434,8 @@ __metadata:
   linkType: hard
 
 "supabase@npm:^2.75.4":
-  version: 2.75.4
-  resolution: "supabase@npm:2.75.4"
+  version: 2.75.5
+  resolution: "supabase@npm:2.75.5"
   dependencies:
     bin-links: "npm:^6.0.0"
     https-proxy-agent: "npm:^7.0.2"
@@ -16434,7 +16443,7 @@ __metadata:
     tar: "npm:7.5.7"
   bin:
     supabase: bin/supabase
-  checksum: 10c0/a4dd7699cf4505b61c71d6b05a2ad3343c80c1dbd4114dc3c55c1e45602ccca0507fa207d40ba89e6972b47b0c280b1ae197193ae8e7d952dc9ba552d417c470
+  checksum: 10c0/9279499750ef06ec782c1836202923042e9bfb8dd839f670c21d16a5ee5cc62d5219c08d6d3e259fb3e326ee365f804ba82407896c0215c107d89ad204c6174c
   languageName: node
   linkType: hard
 
