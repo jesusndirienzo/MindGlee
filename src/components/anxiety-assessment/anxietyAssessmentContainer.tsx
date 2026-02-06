@@ -97,7 +97,6 @@ const [error, setError] = useState<string | null>(null)
           )}
         </div>
       </div>
-      {error && <p>{error}</p>}
       <div className='fixed bottom-12 left-0 right-0 px-4 flex justify-center'>
         <Button 
           onClick={handleSubmit}

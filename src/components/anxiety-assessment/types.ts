@@ -1,4 +1,4 @@
-export type AssessmentLevel = 'NOT_AT_ALL' | 'SLIGHTLY' | 'MODERATELY' | 'VERY' | 'EXTREMELY'
+import {AssessmentLevel} from '@prisma/client'
 
 export const AssessmentType: { value: AssessmentLevel; label: string }[] = [
   { value: 'NOT_AT_ALL', label: 'Not at all' },
