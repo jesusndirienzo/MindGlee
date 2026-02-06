@@ -45,7 +45,7 @@ export default function QuickReliefContainer() {
           variant='outline'
           className='w-full h-14 rounded-full border-black text-slate-800 text-lg font-normal hover:bg-slate-50 transition-all active:scale-[0.98]'
         >
-          {isLoading ? 'starting...' : 'start'}
+          {isLoading ? 'starting...' : 'continue'}
         </Button>
       </div>
     </div>

@@ -16,12 +16,12 @@ export default function AnxietySlider({ value, onChange }: Props) {
 </h1>
       <div className='relative pt-2 px-2'>
         <div className='flex justify-center mt-4'>
-          <span className='text-sm text-slate-400 font-medium pb-5' style={{ color: AssessmentType[value[0] - 1].color }}>
+          <span className='text-sm text-slate-400 font-medium pb-5 pt-6' style={{ color: AssessmentType[value[0] - 1].color }}>
             {AssessmentType[value[0] - 1].label} 
           </span>
         </div>
         {AssessmentType[value[0] - 1].description && (
-          <div className='flex justify-center mt-4'>
+          <div className='flex justify-center mt-4 pt-6'>
             <span className='text-sm text-slate-400 font-medium'>
               {AssessmentType[value[0] - 1].description}
             </span>
