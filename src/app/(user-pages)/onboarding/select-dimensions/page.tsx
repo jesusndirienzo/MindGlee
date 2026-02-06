@@ -24,7 +24,7 @@ export default function DimensionSelectPage() {
   }
 
   return (
-    <div className='min-h-screen bg-white p-6 flex flex-col items-center'>
+    <div className='min-h-screen p-6 flex flex-col items-center'>
       <header className='w-full max-w-md mb-8 flex justify-start'>
         <BackButton fallbackRoute='/onboarding/about-you' />
       </header>
