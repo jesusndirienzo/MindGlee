@@ -19,11 +19,9 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang='en'>
-      <body
-        className={`${workSans.variable} font-sans antialiased min-h-full h-full text-foreground`}
-      >
-        {children}
+    <html lang='es'>
+      <body className={`${workSans.variable} font-sans antialiased bg-color-main`}>
+        <main>{children}</main>
         <Toaster />
       </body>
     </html>
