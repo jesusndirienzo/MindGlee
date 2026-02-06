@@ -10,13 +10,18 @@ import {AssessmentType} from './types'
 export default function AnxietyAssessmentContainer() {
   const [sliderValueAnxiety, setSliderValueAnxiety] = useState<number[]>([2])
   const [sliderValueAvoidance, setSliderValueAvoidance] = useState<number[]>([2])
+  const [hasInteractedAnxiety, setHasInteractedAnxiety] = useState(false)
+    const [hasInteractedAvoidance, setHasInteractedAvoidance] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
   const router = useRouter()
+const [error, setError] = useState<string | null>(null)
+
 
   const currentLevelAnxiety = AssessmentType[sliderValueAnxiety[0]]
   const currentLevelAvoidance = AssessmentType[sliderValueAvoidance[0]]
 
   const handleSubmit = async () => {
+    setError(null)
     setIsLoading(true)
     try {
       const result = await createAssessmentLog(
@@ -25,12 +30,12 @@ export default function AnxietyAssessmentContainer() {
       )
       
       if (result.success) {
-        console.log('Selected dimensions are:' + sliderValueAnxiety + currentLevelAnxiety.value + ' and ' + sliderValueAvoidance + currentLevelAvoidance.value          )
         router.push('/onboarding/select-dimensions')
       } else {
         console.error('Failed to save assessment:', result.error)
       }
     } catch (error) {
+        setError('Failed to save assessment. Please try again')
       console.error('Error saving assessment:', error)
     } finally {
       setIsLoading(false)
@@ -47,7 +52,10 @@ export default function AnxietyAssessmentContainer() {
         <div className='space-y-4'>
           <Slider 
             value={sliderValueAnxiety}
-            onValueChange={setSliderValueAnxiety}
+            onValueChange={(value) => {
+              setSliderValueAnxiety(value)
+              setHasInteractedAnxiety(true)
+            }}
             min={0}
             max={4}
             step={1}
@@ -60,10 +68,14 @@ export default function AnxietyAssessmentContainer() {
             </p>
           </div>
         </div>
+        <h2>How often do you avoid situations that trigger anxious thoughts or feelings?</h2>
               <div className='space-y-4'>
           <Slider 
             value={sliderValueAvoidance}
-            onValueChange={setSliderValueAvoidance}
+            onValueChange={(value) => {
+              setSliderValueAvoidance(value)
+              setHasInteractedAvoidance(true)
+            }}
             min={0}
             max={4}
             step={1}
@@ -77,9 +89,10 @@ export default function AnxietyAssessmentContainer() {
           </div>
         </div>
       </div>
+      {error && <p>{error}</p>}
       <Button 
         onClick={handleSubmit}
-        disabled={isLoading}
+        disabled={isLoading || !hasInteractedAnxiety || !hasInteractedAvoidance}
         className='mt-8'
       >
         {isLoading ? 'Saving...' : 'Continue'}
