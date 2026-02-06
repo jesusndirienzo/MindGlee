@@ -52,7 +52,7 @@ export default function DimensionSelectPage() {
       {/* FIXED TITLE */}
       <div className='h-18' />
       <div className='flex-shrink-0'>
-        <div className='h-36 flex flex-col items-center gap-2 text-center'>
+        <div className='h-34 flex flex-col items-center gap-2 text-center'>
           <h1 className='title'>personalize your journey</h1>
           <p className='secondary text-gray-500'>
             choose what feels most helpful for you

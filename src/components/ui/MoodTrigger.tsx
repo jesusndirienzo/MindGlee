@@ -11,7 +11,7 @@ interface MoodTriggerProps {
 }
 
 export const MoodTrigger: React.FC<MoodTriggerProps> = ({
-  size = 36,
+  size = 34,
   className = '',
 }) => {
   const { currentMood } = useMood()

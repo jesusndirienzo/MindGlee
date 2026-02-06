@@ -6,6 +6,8 @@ import { Button } from '../ui-shadcn/button'
 import FooterNavbar from '../layout/footerNavbar'
 import { dimensions } from '@/utils/mock-dimensions'
 import Link from 'next/link'
+import { JourneyCard } from '../ui/JourneyCard'
+import { BackButton } from '../ui/BackButton'
 
 //Code for fetching user dimensions from Supabase is commented out for now
 
@@ -74,7 +76,7 @@ export default function YourJourney() {
 
   return (
     <>
-      <div className='min-h-screen flex flex-col'>
+      {/* <div className='min-h-screen flex flex-col'>
         <header className='w-full max-w-md px-6 pt-6 pb-4 flex justify-start mx-auto flex-shrink-0'></header>
 
         <main className='w-full max-w-md flex-1 flex flex-col mx-auto px-10 pb-48 sm:pb-20'>
@@ -82,10 +84,10 @@ export default function YourJourney() {
             your journey
           </h1>
 
-          <div className='w-full space-y-4 flex-1'>
+          <div className='w-full flex-1'>
             {userDimensions.length > 0 ? (
               userDimensions.map((dim) => (
-                <DimensionCard
+                <JourneyCard
                   key={dim.id}
                   name={dim.name}
                   description={dim.description}
@@ -100,17 +102,39 @@ export default function YourJourney() {
               </p>
             )}
           </div>
-          <div className='w-full mt-6 mb-4 py-3 flex-shrink-0'>
-            <Link href='onboarding/select-dimensions'>
-              <Button
-                size='sm'
-                className='w-full rounded-full bg-black text-white hover:bg-gray-800 text-sm py-2'
-              >
-                reselect your dimensions
-              </Button>
-            </Link>
+        </main> */}
+
+      <div className='relative flex flex-col h-[calc(100vh-64px-80px)]'>
+        {/* FIXED TITLE */}
+        <div className='h-18' />
+        <div className='flex-shrink-0'>
+          <div className='h-34 flex flex-col items-center gap-2 text-center'>
+            <h1 className='title'>your journey</h1>
           </div>
-        </main>
+        </div>
+
+        {/* SCROLLABLE CONTENT */}
+        <div className='flex-1 overflow-y-auto'>
+          <div className='w-full space-y-4 pb-4'>
+            {userDimensions.length > 0 ? (
+              userDimensions.map((dim) => (
+                <JourneyCard
+                  key={dim.id}
+                  name={dim.name}
+                  description={dim.description}
+                  icon={dim.icon}
+                  isSelected={false}
+                  onSelect={() => {}}
+                />
+              ))
+            ) : (
+              <p className='text-gray-500 subtitle text-center'>
+                No dimensions selected yet
+              </p>
+            )}
+          </div>
+        </div>
+
         <FooterNavbar />
       </div>
     </>
