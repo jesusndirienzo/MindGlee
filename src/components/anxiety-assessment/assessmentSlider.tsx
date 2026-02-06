@@ -1,7 +1,6 @@
 import { Slider } from '@/components/ui/slider'
 import { AssessmentType, AssessmentSliderProps } from './types'
 
-
 export default function AssessmentSlider({
   question,
   value,
