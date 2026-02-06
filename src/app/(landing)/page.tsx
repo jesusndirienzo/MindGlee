@@ -8,10 +8,10 @@ export default function Home() {
   return (
     <div className='flex flex-col h-[90vh] w-full items-center justify-center gap-12 text-white text-center font-semibold drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)]'>
       <motion.div className='space-y-2' layoutId='title-container'>
-        <motion.p className='text-xl' layoutId='welcome-text'>
+        <motion.p className='landing-welcome' layoutId='welcome-text'>
           Welcome to
         </motion.p>
-        <motion.h1 className='text-7xl tracking-tighter' layoutId='title'>
+        <motion.h1 className='logo-lg' layoutId='title'>
           mindglee
         </motion.h1>
       </motion.div>
@@ -21,8 +21,8 @@ export default function Home() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
       >
-        <p className='text-2xl tracking-tighter'>
-          your destination for evidence-based anxiety relief
+        <p className='landing-tagline'>
+          your destination for evidence-based social anxiety relief
         </p>
       </motion.div>
 
