@@ -1,8 +1,5 @@
-'use client'
-
+import { Check, Circle, LucideIcon } from 'lucide-react'
 import { Card } from '@/components/ui-shadcn/card'
-import { LucideIcon, Check } from 'lucide-react'
-import { Circle } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 interface DimensionCardProps {
@@ -11,6 +8,7 @@ interface DimensionCardProps {
   icon: LucideIcon
   isSelected: boolean
   onSelect: () => void
+  color?: string
 }
 
 export function DimensionCard({
@@ -19,28 +17,32 @@ export function DimensionCard({
   icon: Icon,
   isSelected,
   onSelect,
+  color = 'bg-violet',
 }: DimensionCardProps) {
   return (
     <Card
       onClick={onSelect}
       className={cn(
-        'flex items-center gap-5 h-21 px-5'
-        // isSelected ? 'border-black bg-gray-50' : 'border-gray-100 bg-white'
+        'flex items-center gap-5 h-21 px-5',
+        'transition-colors duration-300',
+        isSelected ? color : 'bg-background'
       )}
     >
       <Icon strokeWidth={1.5} className='h-6 w-6' />
 
       <div className='flex flex-col flex-1'>
         <span className='text-lg'>{name}</span>
-        <span className='text-sm'>{description}</span>
+        <span className='text-sm text-gray-500'>{description}</span>
       </div>
 
       {isSelected ? (
         <div className='bg-background rounded-full p-1'>
-          <Check className='h-4 w-4' />
+          <Check className='h-3 w-3' />
         </div>
       ) : (
-        <Circle strokeWidth={1} color='#E9E3D7' className='h-4 w-4' />
+        <div>
+          <Circle strokeWidth={1} color='#E9E3D7' className='h-5 w-5' />
+        </div>
       )}
     </Card>
   )
