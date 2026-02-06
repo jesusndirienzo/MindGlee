@@ -25,7 +25,7 @@ export function DimensionCard({
       className={cn(
         'flex items-center gap-5 h-21 px-5',
         'transition-colors duration-300',
-        isSelected ? color : 'bg-background'
+        isSelected ? color : 'bg-inherent'
       )}
     >
       <Icon strokeWidth={1.5} className='h-6 w-6' />

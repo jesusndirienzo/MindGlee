@@ -13,8 +13,8 @@ export default async function ProfilePagesLayout({
       <div className='h-screen flex flex-col'>
         {user && <NavBar />}
 
-        <main className='flex-1 overflow-y-auto'>
-          <div className='px-6 py-10'>{children}</div>
+        <main className='flex-1 overflow-hidden'>
+          <div className='px-5 py-5'>{children}</div>
         </main>
 
         <footer className='border-t py-6 mt-auto hidden md:block'>
