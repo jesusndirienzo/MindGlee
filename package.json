@@ -64,7 +64,9 @@
     "husky": "^9.1.7",
     "prettier": "^3.8.1",
     "prisma": "^7.3.0",
+    "supabase": "^2.75.5",
     "tailwindcss": "^4",
+    "tsx": "^4.21.0",
     "typescript": "^5"
   }
 }

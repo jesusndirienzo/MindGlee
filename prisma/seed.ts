@@ -1,0 +1,59 @@
+import { PrismaClient } from '@prisma/client'
+import { PrismaPg } from '@prisma/adapter-pg'
+import { Pool } from 'pg'
+import { createClient } from 'next-sanity'
+import * as dotenv from 'dotenv'
+
+dotenv.config({ path: '.env.local' })
+
+// Crear pool de conexión de PostgreSQL
+const pool = new Pool({
+  connectionString: process.env.DIRECT_URL || process.env.DATABASE_URL
+})
+
+// Crear adapter
+const adapter = new PrismaPg(pool)
+
+// Crear PrismaClient con el adapter
+const prisma = new PrismaClient({ adapter })
+
+const sanityClient = createClient({
+  projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID,
+  dataset: process.env.NEXT_PUBLIC_SANITY_DATASET,
+  apiVersion: '2024-01-01',
+  useCdn: false,
+})
+
+async function main() {
+  console.log('🌱 Starting synchronization...')
+  
+  const topics = await sanityClient.fetch(`*[_type == "situationTopic"]{ _id, name, title }`)
+  for (const topic of topics) {
+    await prisma.situationTopic.upsert({
+      where: { sanityId: topic._id },
+      update: { name: topic.name, title: topic.title },
+      create: { sanityId: topic._id, name: topic.name, title: topic.title },
+    })
+  }
+  
+  const dimensions = await sanityClient.fetch(`*[_type == "dimension"]{ _id, name, description }`)
+  for (const dim of dimensions) {
+    await prisma.dimension.upsert({
+      where: { sanityId: dim._id },
+      update: { name: dim.name, description: dim.description || "" },
+      create: { sanityId: dim._id, name: dim.name, description: dim.description || "" },
+    })
+  }
+  
+  console.log('✅ Done!')
+}
+
+main()
+  .catch(e => { 
+    console.error(e)
+    process.exit(1) 
+  })
+  .finally(async () => {
+    await prisma.$disconnect()
+    await pool.end()
+  })

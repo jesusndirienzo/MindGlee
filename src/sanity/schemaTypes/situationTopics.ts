@@ -9,12 +9,12 @@ export default {
       type: 'string',
     },
     {
-      name: 'title', 
+      name: 'title',
       title: 'Title',
       type: 'string',
     },
     {
-      name: 'slug', 
+      name: 'slug',
       title: 'Slug',
       type: 'slug',
       options: {

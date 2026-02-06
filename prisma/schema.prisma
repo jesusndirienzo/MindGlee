@@ -10,8 +10,7 @@ model User {
   id          String    @id @default(uuid())
   email       String    @unique
   name        String?
-  // Changed from age (Int) to ageRange (Enum) to better categorize users for tailored content
-  ageRange    AgeRange? 
+  ageRange    AgeRange?   // Changed from age (Int) to ageRange (Enum) to better categorize users for tailored content
   gender      Gender? 
   location    String?   // Initially static, can store city/country
   helpContext String?   // This is for the "What would you like to have help with?" question
@@ -22,9 +21,8 @@ model User {
   journeyPreferences JourneyPreference[]
   quickReliefLogs   QuickReliefLog[]
   journeyLogs       JourneyLog[]
-  
-  // Relation to allow choosing between 1 and 3 topics
   situationTopics   SituationTopic[]
+  dimensions        Dimension[]
 }
 
 model SituationTopic {
@@ -33,7 +31,17 @@ model SituationTopic {
   name        String
   title       String
 
-  // Back-relation to users
+  // Direct Many-to-Many relation to users
+  users       User[]
+}
+
+model Dimension {
+  id          String @id @default(uuid())
+  sanityId    String @unique // Matches the _id from Sanity
+  name        String
+  description String
+
+  // Direct Many-to-Many relation to users
   users       User[]
 }
 
