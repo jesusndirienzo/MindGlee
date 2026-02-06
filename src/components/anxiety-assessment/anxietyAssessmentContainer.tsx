@@ -1,54 +1,81 @@
 'use client'
 
 import { useState } from 'react'
-import AnxietyInput from '../quick-relief/AnxietyInput'
-import TimeSlider from '../quick-relief/TimeSlider'
 import { Button } from '@/components/ui/button'
-import { createQuickReliefLog } from '@/app/actions/quick-relief'
-import { useRouter } from 'next/navigation'
+import {Slider} from '@/components/ui/slider'
+import Link from 'next/link'
 
-export default function QuickReliefContainer() {
-  const [reason, setReason] = useState('')
-  const [minutes, setMinutes] = useState<number[]>([5])
-  const [isLoading, setIsLoading] = useState(false)
+type AnxietyLevel = 'NOT_AT_ALL' | 'SLIGHTLY' | 'MODERATELY' | 'VERY' | 'EXTREMELY'
 
-  const router = useRouter()
+const anxietyLevels: { value: AnxietyLevel; label: string }[] = [
+  { value: 'NOT_AT_ALL', label: 'Not at all' },
+  { value: 'SLIGHTLY', label: 'Slightly' },
+  { value: 'MODERATELY', label: 'Moderately' },
+  { value: 'VERY', label: 'Very' },
+  { value: 'EXTREMELY', label: 'Extremely' }
+]
 
-  const handleStart = async () => {
-    if (!reason.trim()) return
+export default function AnxietyAssessmentContainer() {
+  const [sliderValueAnxiety, setSliderValueAnxiety] = useState<number[]>([2])
+  const [sliderValueAvoidance, setSliderValueAvoidance] = useState<number[]>([2]) // Start at middle (Moderately)
 
-    setIsLoading(true)
-    try {
-      const result = await createQuickReliefLog(reason, minutes[0])
+  const currentLevelAnxiety = anxietyLevels[sliderValueAnxiety[0]]
+  const currentLevelAvoidance = anxietyLevels[sliderValueAvoidance[0]]
 
-      if (result.success) {
-        router.push(`/quick-relief/exercise/${result.data?.id}`)
-      } else {
-        alert(result.error)
-      }
-    } catch (error) {
-      alert(error)
-    } finally {
-      setIsLoading(false)
-    }
+  const handleSubmit = async () => {
+    // TODO: Call server action to save anxiety assessment
+    console.log('Selected level:', currentLevelAnxiety.value)
+    console.log('Selected avoidance level:', currentLevelAvoidance.value)
   }
 
   return (
-    <div className='flex-1 flex flex-col justify-center space-y-16 pb-40'>
-      <AnxietyInput value={reason} onChange={setReason} />
-
-      <TimeSlider value={minutes} onChange={setMinutes} />
-
-      <div className='w-full'>
-        <Button
-          onClick={handleStart}
-          disabled={isLoading || !reason.trim()}
-          variant='outline'
-          className='w-full h-14 rounded-full border-black text-slate-800 text-lg font-normal hover:bg-slate-50 transition-all active:scale-[0.98]'
-        >
-          {isLoading ? 'starting...' : 'start'}
-        </Button>
+    <div className='flex-1 flex flex-col justify-center space-y-8 pb-40 px-4'>
+      <h1 className='font-bold text-2xl'>Managing your anxiety</h1>
+      
+      <div className='space-y-6'>
+        <h2 className='font-bold text-lg'>How anxious are you feeling right now?</h2>
+        
+        <div className='space-y-4'>
+          <Slider 
+            value={sliderValueAnxiety}
+            onValueChange={setSliderValueAnxiety}
+            min={0}
+            max={4}
+            step={1}
+            className='w-full'
+          />
+          
+          <div className='text-center mt-6'>
+            <p className='text-lg font-semibold'>
+              {currentLevelAnxiety.label}
+            </p>
+          </div>
+        </div>
+              <div className='space-y-4'>
+          <Slider 
+            value={sliderValueAvoidance}
+            onValueChange={setSliderValueAvoidance}
+            min={0}
+            max={4}
+            step={1}
+            className='w-full'
+          />
+          
+          <div className='text-center mt-6'>
+            <p className='text-lg font-semibold'>
+              {currentLevelAvoidance.label}
+            </p>
+          </div>
+        </div>
       </div>
+      <Link href="/onboarding/select-dimensions">
+       <Button 
+        onClick={handleSubmit}
+        className='mt-8'
+      >
+        Continue
+      </Button>
+     </Link>
     </div>
   )
 }

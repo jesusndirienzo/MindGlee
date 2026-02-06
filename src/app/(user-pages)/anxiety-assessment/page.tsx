@@ -1,4 +1,5 @@
-export default function AnxietyAssessmentPage() {
-  return <h1>Testing page loads</h1>
+import AnxietyAssessmentContainer from '@/components/anxiety-assessment/anxietyAssessmentContainer'
 
+export default function AnxietyAssessmentPage() {
+  return <AnxietyAssessmentContainer />
 }
