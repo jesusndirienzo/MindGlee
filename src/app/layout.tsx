@@ -20,7 +20,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang='es'>
-      <body className={`${workSans.variable} font-sans antialiased bg-color-main`}>
+      <body className={`${workSans.variable} font-sans antialiased min-h-full h-full text-foreground`}>
         <main>{children}</main>
         <Toaster />
       </body>
