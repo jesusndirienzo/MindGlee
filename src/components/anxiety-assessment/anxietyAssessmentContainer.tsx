@@ -3,29 +3,38 @@
 import { useState } from 'react'
 import { Button } from '@/components/ui/button'
 import {Slider} from '@/components/ui/slider'
-import Link from 'next/link'
-
-type AnxietyLevel = 'NOT_AT_ALL' | 'SLIGHTLY' | 'MODERATELY' | 'VERY' | 'EXTREMELY'
-
-const anxietyLevels: { value: AnxietyLevel; label: string }[] = [
-  { value: 'NOT_AT_ALL', label: 'Not at all' },
-  { value: 'SLIGHTLY', label: 'Slightly' },
-  { value: 'MODERATELY', label: 'Moderately' },
-  { value: 'VERY', label: 'Very' },
-  { value: 'EXTREMELY', label: 'Extremely' }
-]
+import { useRouter } from 'next/navigation'
+import { createAssessmentLog } from '@/app/actions/anxiety-assessment'
+import {AssessmentType} from './types'
 
 export default function AnxietyAssessmentContainer() {
   const [sliderValueAnxiety, setSliderValueAnxiety] = useState<number[]>([2])
-  const [sliderValueAvoidance, setSliderValueAvoidance] = useState<number[]>([2]) // Start at middle (Moderately)
+  const [sliderValueAvoidance, setSliderValueAvoidance] = useState<number[]>([2])
+  const [isLoading, setIsLoading] = useState(false)
+  const router = useRouter()
 
-  const currentLevelAnxiety = anxietyLevels[sliderValueAnxiety[0]]
-  const currentLevelAvoidance = anxietyLevels[sliderValueAvoidance[0]]
+  const currentLevelAnxiety = AssessmentType[sliderValueAnxiety[0]]
+  const currentLevelAvoidance = AssessmentType[sliderValueAvoidance[0]]
 
   const handleSubmit = async () => {
-    // TODO: Call server action to save anxiety assessment
-    console.log('Selected level:', currentLevelAnxiety.value)
-    console.log('Selected avoidance level:', currentLevelAvoidance.value)
+    setIsLoading(true)
+    try {
+      const result = await createAssessmentLog(
+        currentLevelAnxiety.value,
+        currentLevelAvoidance.value
+      )
+      
+      if (result.success) {
+        console.log('Selected dimensions are:' + sliderValueAnxiety + currentLevelAnxiety.value + ' and ' + sliderValueAvoidance + currentLevelAvoidance.value          )
+        router.push('/onboarding/select-dimensions')
+      } else {
+        console.error('Failed to save assessment:', result.error)
+      }
+    } catch (error) {
+      console.error('Error saving assessment:', error)
+    } finally {
+      setIsLoading(false)
+    }
   }
 
   return (
@@ -68,14 +77,13 @@ export default function AnxietyAssessmentContainer() {
           </div>
         </div>
       </div>
-      <Link href="/onboarding/select-dimensions">
-       <Button 
+      <Button 
         onClick={handleSubmit}
+        disabled={isLoading}
         className='mt-8'
       >
-        Continue
+        {isLoading ? 'Saving...' : 'Continue'}
       </Button>
-     </Link>
     </div>
   )
 }

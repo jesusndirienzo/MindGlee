@@ -15,3 +15,4 @@ export interface MoodSelectorProps {
   onNext?: () => void
   initialPosition?: Position
 }
+

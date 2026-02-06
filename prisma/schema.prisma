@@ -67,10 +67,11 @@ model JourneyLog {
 }
 
 model AnxietyAssessment {
-  id         String          @id @default(uuid())
-  userId     String
-  level      AnxietyLevel
-  createdAt  DateTime        @default(now())
+  id              String          @id @default(uuid())
+  userId          String
+  anxietyLevel    AssessmentLevel    // How anxious they feel
+  avoidanceLevel  AssessmentLevel    // How much they avoid situations
+  createdAt       DateTime        @default(now())
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
@@ -82,7 +83,7 @@ enum Gender {
   PREFER_NOT_TO_SAY
 }
 
-enum AnxietyLevel {
+enum AssessmentLevel {
   NOT_AT_ALL
   SLIGHTLY
   MODERATELY
