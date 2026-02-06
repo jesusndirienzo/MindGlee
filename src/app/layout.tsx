@@ -21,13 +21,10 @@ export default function RootLayout({
 }) {
   return (
     <html lang='es'>
-      <body className='bg-color-main'>
+      <body className={`bg-color-main ${workSans.variable} font-sans antialiased min-h-full h-full text-foreground`}>
         <AppDesignWrapper>
           <main>{children}</main>
         </AppDesignWrapper>
-    <html lang='es'>
-      <body className={`${workSans.variable} font-sans antialiased min-h-full h-full text-foreground`}>
-        <main>{children}</main>
         <Toaster />
       </body>
     </html>
