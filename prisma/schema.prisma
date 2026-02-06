@@ -119,7 +119,6 @@ enum AnxietyLevel {
   SCALE_8
   SCALE_9
   SCALE_10
-
 }
 
 enum AgeRange {
