@@ -24,11 +24,11 @@ export function DimensionCard({
     <Card
       onClick={onSelect}
       className={cn(
-        'flex items-center gap-4 rounded-3 h-20 px-4'
+        'flex items-center gap-5 h-21 px-5'
         // isSelected ? 'border-black bg-gray-50' : 'border-gray-100 bg-white'
       )}
     >
-      <Icon strokeWidth={1} className='h-6 w-6' />
+      <Icon strokeWidth={1.5} className='h-6 w-6' />
 
       <div className='flex flex-col flex-1'>
         <span className='text-lg'>{name}</span>
@@ -36,11 +36,11 @@ export function DimensionCard({
       </div>
 
       {isSelected ? (
-        <div className='bg-black rounded-full p-1'>
-          <Check className='h-4 w-4 text-white' />
+        <div className='bg-background rounded-full p-1'>
+          <Check className='h-4 w-4' />
         </div>
       ) : (
-        <Circle strokeWidth={1} />
+        <Circle strokeWidth={1} color='#E9E3D7' className='h-4 w-4' />
       )}
     </Card>
   )

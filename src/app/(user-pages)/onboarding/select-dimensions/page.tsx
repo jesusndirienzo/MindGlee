@@ -6,6 +6,7 @@ import { DimensionCard } from '@/components/ui/DimensionCard'
 import { Button } from '@/components/ui-shadcn/button'
 import { dimensions } from '@/utils/mock-dimensions'
 import Link from 'next/link'
+import { FixedButton } from '@/components/ui/FixedButton'
 
 export default function DimensionSelectPage() {
   const [selectedIds, setSelectedIds] = useState<string[]>([])
@@ -24,20 +25,29 @@ export default function DimensionSelectPage() {
   }
 
   return (
-    <div className='min-h-screen bg-white p-6 flex flex-col items-center'>
-      <header className='w-full max-w-md mb-8 flex justify-start'>
+    <div className='relative flex flex-col h-[calc(100vh-64px-50px)]'>
+      <div className='absolute top-0 left-0 z-20'>
         <BackButton fallbackRoute='/onboarding/about-you' />
-      </header>
+      </div>
 
-      <main className='w-full max-w-md flex-1 flex flex-col'>
-        <h1 className='text-2xl font-bold mb-4 text-center text-black'>
-          personalize your journey
-        </h1>
-        <p className='text-gray-500 mb-10 text-center text-sm'>
-          choose what feels most helpful for you right now
-        </p>
+      {/* FIXED HEADER SPACE */}
+      <div className='h-[calc(124px-64px)]' />
 
-        <div className='w-full space-y-4'>
+      {/* FIXED TITLE */}
+      <div className='flex-shrink-0'>
+        <div className='h-31 flex flex-col items-center gap-2 text-center'>
+          <h1 className='text-xl'>personalize your journey</h1>
+          <p className='text-gray-500 text-sm'>
+            choose what feels most helpful for you
+            <br />
+            you can always change them later
+          </p>
+        </div>
+      </div>
+
+      {/* SCROLLABLE CONTENT */}
+      <div className='flex-1 overflow-y-auto'>
+        <div className='w-full space-y-4 pb-4'>
           {dimensions.map((dim) => (
             <DimensionCard
               key={dim.id}
@@ -49,18 +59,17 @@ export default function DimensionSelectPage() {
             />
           ))}
         </div>
-      </main>
+      </div>
 
-      <footer className='w-full max-w-md mt-10 pb-10 flex flex-col items-center gap-4'>
-        <p className='text-gray-500 text-sm text-center'>
-          You can change these anytime in settings
-        </p>
-        <Link href='/anxiety-level'>
-          <Button onClick={handleContinue} disabled={selectedIds.length === 0}>
-            begin your journey
-          </Button>
-        </Link>
-      </footer>
+      {/* Footer */}
+      <div className='flex-shrink-0'>
+        <FixedButton
+          onClick={handleContinue}
+          disabled={selectedIds.length === 0}
+        >
+          begin your journey
+        </FixedButton>
+      </div>
     </div>
   )
 }

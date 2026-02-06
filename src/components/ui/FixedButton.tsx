@@ -16,7 +16,7 @@ export function FixedButton({
   variant,
 }: FixedButtonProps) {
   return (
-    <div className='fixed bottom-0 left-0 right-0 px-12 py-10 bg-background'>
+    <div className='fixed bottom-0 left-0 right-0 px-12 py-11 bg-background'>
       <div className='max-w-screen mx-auto'>
         <Button
           onClick={onClick}
