@@ -12,14 +12,14 @@ export const journeys: Journey[] = [
   {
     id: '2',
     name: 'journey 2',
-    exercisesLeft: 10,
+    exercisesLeft: 15,
     totalExercises: 15,
     color: 'indigo',
   },
   {
     id: '3',
     name: 'journey 3',
-    exercisesLeft: 10,
+    exercisesLeft: 12,
     totalExercises: 12,
     color: 'blue',
   },

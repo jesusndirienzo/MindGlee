@@ -91,6 +91,7 @@ export default function YourJourney() {
             href={`/journey/${journey.id}`}
             name={journey.name}
             exercisesLeft={journey.exercisesLeft}
+            totalExercises={journey.totalExercises}
             color={journey.color}
           />
         ))}
