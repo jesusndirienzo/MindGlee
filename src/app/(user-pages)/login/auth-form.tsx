@@ -62,8 +62,8 @@ export default function AuthForm() {
         },
       }}
       theme='default'
-      // providers={['google', 'apple']} // Disabled for local development
+      // providers={['google', 'apple']} not working in local development and can't change supabase authorisation settings
       redirectTo={`${typeof window !== 'undefined' ? window.location.origin : ''}/auth/callback`}
     />
-  )
+  ) 
 }
