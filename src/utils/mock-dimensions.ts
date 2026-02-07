@@ -1,9 +1,9 @@
 import {
   Palette,
   Music,
-  Theater,
+  Brain,
   Sparkles,
-  Dumbbell,
+  HeartPulse,
   Apple,
 } from 'lucide-react'
 
@@ -21,12 +21,6 @@ export const dimensions = [
     description: 'healing through sound',
   },
   {
-    id: 'drama',
-    name: 'drama therapy',
-    icon: Theater,
-    description: 'explore through roleplay',
-  },
-  {
     id: 'spiritual',
     name: 'spirituality',
     icon: Sparkles,
@@ -35,23 +29,17 @@ export const dimensions = [
   {
     id: 'physical',
     name: 'physical therapy',
-    icon: Dumbbell,
+    icon: HeartPulse,
     description: 'movement and energy',
   },
   {
+    id: 'psichology',
+    name: 'psichology',
+    icon: Brain,
+    description: 'explore through roleplay',
+  },
+  {
     id: 'nutrition',
-    name: 'nutrition',
-    icon: Apple,
-    description: 'mindful eating',
-  },
-  {
-    id: '1',
-    name: 'nutrition',
-    icon: Apple,
-    description: 'mindful eating',
-  },
-  {
-    id: '2',
     name: 'nutrition',
     icon: Apple,
     description: 'mindful eating',

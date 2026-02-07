@@ -31,8 +31,8 @@ export function DimensionCard({
       <Icon strokeWidth={1.5} className='h-6 w-6' />
 
       <div className='flex flex-col flex-1'>
-        <span className='text-lg'>{name}</span>
-        <span className='text-sm text-gray-500'>{description}</span>
+        <span className='body'>{name}</span>
+        <span className='secondary text-gray-500'>{description}</span>
       </div>
 
       {isSelected ? (
