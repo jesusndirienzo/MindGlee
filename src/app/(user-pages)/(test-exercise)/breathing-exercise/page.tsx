@@ -98,7 +98,7 @@ export default function BreathingExercisePage() {
       </div>
 
       <Button variant='default' onClick={handleStop}>
-        Stop Exercise
+        Close Exercise
       </Button>
     </div>
   )
