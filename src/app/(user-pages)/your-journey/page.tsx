@@ -84,11 +84,11 @@ export default function YourJourney() {
         }
       ></PageLayout>
 
-      <div className='flex flex-col gap-4 max-w-md mx-auto'>
+      <div className='flex flex-col gap-4 max-w-md px-4'>
         {journeys.map((journey) => (
           <JourneyCard
             key={journey.id}
-            href={`/journey/${journey.id}`}
+            href={`/your-journey/${journey.id}`}
             name={journey.name}
             exercisesLeft={journey.exercisesLeft}
             totalExercises={journey.totalExercises}
@@ -96,6 +96,7 @@ export default function YourJourney() {
           />
         ))}
       </div>
+
       <FooterNavbar />
     </div>
   )
