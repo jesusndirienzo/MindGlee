@@ -61,7 +61,6 @@ export default function AuthForm() {
           },
         },
       }}
-      theme='default'
       // providers={['google', 'apple']} // Disabled for local development
       redirectTo={`${typeof window !== 'undefined' ? window.location.origin : ''}/auth/callback`}
     />

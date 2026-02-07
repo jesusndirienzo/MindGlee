@@ -25,6 +25,7 @@ export default function RootLayout({
         <AppDesignWrapper>
           <main>{children}</main>
         </AppDesignWrapper>
+        <Toaster/>
       </body>
     </html>
   )
