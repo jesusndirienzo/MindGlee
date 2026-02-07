@@ -5,7 +5,7 @@ interface PageLayoutProps {
   leftComponent?: ReactNode
   rightComponent?: ReactNode
   title?: ReactNode
-  children: ReactNode
+  children?: ReactNode
   contentPadding?: number
   className?: string
 }
@@ -39,15 +39,17 @@ export const PageLayout: React.FC<PageLayoutProps> = ({
         </header>
       )}
 
-      <main className={styles.content} style={contentStyle}>
-        {title && (
-          <div className={styles.titleContainer} data-align='center'>
-            {title}
-          </div>
-        )}
+      {(title || children) && (
+        <div className={styles.content} style={contentStyle}>
+          {title && (
+            <div className={styles.titleContainer} data-align='center'>
+              {title}
+            </div>
+          )}
 
-        <div className={styles.scrollArea}>{children}</div>
-      </main>
+          {children && <div className={styles.contentArea}>{children}</div>}
+        </div>
+      )}
     </div>
   )
 }

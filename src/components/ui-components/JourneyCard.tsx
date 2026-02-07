@@ -1,38 +1,51 @@
-// CURRENTLY UNDER DEVELOPMENT
-
-import { Check, Circle, LucideIcon } from 'lucide-react'
+// src/components/ui-components/JourneyCard.tsx
 import { Card } from '@/components/ui/card'
+import { Progress } from '@/components/ui/progress'
+import { ChevronRight } from 'lucide-react'
+import Link from 'next/link'
 import { cn } from '@/lib/utils'
+import { JourneyColor, getJourneyColors } from '@/lib/journey-colors'
 
 interface JourneyCardProps {
+  href: string
   name: string
-  description: string
-  icon: LucideIcon
-  isSelected: boolean
-  onSelect: () => void
-  color?: string
+  exercisesLeft: number
+  color: JourneyColor
 }
 
 export function JourneyCard({
+  href,
   name,
-  description,
-  icon: Icon,
-  onSelect,
+  exercisesLeft,
+  color,
 }: JourneyCardProps) {
-  return (
-    <Card
-      onClick={onSelect}
-      className={cn(
-        'flex items-center gap-5 h-21 px-5 bg-inherit',
-        'transition-colors duration-300'
-      )}
-    >
-      <Icon strokeWidth={1.5} className='h-6 w-6' />
+  const colors = getJourneyColors(color)
 
-      <div className='flex flex-col flex-1'>
-        <span className='text-lg'>{name}</span>
-        <span className='text-sm text-gray-500'>{description}</span>
-      </div>
-    </Card>
+  return (
+    <Link href={href}>
+      <Card
+        className={cn(
+          'flex items-center justify-between p-5 cursor-pointer',
+          'transition-all duration-300 border-0 rounded-2xl',
+          colors.bg,
+          colors.bgHover,
+          colors.text
+        )}
+      >
+        <div className='flex flex-col justify-between gap-1 h-[100px]'>
+          <span className='subtitle'>{name}</span>
+          <div className='flex flex-col'>
+            <span className='secondary opacity-90'>
+              {exercisesLeft} exercise{exercisesLeft !== 1 ? 's' : ''} left
+            </span>
+            <Progress />
+          </div>
+        </div>
+
+        <div className='bg-white rounded-full p-2 flex items-center justify-center'>
+          <ChevronRight className='h-4 w-4' style={{ color: colors.icon }} />
+        </div>
+      </Card>
+    </Link>
   )
 }
