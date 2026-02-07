@@ -92,11 +92,16 @@ CREATE UNIQUE INDEX "JourneyPreference_userId_dimensionId_key" ON "JourneyPrefer
 -- CreateIndex
 CREATE INDEX "_SituationTopicToUser_B_index" ON "_SituationTopicToUser"("B");
 
--- AddForeignKey
 ALTER TABLE "AnxietyLog" ADD CONSTRAINT "AnxietyLog_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
--- AddForeignKey
 ALTER TABLE "JourneyPreference" ADD CONSTRAINT "JourneyPreference_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "QuickReliefLog" ADD CONSTRAINT "QuickReliefLog_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "JourneyLog" ADD CONSTRAINT "JourneyLog_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE "JourneyLog" ADD CONSTRAINT "JourneyLog_sanityActivityId_fkey" FOREIGN KEY ("sanityActivityId") REFERENCES "SituationTopic"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "QuickReliefLog" ADD CONSTRAINT "QuickReliefLog_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE CASCADE ON UPDATE CASCADE;

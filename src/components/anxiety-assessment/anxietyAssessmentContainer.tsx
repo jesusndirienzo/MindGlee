@@ -6,9 +6,9 @@ import { useRouter } from 'next/navigation'
 import { createAssessmentLog } from '@/app/actions/anxiety-assessment'
 import { toast } from 'sonner'
 import AssessmentSlider from './assessmentSlider'
-import { AssessmentType } from './types'
+import { AssessmentType, AnxietyAssessmentContainerProps } from './types'
 
-export default function AnxietyAssessmentContainer() {
+export default function AnxietyAssessmentContainer({ redirectOnSuccessLink }: AnxietyAssessmentContainerProps) {
   const [sliderValueAnxiety, setSliderValueAnxiety] = useState<number[]>([2])
   const [sliderValueAvoidance, setSliderValueAvoidance] = useState<number[]>([
     2,
@@ -17,7 +17,6 @@ export default function AnxietyAssessmentContainer() {
   const [hasInteractedAvoidance, setHasInteractedAvoidance] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
   const router = useRouter()
-
   const currentLevelAnxiety = AssessmentType[sliderValueAnxiety[0]]
   const currentLevelAvoidance = AssessmentType[sliderValueAvoidance[0]]
 
@@ -30,7 +29,7 @@ export default function AnxietyAssessmentContainer() {
       )
 
       if (result.success) {
-        router.push('/onboarding/select-dimensions')
+        router.push(redirectOnSuccessLink || '/onboarding/select-dimensions')
       } else {
         toast.error('Failed to save assessment. Please try again')
         console.error('Failed to save assessment:', result.error)
@@ -49,7 +48,7 @@ export default function AnxietyAssessmentContainer() {
         Managing your anxiety
       </h1>
 
-      <div className='space-y-6'>
+      <div className='space-y-8'>
         <AssessmentSlider
           question='How often have you felt anxious this past month?'
           value={sliderValueAnxiety}

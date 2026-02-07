@@ -15,3 +15,7 @@ export interface AssessmentSliderProps {
   onInteract: () => void
   hasInteracted: boolean
 }
+
+export interface AnxietyAssessmentContainerProps {
+  redirectOnSuccessLink?: string
+}
