@@ -1,6 +1,7 @@
 'use client'
 
 import { useMemo, useState } from 'react'
+import Link from 'next/link'
 import { BackButton } from '@/components/ui-components/BackButton'
 import { DimensionCard } from '@/components/ui-components/DimensionCard'
 import { FixedButton } from '@/components/ui-components/FixedButton'
@@ -45,21 +46,25 @@ export default function DimensionSelectPage() {
   }
 
   return (
-    <div className='relative flex flex-col h-screen'>
-      <PageLayout
-        leftComponent={<BackButton fallbackRoute='/onboarding/about-you' />}
-        title={
-          <div>
-            <h1 className='title'>personalize your journey</h1>
-            <p className='secondary text-gray-500'>
-              choose what feels most helpful for you
-              <br />
-              you can always change them later
-            </p>
-          </div>
-        }
-      >
-        <div className='w-full space-y-[20px] pb-4'>
+    <div className='relative flex flex-col h-screen overflow-hidden'>
+      <div className='flex-shrink-0'>
+        <PageLayout
+          leftComponent={<BackButton fallbackRoute='/onboarding/about-you' />}
+          title={
+            <div className='px-4 sm:px-6'>
+              <h1 className='title'>personalize your journey</h1>
+              <p className='secondary text-gray-500 text-sm sm:text-base'>
+                choose what feels most helpful for you
+                <br />
+                you can always change them later
+              </p>
+            </div>
+          }
+        ></PageLayout>
+      </div>
+
+      <div className='flex-1 overflow-y-auto overflow-x-hidden px-4 sm:px-6'>
+        <div className='w-full max-w-md mx-auto space-y-2 py-4'>
           {dimensionsWithColors.map((dim) => (
             <DimensionCard
               key={dim.id}
@@ -72,16 +77,17 @@ export default function DimensionSelectPage() {
             />
           ))}
         </div>
-      </PageLayout>
+      </div>
 
-      {/* Footer */}
-      <div className='flex-shrink-0'>
-        <FixedButton
-          onClick={handleContinue}
-          disabled={selectedIds.length === 0}
-        >
-          begin your journey
-        </FixedButton>
+      <div className='flex-shrink-0 sticky bottom-0'>
+        <Link href='/anxiety-level'>
+          <FixedButton
+            onClick={handleContinue}
+            disabled={selectedIds.length === 0}
+          >
+            begin your journey
+          </FixedButton>
+        </Link>
       </div>
     </div>
   )

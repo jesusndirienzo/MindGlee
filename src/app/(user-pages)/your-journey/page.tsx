@@ -6,6 +6,7 @@ import { JourneyCard } from '@/components/ui-components/JourneyCard'
 import { MoodTrigger } from '@/components/ui-components/MoodTrigger'
 import { useState } from 'react'
 import { dimensions } from '@/utils/mock-dimensions'
+import { journeys } from '@/utils/mock-journeys'
 
 //Code for fetching user dimensions from Supabase is commented out for now
 
@@ -81,27 +82,19 @@ export default function YourJourney() {
             <h1 className='title'>your journey</h1>
           </div>
         }
-      >
-        <div className='w-full space-y-[20px] pb-4'>
-          {userDimensions.length > 0 ? (
-            userDimensions.map((dim) => (
-              <JourneyCard
-                key={dim.id}
-                name={dim.name}
-                description={dim.description}
-                icon={dim.icon}
-                isSelected={false}
-                onSelect={() => {}}
-              />
-            ))
-          ) : (
-            <p className='text-gray-500 subtitle text-center'>
-              No dimensions selected yet
-            </p>
-          )}
-        </div>
-      </PageLayout>
+      ></PageLayout>
 
+      <div className='flex flex-col gap-4 max-w-md mx-auto'>
+        {journeys.map((journey) => (
+          <JourneyCard
+            key={journey.id}
+            href={`/journey/${journey.id}`}
+            name={journey.name}
+            exercisesLeft={journey.exercisesLeft}
+            color={journey.color}
+          />
+        ))}
+      </div>
       <FooterNavbar />
     </div>
   )
