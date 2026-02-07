@@ -8,7 +8,9 @@ import { toast } from 'sonner'
 import AssessmentSlider from './assessmentSlider'
 import { AssessmentType, AnxietyAssessmentContainerProps } from './types'
 
-export default function AnxietyAssessmentContainer({ redirectOnSuccessLink }: AnxietyAssessmentContainerProps) {
+export default function AnxietyAssessmentContainer({
+  redirectOnSuccessLink,
+}: AnxietyAssessmentContainerProps) {
   const [sliderValueAnxiety, setSliderValueAnxiety] = useState<number[]>([2])
   const [sliderValueAvoidance, setSliderValueAvoidance] = useState<number[]>([
     2,

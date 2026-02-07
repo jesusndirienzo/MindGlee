@@ -61,7 +61,7 @@ export default function AuthForm() {
           },
         },
       }}
-      providers={['google', 'apple']} 
+      providers={['google', 'apple']}
       redirectTo={`${typeof window !== 'undefined' ? window.location.origin : ''}/auth/callback`}
     />
   )
