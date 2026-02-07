@@ -1,5 +1,6 @@
 'use client'
 
+import { useMemo } from 'react'
 import {
   Settings,
   ChartNoAxesColumnIncreasing,
@@ -8,10 +9,25 @@ import {
 import { Separator } from '@/components/ui/separator'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import { MeshGradient } from '@paper-design/shaders-react'
+
+const getCssVariable = (name: string) =>
+  getComputedStyle(document.documentElement).getPropertyValue(name).trim()
 
 export default function FooterNavbar() {
   const pathname = usePathname()
   const isJourneyPage = pathname === '/your-journey'
+
+  const gradientColors = useMemo(() => {
+    if (typeof window === 'undefined') return []
+    return [
+      getCssVariable('--color-violet'),
+      getCssVariable('--color-indigo'),
+      getCssVariable('--color-blue'),
+      getCssVariable('--color-emerald'),
+      getCssVariable('--color-lime'),
+    ]
+  }, [])
 
   return (
     <div className='fixed bottom-0 left-0 w-full sm:hidden bg-color-main z-50'>
@@ -42,8 +58,23 @@ export default function FooterNavbar() {
           <div className='flex flex-col items-center gap-1'>
             <Link
               href='/quick-relief'
-              className='absolute left-1/2 -translate-x-1/2 top-0 w-20 h-20 rounded-full border border-foreground bg-background flex items-center justify-center'
-            ></Link>
+              className='absolute left-1/2 -translate-x-1/2 top-0 w-20 h-20 rounded-full border border-foreground overflow-hidden flex items-center justify-center'
+            >
+              {gradientColors.length > 0 && (
+                <MeshGradient
+                  speed={0.3}
+                  distortion={0.5}
+                  swirl={0.5}
+                  colors={gradientColors}
+                  style={{
+                    position: 'absolute',
+                    inset: 0,
+                    width: '100%',
+                    height: '100%',
+                  }}
+                />
+              )}
+            </Link>
             <span className='text-xs mt-12.5'>quick relief</span>
           </div>
 
