@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { signOut } from '@/app/(user-pages)/login/actions'
-import { Button } from '@/components/ui-shadcn/button'
+import { Button } from '@/components/ui/button'
 
 export default function Settings() {
   return (

@@ -1,7 +1,7 @@
 'use client'
 
 import { useRouter } from 'next/navigation'
-import { Button } from '@/components/ui-shadcn/button'
+import { Button } from '@/components/ui/button'
 import { ArrowLeft } from 'lucide-react'
 
 interface BackButtonProps {

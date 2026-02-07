@@ -1,6 +1,6 @@
 'use client'
 
-import { Slider } from '@/components/ui-shadcn/slider'
+import { Slider } from '@/components/ui/slider'
 
 interface Props {
   value: number[]

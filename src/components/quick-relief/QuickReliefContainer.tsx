@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import AnxietyInput from './AnxietyInput'
 import TimeSlider from './TimeSlider'
-import { Button } from '@/components/ui-shadcn/button'
+import { Button } from '@/components/ui/button'
 import { createQuickReliefLog } from '@/app/actions/quick-relief'
 import { useRouter } from 'next/navigation'
 

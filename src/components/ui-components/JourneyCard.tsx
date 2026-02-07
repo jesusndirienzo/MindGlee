@@ -1,7 +1,7 @@
 // CURRENTLY UNDER DEVELOPMENT
 
 import { Check, Circle, LucideIcon } from 'lucide-react'
-import { Card } from '@/components/ui-shadcn/card'
+import { Card } from '@/components/ui/card'
 import { cn } from '@/lib/utils'
 
 interface JourneyCardProps {

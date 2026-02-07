@@ -1,7 +1,7 @@
 import AuthFormWrapper from './auth-form-wrapper'
 import { getAuthenticatedUser } from '@/lib/auth'
 import { redirect } from 'next/navigation'
-import { BackButton } from '@/components/ui/BackButton'
+import { BackButton } from '@/components/ui-components/BackButton'
 
 export default async function LoginPage() {
   const user = await getAuthenticatedUser()

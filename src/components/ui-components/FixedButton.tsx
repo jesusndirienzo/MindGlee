@@ -1,4 +1,4 @@
-import { Button } from '@/components/ui-shadcn/button'
+import { Button } from '@/components/ui/button'
 
 interface FixedButtonProps {
   children: React.ReactNode

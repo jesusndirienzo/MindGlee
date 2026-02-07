@@ -1,7 +1,7 @@
 'use client'
 
 import dynamic from 'next/dynamic'
-import { Skeleton } from '@/components/ui-shadcn/skeleton'
+import { Skeleton } from '@/components/ui/skeleton'
 
 function AuthFormSkeleton() {
   return (

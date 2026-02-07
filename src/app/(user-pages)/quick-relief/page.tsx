@@ -1,4 +1,4 @@
-import { BackButton } from '@/components/ui/BackButton'
+import { BackButton } from '@/components/ui-components/BackButton'
 import QuickReliefContainer from '@/components/quick-relief/QuickReliefContainer'
 
 export default function QuickReliefPage() {

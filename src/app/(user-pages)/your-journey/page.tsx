@@ -2,8 +2,8 @@
 
 import FooterNavbar from '@/components/layout/footerNavbar'
 import PageLayout from '@/components/page-layout/PageLayout'
-import { JourneyCard } from '@/components/ui/JourneyCard'
-import { MoodTrigger } from '@/components/ui/MoodTrigger'
+import { JourneyCard } from '@/components/ui-components/JourneyCard'
+import { MoodTrigger } from '@/components/ui-components/MoodTrigger'
 import { useState } from 'react'
 import { dimensions } from '@/utils/mock-dimensions'
 

@@ -1,6 +1,6 @@
 'use client'
 
-import { Button } from '@/components/ui-shadcn/button'
+import { Button } from '@/components/ui/button'
 import Link from 'next/link'
 import { motion } from 'motion/react'
 import { Compass, BarChart3, Zap } from 'lucide-react'
