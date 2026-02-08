@@ -1,14 +1,60 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
+import { useRouter } from 'next/navigation' // Replaced Link with router for better control
+import { createClient } from '@/utils/supabase/client'
 import { BackButton } from '@/components/back-button/back-button'
 import { DimensionCard } from '@/components/dimension-card/dimension-card'
 import { Button } from '@/components/ui/button'
-import { dimensions } from '@/utils/mock-dimensions'
-import Link from 'next/link'
+import { 
+  Palette, 
+  Music, 
+  Sparkles, 
+  Brain, 
+  Dumbbell, 
+  Apple, 
+  HelpCircle 
+} from 'lucide-react'
+import { getDimensions, saveUserDimensions } from '@/app/actions/onboarding'
+
+const iconMap: Record<string, any> = {
+  'art therapy': Palette,
+  'music therapy': Music,
+  'spirituality': Sparkles,
+  'psychology': Brain,
+  'physical therapy': Dumbbell,
+  'nutrition': Apple,
+}
+
+interface Dimension {
+  id: string
+  name: string
+  description: string
+  icon?: string
+}
 
 export default function DimensionSelectPage() {
+  const router = useRouter()
+  const supabase = createClient()
+  
+  const [userId, setUserId] = useState<string | null>(null)
+  const [dbDimensions, setDbDimensions] = useState<Dimension[]>([])
   const [selectedIds, setSelectedIds] = useState<string[]>([])
+  const [isLoading, setIsLoading] = useState(true)
+
+  useEffect(() => {
+    const initPage = async () => {
+      const { data: { user } } = await supabase.auth.getUser()
+      if (user) setUserId(user.id)
+
+      const response = await getDimensions()
+      if (response.success && response.data) {
+        setDbDimensions(response.data as Dimension[])
+      }
+      setIsLoading(false)
+    }
+    initPage()
+  }, [supabase])
 
   const toggleDimension = (id: string) => {
     setSelectedIds((prev) =>
@@ -16,17 +62,26 @@ export default function DimensionSelectPage() {
     )
   }
 
-  const handleContinue = () => {
-    if (selectedIds.length === 0) return
-    // Store selected dimensions in localStorage
-    localStorage.setItem('selectedDimensions', JSON.stringify(selectedIds))
-    console.log('Selected dimensions:', selectedIds)
+  const handleContinue = async () => {
+    if (!userId || selectedIds.length === 0) return
+    
+    try {
+      // Persist to DB using Server Action
+      await saveUserDimensions(userId, selectedIds)
+      
+      // Navigate to the next step in the flow
+      router.push('/onboarding/anxiety-assessment') 
+    } catch (error) {
+      console.error(error)
+    }
   }
+
+  if (isLoading) return <div>Loading...</div>
 
   return (
     <div className='min-h-screen p-6 flex flex-col items-center'>
       <header className='w-full max-w-md mb-8 flex justify-start'>
-        <BackButton fallbackRoute='/onboarding/about-you' />
+        <BackButton fallbackRoute='/onboarding/support' />
       </header>
 
       <main className='w-full max-w-md flex-1 flex flex-col'>
@@ -34,32 +89,32 @@ export default function DimensionSelectPage() {
           personalize your journey
         </h1>
         <p className='text-gray-500 mb-10 text-center text-sm'>
-          choose what feels most helpful for you right now
+          choose what feels most helpful for you, you can always change them later
         </p>
 
         <div className='w-full space-y-4'>
-          {dimensions.map((dim) => (
-            <DimensionCard
-              key={dim.id}
-              name={dim.name}
-              description={dim.description}
-              icon={dim.icon}
-              isSelected={selectedIds.includes(dim.id)}
-              onSelect={() => toggleDimension(dim.id)}
-            />
-          ))}
-        </div>
+  {dbDimensions.map((dim) => {
+    // Buscamos el icono en el mapa, si no existe usamos HelpCircle
+    const IconComponent = iconMap[dim.name.toLowerCase()] || HelpCircle
+
+    return (
+      <DimensionCard
+        key={dim.id}
+        name={dim.name}
+        description={dim.description}
+        icon={IconComponent} // <--- Pasamos el componente dinámico
+        isSelected={selectedIds.includes(dim.id)}
+        onSelect={() => toggleDimension(dim.id)}
+      />
+    )
+  })}
+</div>
       </main>
 
       <footer className='w-full max-w-md mt-10 pb-10 flex flex-col items-center gap-4'>
-        <p className='text-gray-500 text-sm text-center'>
-          You can change these anytime in settings
-        </p>
-        <Link href='/anxiety-level'>
-          <Button onClick={handleContinue} disabled={selectedIds.length === 0}>
-            begin your journey
-          </Button>
-        </Link>
+        <Button onClick={handleContinue} disabled={selectedIds.length === 0}>
+          begin your journey
+        </Button>
       </footer>
     </div>
   )
