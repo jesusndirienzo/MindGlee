@@ -1,5 +1,5 @@
 -- CreateEnum
-CREATE TYPE "AssessmentLevel" AS ENUM ('NOT_AT_ALL', 'SLIGHTLY', 'MODERATELY', 'VERY', 'EXTREMELY');
+CREATE TYPE "AssessmentLevel" AS ENUM ('NEVER', 'OCCASIONALLY', 'OFTEN', 'USUALLY');
 
 -- CreateTable
 CREATE TABLE "AnxietyAssessment" (

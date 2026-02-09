@@ -10,7 +10,7 @@ export default function AssessmentSlider({
 
   // Calculate the left position as a percentage
   const min = 0;
-  const max = 4;
+  const max = 3;
   const percent = ((value[0] - min) / (max - min)) * 100;
 
   return (
