@@ -11,6 +11,7 @@ interface Props {
 }
 
 export default function AnxietySlider({ value, onChange }: Props) {
+  const color = AssessmentType[value[0] - 1].color
   return (
     <div className='w-full'>
       <PageLayout
@@ -22,32 +23,27 @@ export default function AnxietySlider({ value, onChange }: Props) {
         }
       >
         <div className='flex flex-col gap-30 pt-7'>
-            {AssessmentType[value[0] - 1].description && (
-              <div className='flex justify-center mt-4 pt-6'>
-                <p className='secondary text-gray-500 text-sm sm:text-base'>
-                  {AssessmentType[value[0] - 1].description}
-                </p>
-              </div>
-              
-            )}
+          {AssessmentType[value[0] - 1].description && (
+            <div className='flex justify-center mt-4 pt-6'>
+              <p className='secondary text-gray-500 text-sm sm:text-base'>
+                {AssessmentType[value[0] - 1].description}
+              </p>
+            </div>
+          )}
           <div>
-            <div
-              className='text-sm font-medium text-center'
-        
-            >
+            <div className='text-sm text-center'>
               {AssessmentType[value[0] - 1].label}
             </div>
-          <Slider
-            value={value}
-            min={1}
-            max={10}
-            step={1}
-            onValueChange={onChange}
-            //Not working currently. Need to figure out how to change the color of the track and thumb based on the value.
-            className='w-full max-w-4xl cursor-pointer pt-4 pb-5'
-            style={{ color: AssessmentType[value[0] - 1].color }}
+            <Slider
+              value={value}
+              min={1}
+              max={10}
+              step={1}
+              onValueChange={onChange}
+              className='w-full max-w-4xl cursor-pointer pt-4 pb-5'
+              color={color}
             />
-            </div>
+          </div>
         </div>
       </PageLayout>
     </div>
