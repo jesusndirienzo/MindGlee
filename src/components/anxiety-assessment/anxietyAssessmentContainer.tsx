@@ -59,7 +59,7 @@ export default function AnxietyAssessmentContainer({
           }
         />
 
-        <div className="w-full max-w-md mx-auto space-y-8 py-4">
+        <div className="w-full max-w-md mx-auto space-y-15 py-4">
           <AssessmentSlider
             question="How often have you felt anxious this past month?"
             value={sliderValueAnxiety}

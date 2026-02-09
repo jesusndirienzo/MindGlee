@@ -15,7 +15,7 @@ export default function AssessmentSlider({
 
   return (
     <div>
-      <h2 className='font-bold text-lg text-center py-10'>{question}</h2>
+      <h2 className=' text-lg text-center py-10 mb-5'>{question}</h2>
       <div className='space-y-4 relative w-full max-w-xs mx-auto'>
         {/* Moving label above the slider */}
         <div
@@ -23,7 +23,7 @@ export default function AssessmentSlider({
           style={{
             position: 'absolute',
             left: `min(max(${percent}%, 8%), 92%)`, // Clamp between 8% and 92%
-            top: '-2.2rem',
+            top: '-2.4rem',
             transform: 'translateX(-50%)',
             textAlign: 'center',
             pointerEvents: 'none',
