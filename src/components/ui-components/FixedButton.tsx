@@ -17,7 +17,7 @@ export function FixedButton({
 }: FixedButtonProps) {
   return (
     <div className='fixed bottom-0 left-0 right-0 px-12 py-[32px] bg-color-main'>
-      <div className='max-w-screen mx-auto'>
+      <div className='max-w-screen mx-auto flex justify-center'>
         <Button
           onClick={onClick}
           disabled={disabled}
