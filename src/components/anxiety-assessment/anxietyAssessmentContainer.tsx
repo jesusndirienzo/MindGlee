@@ -16,8 +16,6 @@ export default function AnxietyAssessmentContainer({
   const [sliderValueAvoidance, setSliderValueAvoidance] = useState<number[]>([
     2,
   ])
-  // const [hasInteractedAnxiety, setHasInteractedAnxiety] = useState(false)
-  // const [hasInteractedAvoidance, setHasInteractedAvoidance] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
   const router = useRouter()
   const currentLevelAnxiety = AssessmentType[sliderValueAnxiety[0]]
@@ -48,7 +46,7 @@ export default function AnxietyAssessmentContainer({
   return (
     <div>
         <PageLayout
-          leftComponent={<div />} // empty div to trigger header spacing
+          leftComponent={<div />} 
           title={
             <div className='px-4 sm:px-6'>
               <h1 className="title">Managing your anxiety</h1>
