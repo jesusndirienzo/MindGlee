@@ -6,6 +6,7 @@ import { createClient } from '@/utils/supabase/client'
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import PageLayout from '@/components/page-layout/PageLayout'
+import { BackButton } from '@/components/ui-components/BackButton'
 
 export default function AuthForm() {
   const supabase = createClient()
@@ -53,7 +54,7 @@ export default function AuthForm() {
   return (
     <>
       <PageLayout
-        leftComponent={<div></div>}
+        leftComponent={<BackButton />}
         title={
           <div className='text-center mb-8'>
             <h1 className='title mb-3'>
