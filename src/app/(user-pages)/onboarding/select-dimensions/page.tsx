@@ -1,30 +1,40 @@
 'use client'
 
-import { useState, useEffect } from 'react'
-import { useRouter } from 'next/navigation' // Replaced Link with router for better control
+import { useState, useEffect, useMemo } from 'react'
+import { useRouter } from 'next/navigation'
 import { createClient } from '@/utils/supabase/client'
-import { BackButton } from '@/components/back-button/back-button'
-import { DimensionCard } from '@/components/dimension-card/dimension-card'
-import { Button } from '@/components/ui/button'
-import { 
-  Palette, 
-  Music, 
-  Sparkles, 
-  Brain, 
-  Dumbbell, 
-  Apple, 
-  HelpCircle 
-} from 'lucide-react'
+import { BackButton } from '@/components/ui-components/BackButton'
+import { DimensionCard } from '@/components/ui-components/DimensionCard'
+import { FixedButton } from '@/components/ui-components/FixedButton'
+import PageLayout from '@/components/page-layout/PageLayout'
 import { getDimensions, saveUserDimensions } from '@/app/actions/onboarding'
+import {
+  Palette,
+  Music,
+  Sparkles,
+  Brain,
+  Dumbbell,
+  Apple,
+  HelpCircle,
+} from 'lucide-react'
 
 const iconMap: Record<string, any> = {
   'art therapy': Palette,
   'music therapy': Music,
-  'spirituality': Sparkles,
-  'psychology': Brain,
+  spirituality: Sparkles,
+  psychology: Brain,
   'physical therapy': Dumbbell,
-  'nutrition': Apple,
+  nutrition: Apple,
 }
+
+const CARD_COLORS = [
+  'bg-violet',
+  'bg-indigo',
+  'bg-blue',
+  'bg-emerald',
+  'bg-orange',
+  'bg-rose',
+]
 
 interface Dimension {
   id: string
@@ -36,7 +46,7 @@ interface Dimension {
 export default function DimensionSelectPage() {
   const router = useRouter()
   const supabase = createClient()
-  
+
   const [userId, setUserId] = useState<string | null>(null)
   const [dbDimensions, setDbDimensions] = useState<Dimension[]>([])
   const [selectedIds, setSelectedIds] = useState<string[]>([])
@@ -44,7 +54,9 @@ export default function DimensionSelectPage() {
 
   useEffect(() => {
     const initPage = async () => {
-      const { data: { user } } = await supabase.auth.getUser()
+      const {
+        data: { user },
+      } = await supabase.auth.getUser()
       if (user) setUserId(user.id)
 
       const response = await getDimensions()
@@ -56,6 +68,16 @@ export default function DimensionSelectPage() {
     initPage()
   }, [supabase])
 
+  const dimensionsWithUI = useMemo(() => {
+    const shuffledColors = [...CARD_COLORS].sort(() => Math.random() - 0.5)
+
+    return dbDimensions.map((dim, index) => ({
+      ...dim,
+      IconComponent: iconMap[dim.name.toLowerCase()] || HelpCircle,
+      color: shuffledColors[index % CARD_COLORS.length],
+    }))
+  }, [dbDimensions])
+
   const toggleDimension = (id: string) => {
     setSelectedIds((prev) =>
       prev.includes(id) ? prev.filter((d) => d !== id) : [...prev, id]
@@ -64,58 +86,64 @@ export default function DimensionSelectPage() {
 
   const handleContinue = async () => {
     if (!userId || selectedIds.length === 0) return
-    
+
     try {
-      // Persist to DB using Server Action
       await saveUserDimensions(userId, selectedIds)
-      
-      // Navigate to the next step in the flow
-      router.push('/your-journey') 
+      router.push('/your-journey')
     } catch (error) {
       console.error(error)
     }
   }
 
-  if (isLoading) return <div>Loading...</div>
+  if (isLoading)
+    return (
+      <div className='flex h-screen items-center justify-center'>
+        Loading...
+      </div>
+    )
 
   return (
-    <div className='min-h-screen p-6 flex flex-col items-center'>
-      <header className='w-full max-w-md mb-8 flex justify-start'>
-        <BackButton fallbackRoute='/onboarding/support' />
-      </header>
+    <div className='relative flex flex-col h-screen overflow-hidden'>
+      <div className='flex-shrink-0'>
+        <PageLayout
+          leftComponent={<BackButton fallbackRoute='/onboarding/support' />}
+          title={
+            <div className='px-4 sm:px-6'>
+              <h1 className='title'>personalize your journey</h1>
+              <p className='secondary text-gray-500 text-sm sm:text-base'>
+                choose what feels most helpful for you
+                <br />
+                you can always change them later
+              </p>
+            </div>
+          }
+        />
+      </div>
 
-      <main className='w-full max-w-md flex-1 flex flex-col'>
-        <h1 className='text-2xl font-bold mb-4 text-center text-black'>
-          personalize your journey
-        </h1>
-        <p className='text-gray-500 mb-10 text-center text-sm'>
-          choose what feels most helpful for you, you can always change them later
-        </p>
+      <div className='flex-1 overflow-y-auto overflow-x-hidden px-4 sm:px-6 pb-40'>
+        <div className='w-full max-w-md mx-auto space-y-2 py-4'>
+          {dimensionsWithUI.map((dim) => (
+            <DimensionCard
+              key={dim.id}
+              name={dim.name}
+              description={dim.description}
+              icon={dim.IconComponent}
+              isSelected={selectedIds.includes(dim.id)}
+              onSelect={() => toggleDimension(dim.id)}
+              color={dim.color}
+            />
+          ))}
+        </div>
+      </div>
 
-        <div className='w-full space-y-4'>
-  {dbDimensions.map((dim) => {
-    // Buscamos el icono en el mapa, si no existe usamos HelpCircle
-    const IconComponent = iconMap[dim.name.toLowerCase()] || HelpCircle
-
-    return (
-      <DimensionCard
-        key={dim.id}
-        name={dim.name}
-        description={dim.description}
-        icon={IconComponent} // <--- Pasamos el componente dinámico
-        isSelected={selectedIds.includes(dim.id)}
-        onSelect={() => toggleDimension(dim.id)}
-      />
-    )
-  })}
-</div>
-      </main>
-
-      <footer className='w-full max-w-md mt-10 pb-10 flex flex-col items-center gap-4'>
-        <Button onClick={handleContinue} disabled={selectedIds.length === 0}>
+      <div className='flex-shrink-0 sticky bottom-0'>
+        <FixedButton
+          onClick={handleContinue}
+          disabled={selectedIds.length === 0}
+        >
           begin your journey
-        </Button>
-      </footer>
+        </FixedButton>
+      </div>
     </div>
   )
 }
