@@ -23,7 +23,7 @@ export function ExerciseCard({
 }: ExerciseCardProps) {
   const colors = getJourneyColors(color)
 
-  const opacity = status === 'current' ? 'opacity-100' : 'opacity-70'
+  const opacity = status === 'current' ? 'opacity-100' : 'opacity-50'
 
   const Icon = completed ? Check : status === 'current' ? ChevronRight : Lock
 
@@ -40,10 +40,8 @@ export function ExerciseCard({
       )}
     >
       <div className='flex flex-col gap-5'>
-        <span className='subtitle opacity-80 capitalize'>
-          {status} exercise
-        </span>
-        <span className='secondary'>{dimension}</span>
+        <span className='subtitle'>{name}</span>
+        <span className='secondary opacity-80'>{dimension}</span>
       </div>
 
       <div className='bg-white rounded-full p-2 flex items-center justify-center'>
