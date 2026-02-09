@@ -26,15 +26,19 @@ export default function QuickReliefContainer({isUser}: {isUser: boolean}) {
         alert(result.error)
       }
     } catch (error) {
-      alert(error)
+      console.log(error)
     } finally {
       setIsLoading(false)
+    }
+
+    if(!isUser) {
+      router.push('/breathing-exercise')
     }
   }
 
   return (
     <div className='flex-1 flex flex-col justify-start space-y-2 pb-20'>
-      <AnxietySlider value={anxietyLevel} onChange={(val: number[]) => {
+      <AnxietySlider value={anxietyLevel} isUser={isUser} onChange={(val: number[]) => {
         setAnxietyLevel(val)
       }} />
       <div className='fixed left-0 right-0 bottom-15 px-4 flex justify-center'>

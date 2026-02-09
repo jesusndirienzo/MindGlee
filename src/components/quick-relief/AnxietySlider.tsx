@@ -16,7 +16,7 @@ export default function AnxietySlider({ value, onChange, isUser }: Props) {
   return (
     <div className='w-full'>
       <PageLayout
-        leftComponent={<BackButton fallbackRoute={isUser ? '/onboarding/about-you' : '/'} />}
+        leftComponent={<BackButton fallbackRoute={isUser ? '/your-journey' : '/'} />}
         title={
           <div className='px-4 sm:px-6'>
             <h1 className='title'>how are you feeling today?</h1>
