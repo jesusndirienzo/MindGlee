@@ -7,6 +7,7 @@ import { DimensionCard } from '@/components/ui-components/DimensionCard'
 import { FixedButton } from '@/components/ui-components/FixedButton'
 import PageLayout from '@/components/page-layout/PageLayout'
 import { dimensions } from '@/utils/mock-dimensions'
+import { useRouter } from 'next/navigation'
 
 const CARD_COLORS = [
   'bg-violet',
@@ -19,6 +20,8 @@ const CARD_COLORS = [
 
 export default function DimensionSelectPage() {
   const [selectedIds, setSelectedIds] = useState<string[]>([])
+
+  const router = useRouter()
 
   const dimensionsWithColors = useMemo(() => {
     const shuffledColors = [...CARD_COLORS].sort(() => Math.random() - 0.5)
@@ -43,6 +46,8 @@ export default function DimensionSelectPage() {
     // Store selected dimensions in localStorage
     localStorage.setItem('selectedDimensions', JSON.stringify(selectedIds))
     console.log('Selected dimensions:', selectedIds)
+
+    router.push('/anxiety-level')
   }
 
   return (
@@ -80,14 +85,12 @@ export default function DimensionSelectPage() {
       </div>
 
       <div className='flex-shrink-0 sticky bottom-0'>
-        <Link href='/anxiety-level'>
-          <FixedButton
-            onClick={handleContinue}
-            disabled={selectedIds.length === 0}
-          >
-            begin your journey
-          </FixedButton>
-        </Link>
+        <FixedButton
+          onClick={handleContinue}
+          disabled={selectedIds.length === 0}
+        >
+          begin your journey
+        </FixedButton>
       </div>
     </div>
   )
