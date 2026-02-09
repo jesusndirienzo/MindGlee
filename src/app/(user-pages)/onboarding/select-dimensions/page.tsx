@@ -70,7 +70,7 @@ export default function DimensionSelectPage() {
       await saveUserDimensions(userId, selectedIds)
       
       // Navigate to the next step in the flow
-      router.push('/onboarding/anxiety-assessment') 
+      router.push('/your-journey') 
     } catch (error) {
       console.error(error)
     }

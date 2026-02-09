@@ -8,6 +8,16 @@ import { createClient } from '@/utils/supabase/client'
 import { updateBasicProfile } from '@/app/actions/onboarding' // Action imported
 import { AgeRange, Gender } from '@prisma/client'
 
+const ageRangeLabels: Record<AgeRange, string> = {
+  UNDER_18: 'Under 18',
+  FROM_18_TO_24: '18-24',
+  FROM_25_TO_34: '25-34',
+  FROM_35_TO_44: '35-44',
+  FROM_45_TO_54: '45-54',
+  FROM_55_TO_64: '55-64',
+  OVER_65: '65+',
+}
+
 export default function AboutYouPage() {
   const router = useRouter()
   const supabase = createClient()
@@ -24,7 +34,9 @@ export default function AboutYouPage() {
 
   useEffect(() => {
     const getUser = async () => {
-      const { data: { user } } = await supabase.auth.getUser()
+      const {
+        data: { user },
+      } = await supabase.auth.getUser()
       if (user) setUserId(user.id)
     }
     getUser()
@@ -42,7 +54,7 @@ export default function AboutYouPage() {
         ageRange: formData.ageRange as AgeRange,
         gender: formData.gender as Gender,
       })
-      
+
       router.push('/onboarding/support') // Updated route
     } catch (error) {
       console.error(error)
@@ -67,7 +79,9 @@ export default function AboutYouPage() {
               type='text'
               placeholder='e.g. alex, sam, jamie'
               value={formData.name}
-              onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+              onChange={(e) =>
+                setFormData({ ...formData, name: e.target.value })
+              }
             />
           </div>
 
@@ -75,11 +89,20 @@ export default function AboutYouPage() {
             <label>how old are you?</label>
             <select
               value={formData.ageRange}
-              onChange={(e) => setFormData({ ...formData, ageRange: e.target.value as AgeRange })}
+              onChange={(e) =>
+                setFormData({
+                  ...formData,
+                  ageRange: e.target.value as AgeRange,
+                })
+              }
             >
-              <option value='' disabled>type your age here</option>
+              <option value='' disabled>
+                type your age here
+              </option>
               {ageRangeOptions.map((range) => (
-                <option key={range} value={range}>{range.replace(/_/g, ' ')}</option>
+                <option key={range} value={range}>
+                  {ageRangeLabels[range]}
+                </option>
               ))}
             </select>
           </div>
@@ -88,11 +111,17 @@ export default function AboutYouPage() {
             <label>what is your gender?</label>
             <select
               value={formData.gender}
-              onChange={(e) => setFormData({ ...formData, gender: e.target.value as Gender })}
+              onChange={(e) =>
+                setFormData({ ...formData, gender: e.target.value as Gender })
+              }
             >
-              <option value='' disabled>select your gender</option>
+              <option value='' disabled>
+                select your gender
+              </option>
               {Object.values(Gender).map((g) => (
-                <option key={g} value={g}>{g.toLowerCase().replace(/_/g, ' ')}</option>
+                <option key={g} value={g}>
+                  {g.toLowerCase().replace(/_/g, ' ')}
+                </option>
               ))}
             </select>
           </div>
