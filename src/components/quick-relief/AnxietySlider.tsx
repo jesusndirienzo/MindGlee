@@ -12,11 +12,13 @@ interface Props {
 }
 
 export default function AnxietySlider({ value, onChange, isUser }: Props) {
-  const color = AssessmentType[value[0] - 1].color;
+  const color = AssessmentType[value[0] - 1].color
   return (
     <div className='w-full'>
       <PageLayout
-        leftComponent={<BackButton fallbackRoute={isUser ? '/your-journey' : '/'} />}
+        leftComponent={
+          <BackButton fallbackRoute={isUser ? '/your-journey' : '/'} />
+        }
         title={
           <div className='px-4 sm:px-6'>
             <h1 className='title'>how are you feeling today?</h1>
@@ -25,7 +27,7 @@ export default function AnxietySlider({ value, onChange, isUser }: Props) {
       >
         <div className='flex flex-col pt-7'>
           <div className='min-h-[6rem] flex items-center justify-center px-4'>
-            <h2 className="text-lg text-center">
+            <h2 className='text-lg text-center'>
               {AssessmentType[value[0] - 1].description ?? ''}
             </h2>
           </div>

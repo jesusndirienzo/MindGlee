@@ -4,7 +4,11 @@ import prisma from '@/lib/prisma'
 import { requireUser } from '@/lib/auth'
 import { AnxietyLevel } from '@prisma/client'
 
-export async function createQuickReliefLog(reason: string, minutes: number, anxietyLevel: AnxietyLevel) {
+export async function createQuickReliefLog(
+  reason: string,
+  minutes: number,
+  anxietyLevel: AnxietyLevel
+) {
   const user = await requireUser()
 
   const dbUser = await prisma.user.findUnique({
