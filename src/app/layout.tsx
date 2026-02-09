@@ -3,6 +3,7 @@ import { Work_Sans } from 'next/font/google'
 import './globals.css'
 import { Toaster } from 'sonner'
 import { AppDesignWrapper } from '@/components/app-wrapper/AppDesignWrapper'
+import PageLayout from '@/components/page-layout/PageLayout'
 
 const workSans = Work_Sans({
   variable: '--font-work-sans',
