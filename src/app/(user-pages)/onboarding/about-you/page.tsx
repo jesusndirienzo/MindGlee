@@ -78,13 +78,13 @@ export default function AboutYouPage() {
       <div className='flex-1 overflow-y-auto px-4 sm:px-6 pb-40'>
         <div className='w-full max-w-md mx-auto py-4 space-y-6'>
           <div className='flex flex-col gap-2'>
-            <label className='text-sm font-medium text-gray-700'>
+            <label className='text-base font-semibold text-gray-900'>
               what should we call you?
             </label>
             <input
               type='text'
               placeholder='e.g. alex, sam, jamie'
-              className='w-full p-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-black/5'
+              className='w-full p-3 text-sm rounded-xl border border-gray-200 bg-transparent focus:outline-none placeholder:text-gray-400'
               value={formData.name}
               onChange={(e) =>
                 setFormData({ ...formData, name: e.target.value })
@@ -93,11 +93,13 @@ export default function AboutYouPage() {
           </div>
 
           <div className='flex flex-col gap-2'>
-            <label className='text-sm font-medium text-gray-700'>
+            <label className='text-base font-semibold text-gray-900'>
               how old are you?
             </label>
             <select
-              className='w-full p-3 rounded-xl border border-gray-200 bg-white focus:outline-none'
+              className={`w-full p-3 text-sm rounded-xl border border-gray-200 bg-transparent focus:outline-none ${
+                formData.ageRange === '' ? 'text-gray-400' : 'text-gray-900'
+              }`}
               value={formData.ageRange}
               onChange={(e) =>
                 setFormData({
@@ -110,7 +112,7 @@ export default function AboutYouPage() {
                 type your age here
               </option>
               {ageRangeOptions.map((range) => (
-                <option key={range} value={range}>
+                <option key={range} value={range} className='text-gray-900'>
                   {ageRangeLabels[range]}
                 </option>
               ))}
@@ -118,11 +120,13 @@ export default function AboutYouPage() {
           </div>
 
           <div className='flex flex-col gap-2'>
-            <label className='text-sm font-medium text-gray-700'>
+            <label className='text-base font-semibold text-gray-900'>
               what is your gender?
             </label>
             <select
-              className='w-full p-3 rounded-xl border border-gray-200 bg-white focus:outline-none'
+              className={`w-full p-3 text-sm rounded-xl border border-gray-200 bg-transparent focus:outline-none ${
+                formData.gender === '' ? 'text-gray-400' : 'text-gray-900'
+              }`}
               value={formData.gender}
               onChange={(e) =>
                 setFormData({ ...formData, gender: e.target.value as Gender })
@@ -132,7 +136,7 @@ export default function AboutYouPage() {
                 select your gender
               </option>
               {Object.values(Gender).map((g) => (
-                <option key={g} value={g}>
+                <option key={g} value={g} className='text-gray-900'>
                   {g.toLowerCase().replace(/_/g, ' ')}
                 </option>
               ))}

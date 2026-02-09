@@ -25,7 +25,7 @@ const sanityClient = createClient({
 })
 
 async function main() {
-  console.log('🌱 Starting synchronization...')
+  console.log('🌱🌱🌱 Starting synchronization...🌱🌱🌱')
 
   const topics = await sanityClient.fetch(
     `*[_type == "situationTopic"]{ _id, name, title }`
@@ -53,7 +53,7 @@ async function main() {
     })
   }
 
-  console.log('✅ Done!')
+  console.log('✅✅✅ Seed is sync with DB now!✅✅✅')
 }
 
 main()

@@ -57,7 +57,7 @@ export default function SupportPage() {
 
     try {
       await saveUserSituations(userId, selectedTopicIds)
-      router.push('/onboarding/select-dimensions')
+      router.push('/onboarding/anxiety-assessment')
     } catch (error) {
       console.error('Error saving topics:', error)
     }

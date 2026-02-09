@@ -19,10 +19,35 @@ const reverseAgeMapping: Record<string, string> = Object.fromEntries(
 
 function formatUserResponse(user: any) {
   if (!user) return null
+
+  // Extraemos la última evaluación (si existe) del array que devuelve Prisma
+  const lastAssessment = user.anxietyAssessments?.[0] || null
+
   return {
-    ...user,
-    ageRange: user.ageRange ? reverseAgeMapping[user.ageRange] : null
+    id: user.id,
+    email: user.email,
+    name: user.name,
+    ageRange: user.ageRange ? reverseAgeMapping[user.ageRange] : null,
+    gender: user.gender,
+    location: user.location,
+    helpContext: user.helpContext,
+    createdAt: user.createdAt,
+    situationTopics: user.situationTopics,
+    dimensions: user.dimensions,
+    // Los dos valores que querías de la tabla de Sarah
+    anxietyLevel: lastAssessment?.anxietyLevel || null,
+    avoidanceLevel: lastAssessment?.avoidanceLevel || null,
   }
+}
+
+// Definimos los includes comunes para no repetir código
+const commonInclude = {
+  situationTopics: true,
+  dimensions: true,
+  anxietyAssessments: {
+    orderBy: { createdAt: 'desc' as const },
+    take: 1,
+  },
 }
 
 export async function POST(request: Request) {
@@ -31,7 +56,10 @@ export async function POST(request: Request) {
     const { userId, name, ageRange, gender, topics, dimensions } = body
 
     if (!userId) {
-      return NextResponse.json({ error: 'No user ID provided' }, { status: 400 })
+      return NextResponse.json(
+        { error: 'No user ID provided' },
+        { status: 400 }
+      )
     }
 
     const updatedUser = await prisma.user.update({
@@ -40,17 +68,18 @@ export async function POST(request: Request) {
         name: name,
         ageRange: ageRange ? ageMapping[ageRange] : undefined,
         gender: gender as Gender,
-        situationTopics: topics ? {
-          set: topics.map((id: string) => ({ id }))
-        } : undefined,
-        dimensions: dimensions ? {
-          set: dimensions.map((id: string) => ({ id }))
-        } : undefined,
+        situationTopics: topics
+          ? {
+              set: topics.map((id: string) => ({ id })),
+            }
+          : undefined,
+        dimensions: dimensions
+          ? {
+              set: dimensions.map((id: string) => ({ id })),
+            }
+          : undefined,
       },
-      include: {
-        situationTopics: true,
-        dimensions: true
-      }
+      include: commonInclude,
     })
 
     return NextResponse.json(formatUserResponse(updatedUser))
@@ -68,21 +97,18 @@ export async function GET(request: Request) {
     if (userId) {
       const user = await prisma.user.findUnique({
         where: { id: userId },
-        include: { 
-          situationTopics: true, 
-          dimensions: true 
-        },
+        include: commonInclude,
       })
       return NextResponse.json(formatUserResponse(user))
     }
+
     const allUsers = await prisma.user.findMany({
-      include: { 
-        situationTopics: true, 
-        dimensions: true 
-      },
+      include: commonInclude,
     })
+
     return NextResponse.json(allUsers.map(formatUserResponse))
   } catch (error) {
+    console.error(error)
     return NextResponse.json({ error: 'Error fetching users' }, { status: 500 })
   }
 }
