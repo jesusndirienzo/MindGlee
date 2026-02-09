@@ -63,7 +63,7 @@ export default function DimensionSelectPage() {
         ></PageLayout>
       </div>
 
-      <div className='flex-1 overflow-y-auto overflow-x-hidden px-4 sm:px-6'>
+      <div className='flex-1 overflow-y-auto overflow-x-hidden px-4 sm:px-6 pb-40'>
         <div className='w-full max-w-md mx-auto space-y-2 py-4'>
           {dimensionsWithColors.map((dim) => (
             <DimensionCard

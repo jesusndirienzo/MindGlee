@@ -5,6 +5,7 @@ import { ThemeSupa } from '@supabase/auth-ui-shared'
 import { createClient } from '@/utils/supabase/client'
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
+import PageLayout from '@/components/page-layout/PageLayout'
 
 export default function AuthForm() {
   const supabase = createClient()
@@ -51,15 +52,19 @@ export default function AuthForm() {
 
   return (
     <>
-      <div className='text-center mb-8'>
-        <h1 className='title mb-3'>
-          {view === 'sign_in' ? 'login' : 'create an account'}
-        </h1>
-        <p className='subtitle text-gray-500'>
-          {view === 'sign_in' ? '' : 'to get personalized experience'}
-        </p>
-      </div>
-
+      <PageLayout
+        leftComponent={<div></div>}
+        title={
+          <div className='text-center mb-8'>
+            <h1 className='title mb-3'>
+              {view === 'sign_in' ? 'login' : 'create an account'}
+            </h1>
+            <p className='subtitle text-gray-500'>
+              {view === 'sign_in' ? '' : 'to get personalized experience'}
+            </p>
+          </div>
+        }
+      ></PageLayout>
       <Auth
         supabaseClient={supabase}
         appearance={{
