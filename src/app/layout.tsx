@@ -1,7 +1,9 @@
 import type { Metadata } from 'next'
 import { Work_Sans } from 'next/font/google'
 import './globals.css'
+import { Toaster } from 'sonner'
 import { AppDesignWrapper } from '@/components/app-wrapper/AppDesignWrapper'
+import PageLayout from '@/components/page-layout/PageLayout'
 
 const workSans = Work_Sans({
   variable: '--font-work-sans',
@@ -20,10 +22,11 @@ export default function RootLayout({
 }) {
   return (
     <html lang='es'>
-      <body className='bg-color-main'>
+      <body className='bg-color-main h-screen overflow-hidden'>
         <AppDesignWrapper>
           <main>{children}</main>
         </AppDesignWrapper>
+        <Toaster />
       </body>
     </html>
   )

@@ -20,14 +20,7 @@ export default function AnimatedGradientBackground({
           distortion={0.5}
           swirl={0.5}
           frame={138935.33600007065}
-          colors={[
-            '#F2A7B5',
-            '#D99CD5',
-            '#A496D9',
-            '#82A8D9',
-            '#BDDEF2',
-            '#F9D0B7',
-          ]}
+          colors={['#CCB6E6', '#A6B1EC', '#98C8DA', '#9DDDD1', '#BDDEF2']}
           style={{
             height: '100vh',
             width: '100vw',
