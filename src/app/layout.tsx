@@ -20,7 +20,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang='es'>
-      <body className='bg-color-main'>
+      <body className='bg-color-main h-screen overflow-hidden'>
         <AppDesignWrapper>
           <main>{children}</main>
         </AppDesignWrapper>
