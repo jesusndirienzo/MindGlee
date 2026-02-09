@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { Work_Sans } from 'next/font/google'
 import './globals.css'
+import { Toaster } from 'sonner'
 import { AppDesignWrapper } from '@/components/app-wrapper/AppDesignWrapper'
 import PageLayout from '@/components/page-layout/PageLayout'
 
@@ -25,6 +26,7 @@ export default function RootLayout({
         <AppDesignWrapper>
           <main>{children}</main>
         </AppDesignWrapper>
+        <Toaster />
       </body>
     </html>
   )

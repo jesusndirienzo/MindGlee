@@ -23,14 +23,13 @@ export default function DimensionSelectPage() {
   const router = useRouter()
 
   const dimensionsWithColors = useMemo(() => {
-    const shuffledColors = [...CARD_COLORS].sort(() => Math.random() - 0.5)
-
+    // Use deterministic color assignment to avoid hydration errors
     return dimensions.map((dim, index) => ({
       id: dim.id,
       name: dim.name,
       description: dim.description,
       icon: dim.icon,
-      color: shuffledColors[index % CARD_COLORS.length],
+      color: CARD_COLORS[index % CARD_COLORS.length],
     }))
   }, [])
 
@@ -68,7 +67,7 @@ export default function DimensionSelectPage() {
       </div>
 
       <div className='flex-1 overflow-y-auto overflow-x-hidden px-4 sm:px-6 pb-40'>
-        <div className='w-full max-w-md mx-auto space-y-2 py-4'>
+        <div className='w-full max-w-md mx-auto space-y-2'>
           {dimensionsWithColors.map((dim) => (
             <DimensionCard
               key={dim.id}
