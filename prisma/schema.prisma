@@ -18,10 +18,11 @@ model User {
   createdAt   DateTime  @default(now())
 
   // Relations
-  anxietyLogs       AnxietyLog[]
-  journeyPreferences JourneyPreference[]
-  quickReliefLogs   QuickReliefLog[]
-  journeyLogs       JourneyLog[]
+  anxietyLogs         AnxietyLog[]
+  journeyPreferences  JourneyPreference[]
+  quickReliefLogs     QuickReliefLog[]
+  journeyLogs         JourneyLog[]
+  anxietyAssessments  AnxietyAssessment[]
   
   // Relation to allow choosing between 1 and 3 topics
   situationTopics   SituationTopic[]
@@ -79,12 +80,29 @@ model JourneyLog {
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
+model AnxietyAssessment {
+  id              String          @id @default(uuid())
+  userId          String
+  anxietyLevel    AssessmentLevel    // How anxious they feel
+  avoidanceLevel  AssessmentLevel    // How much they avoid situations
+  createdAt       DateTime        @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
 enum Gender {
   MALE
   FEMALE
   NON_BINARY
   OTHER
   PREFER_NOT_TO_SAY
+}
+
+enum AssessmentLevel {
+  NEVER
+  OCCASIONALLY
+  OFTEN
+  USUALLY
 }
 
 enum AgeRange {
