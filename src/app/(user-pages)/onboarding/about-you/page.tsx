@@ -104,7 +104,7 @@ export default function AboutYouPage() {
       })
 
       if (response.ok) {
-        router.push('/onboarding/select-dimensions')
+        router.push('/onboarding/anxiety-assessment')
       }
     } catch (error) {
       console.error(error)
