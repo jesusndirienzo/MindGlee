@@ -34,7 +34,7 @@ export default function CongratulationsPage() {
   }, [])
 
   return (
-    <div className='min-h-screen flex flex-col text-white text-shadow-xs'>
+    <div className='min-h-screen flex flex-col text-white text-shadow-lg'>
       {/* Gradient Background */}
       <div className='flex-1 flex flex-col'>
         <AnimatedGradientBackground>
