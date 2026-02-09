@@ -1,12 +1,13 @@
 'use client'
 
 import { useState } from 'react'
-import { Button } from '@/components/ui/button'
+import { FixedButton } from '../ui-components/FixedButton'
 import { useRouter } from 'next/navigation'
 import { createAssessmentLog } from '@/app/actions/anxiety-assessment'
 import { toast } from 'sonner'
 import AssessmentSlider from './assessmentSlider'
 import { AssessmentType, AnxietyAssessmentContainerProps } from './types'
+import PageLayout from '../page-layout/PageLayout'
 
 export default function AnxietyAssessmentContainer({
   redirectOnSuccessLink,
@@ -45,34 +46,39 @@ export default function AnxietyAssessmentContainer({
   }
 
   return (
-    <div className='flex-1 flex flex-col justify-center space-y-8 pb-40 px-4'>
-      <h1 className='font-bold text-2xl text-center py-8'>
-        Managing your anxiety
-      </h1>
-
-      <div className='space-y-8'>
-        <AssessmentSlider
-          question='How often have you felt anxious this past month?'
-          value={sliderValueAnxiety}
-          onValueChange={setSliderValueAnxiety}
-
-        />
-
-        <AssessmentSlider
-          question='How often have you avoided situations that trigger anxious thoughts or feelings this past month?'
-          value={sliderValueAvoidance}
-          onValueChange={setSliderValueAvoidance}
-        />
-      </div>
-      <div className='fixed bottom-12 left-0 right-0 px-4 flex justify-center'>
-        <Button
-          onClick={handleSubmit}
-          disabled={
-            isLoading 
+    <div>
+        <PageLayout
+          leftComponent={<div />} // empty div to trigger header spacing
+          title={
+            <div className='px-4 sm:px-6'>
+              <h1 className="title">Managing your anxiety</h1>
+              <p className="secondary text-gray-500 text-sm sm:text-base">
+                Please answer the questions below to help us understand your experience.
+              </p>
+            </div>
           }
+        />
+
+        <div className="w-full max-w-md mx-auto space-y-8 py-4">
+          <AssessmentSlider
+            question="How often have you felt anxious this past month?"
+            value={sliderValueAnxiety}
+            onValueChange={setSliderValueAnxiety}
+          />
+          <AssessmentSlider
+            question="How often have you avoided situations that trigger anxious thoughts or feelings this past month?"
+            value={sliderValueAvoidance}
+            onValueChange={setSliderValueAvoidance}
+          />
+        </div>
+
+      <div className="flex-shrink-0 sticky bottom-0">
+        <FixedButton
+          onClick={handleSubmit}
+          disabled={isLoading}
         >
-          {isLoading ? 'Saving...' : 'Continue'}
-        </Button>
+          {isLoading ? "Saving..." : "continue"}
+        </FixedButton>
       </div>
     </div>
   )

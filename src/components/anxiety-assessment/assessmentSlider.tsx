@@ -16,7 +16,22 @@ export default function AssessmentSlider({
   return (
     <div>
       <h2 className='font-bold text-lg text-center py-10'>{question}</h2>
-      <div className='space-y-4 relative w-full'>
+      <div className='space-y-4 relative w-full max-w-xs mx-auto'>
+        {/* Moving label above the slider */}
+        <div
+          className="transition-all duration-200 ease-out"
+          style={{
+            position: 'absolute',
+            left: `min(max(${percent}%, 8%), 92%)`, // Clamp between 8% and 92%
+            top: '-2.2rem',
+            transform: 'translateX(-50%)',
+            textAlign: 'center',
+            pointerEvents: 'none',
+            whiteSpace: 'nowrap',
+          }}
+        >
+          <p>{currentLevel.label}</p>
+        </div>
         <Slider
           value={value}
           onValueChange={(val) => {
@@ -27,21 +42,6 @@ export default function AssessmentSlider({
           step={1}
           className='w-full slider-beige'
         />
-        {/* Moving label under the slider */}
-        <div
-          className="transition-all duration-200 ease-out"
-          style={{
-            position: 'absolute',
-            left: `${percent}%`,
-            top: '2.2rem',
-            transform: 'translateX(-50%)',
-            textAlign: 'center',
-            pointerEvents: 'none',
-            whiteSpace: 'nowrap',
-          }}
-        >
-          <p>{currentLevel.label}</p>
-        </div>
       </div>
     </div>
   )
