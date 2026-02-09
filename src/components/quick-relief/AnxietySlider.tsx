@@ -31,12 +31,12 @@ export default function AnxietySlider({ value, onChange }: Props) {
               
             )}
           <div>
-            <span
-              className='text-sm font-medium'
-              style={{ color: AssessmentType[value[0] - 1].color }}
+            <div
+              className='text-sm font-medium text-center'
+        
             >
               {AssessmentType[value[0] - 1].label}
-            </span>
+            </div>
           <Slider
             value={value}
             min={1}
