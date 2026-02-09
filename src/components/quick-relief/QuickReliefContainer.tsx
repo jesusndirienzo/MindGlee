@@ -40,7 +40,6 @@ export default function QuickReliefContainer() {
         <FixedButton
           onClick={handleStart}
           disabled={isLoading}
-          variant='outline'
         >
           {isLoading ? 'starting...' : 'continue'}
         </FixedButton>
