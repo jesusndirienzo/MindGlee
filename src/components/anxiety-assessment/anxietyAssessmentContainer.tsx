@@ -50,7 +50,7 @@ export default function AnxietyAssessmentContainer({
           title={
             <div className='px-4 sm:px-6'>
               <h1 className="title">Managing your anxiety</h1>
-              <p className="secondary text-gray-500 text-sm sm:text-base">
+              <p className="secondary text-gray-500 text-sm sm:text-base pt-2">
                 Please answer the questions below to help us understand your experience.
               </p>
             </div>
