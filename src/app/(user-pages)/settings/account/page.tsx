@@ -12,22 +12,34 @@ export default async function Account() {
         leftComponent={<BackButton />}
         title={
           <div className='px-4 sm:px-6'>
-            <h1 className='title'>your account</h1>
+            <h1 className='title'>account</h1>
           </div>
         }
         children={
-          <div className='flex flex-col gap-10'>
-            {user && (
-              <p>
-                you are logged in as:
-                <br />
-                <span className='font-bold'>{user.email}</span>
-              </p>
-            )}
+          <div className='flex flex-col gap-8'>
+            {/* Account Info Form */}
             <ChangeAccountInfo />
+
+            {/* Email Section */}
+            {user && (
+              <div className='space-y-2 text-center'>
+                <p className='body lowercase'>email</p>
+                <p className='secondary-black'>{user.email}</p>
+              </div>
+            )}
+
+            {/* Danger Zone */}
+            <div>
+              <h2 className='body lowercase mb-2 text-center'>
+                account actions
+              </h2>
+              <p className='secondary text-gray-500 text-center'>
+                change password
+              </p>
+            </div>
           </div>
         }
-      ></PageLayout>
+      />
     </div>
   )
 }
