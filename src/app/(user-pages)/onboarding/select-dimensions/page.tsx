@@ -54,7 +54,7 @@ export default function DimensionSelectPage() {
         <PageLayout
           leftComponent={<BackButton fallbackRoute='/onboarding/about-you' />}
           title={
-            <div className='px-4 sm:px-6'>
+            <div className='px-4 sm:px-6 space-y-3'>
               <h1 className='title'>personalize your journey</h1>
               <p className='secondary text-gray-500 text-sm sm:text-base'>
                 choose what feels most helpful for you

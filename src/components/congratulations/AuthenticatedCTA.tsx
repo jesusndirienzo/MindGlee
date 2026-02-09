@@ -5,12 +5,17 @@ import { Button } from '../ui/button'
 
 export default function AuthenticatedCTA() {
   return (
-    <div className='flex flex-col items-center gap-4'>
+    <div className='flex flex-col items-center'>
       <p className='secondary text-center'>
-        Ready to continue your wellness journey?
+        ready to continue your welness journey?
       </p>
       <Link href='/login'>
-        <Button variant='outline'>Continue Your Journey</Button>
+        <Button
+          variant='outline'
+          className='rounded-full w-[320px] h-[50px] secondary mt-8'
+        >
+          continue
+        </Button>
       </Link>
     </div>
   )

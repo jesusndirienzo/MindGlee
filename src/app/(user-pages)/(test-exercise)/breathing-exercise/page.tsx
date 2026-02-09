@@ -83,7 +83,7 @@ export default function BreathingExercisePage() {
         title={
           <div>
             <h1 className='title pb-4'>breathing exercise</h1>
-            <p className='subtitle text-gray-500 sm:text-base'>
+            <p className='body text-gray-500 sm:text-base'>
               follow the instructions to calm your mind
               <br />
               just let the rhythm guide you
