@@ -11,23 +11,9 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { MeshGradient } from '@paper-design/shaders-react'
 
-const getCssVariable = (name: string) =>
-  getComputedStyle(document.documentElement).getPropertyValue(name).trim()
-
 export default function FooterNavbar() {
   const pathname = usePathname()
   const isJourneyPage = pathname === '/your-journey'
-
-  const gradientColors = useMemo(() => {
-    if (typeof window === 'undefined') return []
-    return [
-      getCssVariable('--color-violet'),
-      getCssVariable('--color-indigo'),
-      getCssVariable('--color-blue'),
-      getCssVariable('--color-emerald'),
-      getCssVariable('--color-lime'),
-    ]
-  }, [])
 
   return (
     <div className='fixed bottom-0 left-0 w-full sm:hidden bg-color-main z-50'>
@@ -35,7 +21,7 @@ export default function FooterNavbar() {
         {/* Separator line positioned to intersect circle center */}
         <Separator className='absolute top-10 w-full' />
 
-        <div className='flex justify-around items-end py-12 px-6 relative'>
+        <div className='flex justify-around items-end py-12 px-6 relative mt-4'>
           {isJourneyPage ? (
             <Link
               href='/profile'
@@ -56,26 +42,26 @@ export default function FooterNavbar() {
 
           {/* Center circle button positioned on separator */}
           <div className='flex flex-col items-center gap-1'>
-            <Link
-              href='/quick-relief'
-              className='absolute left-1/2 -translate-x-1/2 top-0 w-20 h-20 rounded-full border border-foreground overflow-hidden flex items-center justify-center'
-            >
-              {gradientColors.length > 0 && (
-                <MeshGradient
-                  speed={0.3}
-                  distortion={0.5}
-                  swirl={0.5}
-                  colors={gradientColors}
-                  style={{
-                    position: 'absolute',
-                    inset: 0,
-                    width: '100%',
-                    height: '100%',
-                  }}
-                />
-              )}
+            <Link href='/quick-relief'>
+              <MeshGradient
+                speed={0.4}
+                distortion={1}
+                swirl={0.2}
+                frame={419299.46600032836}
+                scale={1}
+                colors={['#CCB6E6', '#A6B1EC', '#98C8DA']}
+                style={{
+                  borderRadius: 'calc(infinity * 1px)',
+                  boxShadow: '#00000033 0px 0px 4px 1px',
+                  height: '80px',
+                  opacity: '100%',
+                  rotate: '0deg',
+                  width: '80px',
+                }}
+                className='absolute left-1/2 -translate-x-1/2 top-0 w-20 h-20 border border-background'
+              />
             </Link>
-            <span className='text-xs mt-12.5'>quick relief</span>
+            <span className='text-xs mt-12.5 text-center'>quick relief</span>
           </div>
 
           <Link
