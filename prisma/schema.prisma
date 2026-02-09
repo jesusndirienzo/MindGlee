@@ -17,7 +17,6 @@ model User {
   createdAt   DateTime  @default(now())
 
   // Relations
-<<<<<<< HEAD
   anxietyLogs        AnxietyLog[]
   journeyPreferences JourneyPreference[]
   quickReliefLogs    QuickReliefLog[]
@@ -25,16 +24,6 @@ model User {
   anxietyAssessments AnxietyAssessment[]
   situationTopics    SituationTopic[]
   dimensions         Dimension[]
-=======
-  anxietyLogs         AnxietyLog[]
-  journeyPreferences  JourneyPreference[]
-  quickReliefLogs     QuickReliefLog[]
-  journeyLogs         JourneyLog[]
-  anxietyAssessments  AnxietyAssessment[]
-  
-  // Relation to allow choosing between 1 and 3 topics
-  situationTopics   SituationTopic[]
->>>>>>> main
 }
 
 model SituationTopic {
@@ -100,13 +89,8 @@ model JourneyLog {
 model AnxietyAssessment {
   id              String          @id @default(uuid())
   userId          String
-<<<<<<< HEAD
-  anxietyLevel    AssessmentLevel 
-  avoidanceLevel  AssessmentLevel 
-=======
   anxietyLevel    AssessmentLevel    // How anxious they feel
   avoidanceLevel  AssessmentLevel    // How much they avoid situations
->>>>>>> main
   createdAt       DateTime        @default(now())
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)

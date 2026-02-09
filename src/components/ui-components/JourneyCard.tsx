@@ -36,7 +36,6 @@ export function JourneyCard({
           colors.text
         )}
       >
-        {/* CONTEÚDO */}
         <div className='flex flex-col justify-between h-[100px] pr-14'>
           <span className='subtitle'>{name}</span>
 
