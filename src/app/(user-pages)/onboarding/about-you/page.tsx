@@ -2,10 +2,11 @@
 
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
-import { BackButton } from '@/components/back-button/back-button'
-import { Button } from '@/components/ui/button'
 import { createClient } from '@/utils/supabase/client'
-import { updateBasicProfile } from '@/app/actions/onboarding' // Action imported
+import { BackButton } from '@/components/ui-components/BackButton'
+import { FixedButton } from '@/components/ui-components/FixedButton'
+import PageLayout from '@/components/page-layout/PageLayout'
+import { updateBasicProfile } from '@/app/actions/onboarding'
 import { AgeRange, Gender } from '@prisma/client'
 
 const ageRangeLabels: Record<AgeRange, string> = {
@@ -25,11 +26,10 @@ export default function AboutYouPage() {
   const [userId, setUserId] = useState<string | null>(null)
   const [formData, setFormData] = useState({
     name: '',
-    ageRange: '' as AgeRange | '', // Matches Prisma Enum
-    gender: '' as Gender | '', // Matches Prisma Enum
+    ageRange: '' as AgeRange | '',
+    gender: '' as Gender | '',
   })
 
-  // AgeRange mapping for the select
   const ageRangeOptions = Object.values(AgeRange)
 
   useEffect(() => {
@@ -48,36 +48,43 @@ export default function AboutYouPage() {
     if (!isFormValid || !userId) return
 
     try {
-      // Logic replaced with Server Action
       await updateBasicProfile(userId, {
         name: formData.name,
         ageRange: formData.ageRange as AgeRange,
         gender: formData.gender as Gender,
       })
-
-      router.push('/onboarding/support') // Updated route
+      router.push('/onboarding/support')
     } catch (error) {
       console.error(error)
     }
   }
 
   return (
-    <div>
-      <header>
-        <BackButton fallbackRoute='/onboarding' />
-      </header>
+    <div className='relative flex flex-col min-h-[100dvh] overflow-hidden'>
+      <div className='flex-shrink-0'>
+        <PageLayout
+          leftComponent={<BackButton fallbackRoute='/onboarding' />}
+          title={
+            <div className='px-4 sm:px-6'>
+              <h1 className='title'>a few things about you</h1>
+              <p className='secondary text-black text-sm sm:text-base'>
+                it helps us personalize your experience
+              </p>
+            </div>
+          }
+        />
+      </div>
 
-      <main>
-        {/* Texts updated according to wireframe */}
-        <h1>a few things about you</h1>
-        <p>it helps us personalize your experience</p>
-
-        <div>
-          <div>
-            <label>what should we call you?</label>
+      <div className='flex-1 overflow-y-auto px-4 sm:px-6 pb-40'>
+        <div className='w-full max-w-md mx-auto py-4 space-y-6'>
+          <div className='flex flex-col gap-2'>
+            <label className='text-sm font-medium text-gray-700'>
+              what should we call you?
+            </label>
             <input
               type='text'
               placeholder='e.g. alex, sam, jamie'
+              className='w-full p-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-black/5'
               value={formData.name}
               onChange={(e) =>
                 setFormData({ ...formData, name: e.target.value })
@@ -85,9 +92,12 @@ export default function AboutYouPage() {
             />
           </div>
 
-          <div>
-            <label>how old are you?</label>
+          <div className='flex flex-col gap-2'>
+            <label className='text-sm font-medium text-gray-700'>
+              how old are you?
+            </label>
             <select
+              className='w-full p-3 rounded-xl border border-gray-200 bg-white focus:outline-none'
               value={formData.ageRange}
               onChange={(e) =>
                 setFormData({
@@ -107,9 +117,12 @@ export default function AboutYouPage() {
             </select>
           </div>
 
-          <div>
-            <label>what is your gender?</label>
+          <div className='flex flex-col gap-2'>
+            <label className='text-sm font-medium text-gray-700'>
+              what is your gender?
+            </label>
             <select
+              className='w-full p-3 rounded-xl border border-gray-200 bg-white focus:outline-none'
               value={formData.gender}
               onChange={(e) =>
                 setFormData({ ...formData, gender: e.target.value as Gender })
@@ -126,13 +139,13 @@ export default function AboutYouPage() {
             </select>
           </div>
         </div>
-      </main>
+      </div>
 
-      <footer>
-        <Button onClick={handleContinue} disabled={!isFormValid}>
+      <div className='flex-shrink-0 sticky bottom-0 z-50'>
+        <FixedButton onClick={handleContinue} disabled={!isFormValid}>
           continue
-        </Button>
-      </footer>
+        </FixedButton>
+      </div>
     </div>
   )
 }

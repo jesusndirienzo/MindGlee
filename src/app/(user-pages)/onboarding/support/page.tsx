@@ -3,9 +3,13 @@
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { createClient } from '@/utils/supabase/client'
-import { BackButton } from '@/components/back-button/back-button'
-import { Button } from '@/components/ui/button'
-import { getSituationTopics, saveUserSituations } from '@/app/actions/onboarding'
+import { BackButton } from '@/components/ui-components/BackButton'
+import { FixedButton } from '@/components/ui-components/FixedButton'
+import PageLayout from '@/components/page-layout/PageLayout'
+import {
+  getSituationTopics,
+  saveUserSituations,
+} from '@/app/actions/onboarding'
 
 interface Topic {
   id: string
@@ -16,17 +20,21 @@ interface Topic {
 export default function SupportPage() {
   const router = useRouter()
   const supabase = createClient()
-  
+
   const [userId, setUserId] = useState<string | null>(null)
   const [topics, setTopics] = useState<Topic[]>([])
-  const [selectedIds, setSelectedIds] = useState<string[]>([])
+  const [selectedTopicIds, setSelectedTopicIds] = useState<string[]>([])
   const [isLoading, setIsLoading] = useState(true)
 
   useEffect(() => {
     const initPage = async () => {
-      const { data: { user } } = await supabase.auth.getUser()
+      // 1. Obtener usuario
+      const {
+        data: { user },
+      } = await supabase.auth.getUser()
       if (user) setUserId(user.id)
 
+      // 2. Obtener topics de la DB (que vienen de Sanity)
       const response = await getSituationTopics()
       if (response.success && response.data) {
         setTopics(response.data as Topic[])
@@ -37,60 +45,78 @@ export default function SupportPage() {
   }, [supabase])
 
   const toggleTopic = (id: string) => {
-    setSelectedIds((prev) =>
-      prev.includes(id)
-        ? prev.filter((t) => t !== id)
-        : prev.length < 3 ? [...prev, id] : prev
-    )
+    setSelectedTopicIds((prev) => {
+      if (prev.includes(id)) return prev.filter((t) => t !== id)
+      if (prev.length < 3) return [...prev, id]
+      return prev
+    })
   }
 
   const handleContinue = async () => {
-    if (!userId || selectedIds.length === 0) return
-    
+    if (!userId || selectedTopicIds.length === 0) return
+
     try {
-      await saveUserSituations(userId, selectedIds)
-      // Navigating to Sarah's page according to Option 1
-      router.push('/onboarding/anxiety-assessment')
+      await saveUserSituations(userId, selectedTopicIds)
+      router.push('/onboarding/select-dimensions')
     } catch (error) {
-      console.error(error)
+      console.error('Error saving topics:', error)
     }
   }
 
-  if (isLoading) return <div>Loading...</div>
+  if (isLoading)
+    return (
+      <div className='flex h-screen items-center justify-center font-secondary'>
+        loading...
+      </div>
+    )
 
   return (
-    <div>
-      <header>
-        <BackButton fallbackRoute='/onboarding/about-you' />
-      </header>
+    <div className='relative flex flex-col h-screen overflow-hidden'>
+      <div className='flex-shrink-0'>
+        <PageLayout
+          leftComponent={<BackButton fallbackRoute='/onboarding/about-you' />}
+          title={
+            <div className='px-4 sm:px-6'>
+              <h1 className='title'>what would you like help with?</h1>
+              <p className='secondary text-black text-sm sm:text-base'>
+                select up to 3 topics that resonate with you
+              </p>
+            </div>
+          }
+        />
+      </div>
 
-      <main>
-        <h1>what would you like help with?</h1>
-        <p>select up to 3 topics</p>
-
-        <div>
-          {topics.map((topic) => (
-            <button
-              key={topic.id}
-              onClick={() => toggleTopic(topic.id)}
-              style={{
-                border: selectedIds.includes(topic.id) ? '2px solid black' : '1px solid gray'
-              }}
-            >
-              {topic.title}
-            </button>
-          ))}
+      <div className='flex-1 overflow-y-auto px-4 sm:px-6 pb-40'>
+        <div className='w-full max-w-md mx-auto py-4'>
+          <div className='flex flex-wrap gap-3 justify-center'>
+            {topics.map((topic) => {
+              const isSelected = selectedTopicIds.includes(topic.id)
+              return (
+                <button
+                  key={topic.id}
+                  onClick={() => toggleTopic(topic.id)}
+                  className={`px-6 py-3 rounded-full border text-sm transition-all duration-200 ${
+                    isSelected
+                      ? 'bg-gray-200 text-gray-900 border-gray-400'
+                      : 'bg-transparent text-gray-600 border-gray-300'
+                  }`}
+                >
+                  {topic.title.toLowerCase()}
+                </button>
+              )
+            })}
+          </div>
         </div>
-      </main>
+      </div>
 
-      <footer>
-        <Button 
-          onClick={handleContinue} 
-          disabled={selectedIds.length === 0}
+      <div className='flex-shrink-0 sticky bottom-0'>
+        <FixedButton
+          onClick={handleContinue}
+          disabled={selectedTopicIds.length === 0}
         >
           continue
-        </Button>
-      </footer>
+        </FixedButton>
+      </div>
     </div>
   )
 }

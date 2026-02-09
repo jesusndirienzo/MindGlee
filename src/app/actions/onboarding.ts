@@ -27,7 +27,7 @@ export async function getDimensions() {
 
 // MUTATIONS (Writing to DB)
 export async function updateBasicProfile(
-  userId: string, 
+  userId: string,
   data: { name: string; ageRange: AgeRange; gender: Gender }
 ) {
   const user = await prisma.user.update({
@@ -36,7 +36,7 @@ export async function updateBasicProfile(
       name: data.name,
       ageRange: data.ageRange,
       gender: data.gender,
-    }
+    },
   })
   revalidatePath('/onboarding/about-you')
   return user
@@ -47,21 +47,26 @@ export async function saveUserSituations(userId: string, topicIds: string[]) {
     where: { id: userId },
     data: {
       situationTopics: {
-        set: topicIds.map(id => ({ id })) 
-      }
-    }
+        set: topicIds.map((id) => ({ id })),
+      },
+    },
   })
+  revalidatePath('/onboarding/support')
   return user
 }
 
-export async function saveUserDimensions(userId: string, dimensionIds: string[]) {
+export async function saveUserDimensions(
+  userId: string,
+  dimensionIds: string[]
+) {
   const user = await prisma.user.update({
     where: { id: userId },
     data: {
       dimensions: {
-        set: dimensionIds.map(id => ({ id }))
-      }
-    }
+        set: dimensionIds.map((id) => ({ id })),
+      },
+    },
   })
+  revalidatePath('/onboarding/select-dimensions')
   return user
 }
