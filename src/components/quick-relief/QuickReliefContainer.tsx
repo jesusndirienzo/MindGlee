@@ -6,7 +6,7 @@ import { createQuickReliefLog } from '@/app/actions/quick-relief'
 import { useRouter } from 'next/navigation'
 import { AssessmentType } from './types'
 import { FixedButton } from '../ui-components/FixedButton'
-export default function QuickReliefContainer() {
+export default function QuickReliefContainer({isUser}: {isUser: boolean}) {
   const [isLoading, setIsLoading] = useState(false)
   const [anxietyLevel, setAnxietyLevel] = useState<number[]>([1])
 
@@ -20,7 +20,8 @@ export default function QuickReliefContainer() {
       const result = await createQuickReliefLog('', 0, AssessmentType[anxietyLevel[0]].value)
 
       if (result.success) {
-        router.push(`/quick-relief/exercise/${result.data?.id}`)
+        //        router.push(`/quick-relief/exercise/${result.data?.id}`)
+        router.push(`/breathing-exercise`)
       } else {
         alert(result.error)
       }
