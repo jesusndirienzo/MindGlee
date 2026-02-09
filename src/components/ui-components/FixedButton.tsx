@@ -2,6 +2,7 @@ import { Button } from '@/components/ui/button'
 
 interface FixedButtonProps {
   children: React.ReactNode
+  formAction?: () => void
   onClick?: () => void
   disabled?: boolean
   type?: 'button' | 'submit' | 'reset'
@@ -10,6 +11,7 @@ interface FixedButtonProps {
 
 export function FixedButton({
   children,
+  formAction,
   onClick,
   disabled = false,
   type = 'button',
@@ -19,6 +21,7 @@ export function FixedButton({
     <div className='fixed bottom-0 left-0 right-0 px-12 py-[32px] bg-color-main'>
       <div className='max-w-screen mx-auto flex justify-center'>
         <Button
+          formAction={formAction}
           onClick={onClick}
           disabled={disabled}
           type={type}
