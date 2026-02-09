@@ -6,15 +6,15 @@ import * as dotenv from 'dotenv'
 
 dotenv.config({ path: '.env.local' })
 
-// Crear pool de conexión de PostgreSQL
+// 1. Setup connection Pool
 const pool = new Pool({
-  connectionString: process.env.DIRECT_URL || process.env.DATABASE_URL
+  connectionString: process.env.DIRECT_URL || process.env.DATABASE_URL,
 })
 
-// Crear adapter
+// 2. Configure Adapter for Prisma v7
 const adapter = new PrismaPg(pool)
 
-// Crear PrismaClient con el adapter
+// 3. Instantiate PrismaClient with the adapter
 const prisma = new PrismaClient({ adapter })
 
 const sanityClient = createClient({
@@ -26,8 +26,10 @@ const sanityClient = createClient({
 
 async function main() {
   console.log('🌱 Starting synchronization...')
-  
-  const topics = await sanityClient.fetch(`*[_type == "situationTopic"]{ _id, name, title }`)
+
+  const topics = await sanityClient.fetch(
+    `*[_type == "situationTopic"]{ _id, name, title }`
+  )
   for (const topic of topics) {
     await prisma.situationTopic.upsert({
       where: { sanityId: topic._id },
@@ -35,23 +37,29 @@ async function main() {
       create: { sanityId: topic._id, name: topic.name, title: topic.title },
     })
   }
-  
-  const dimensions = await sanityClient.fetch(`*[_type == "dimension"]{ _id, name, description }`)
+
+  const dimensions = await sanityClient.fetch(
+    `*[_type == "dimension"]{ _id, name, description }`
+  )
   for (const dim of dimensions) {
     await prisma.dimension.upsert({
       where: { sanityId: dim._id },
-      update: { name: dim.name, description: dim.description || "" },
-      create: { sanityId: dim._id, name: dim.name, description: dim.description || "" },
+      update: { name: dim.name, description: dim.description || '' },
+      create: {
+        sanityId: dim._id,
+        name: dim.name,
+        description: dim.description || '',
+      },
     })
   }
-  
+
   console.log('✅ Done!')
 }
 
 main()
-  .catch(e => { 
+  .catch((e) => {
     console.error(e)
-    process.exit(1) 
+    process.exit(1)
   })
   .finally(async () => {
     await prisma.$disconnect()
