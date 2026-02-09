@@ -2,7 +2,7 @@ import { AnxietyLevel } from '@prisma/client'
 
 export const AssessmentType: { value: AnxietyLevel; label: string; color: string; description: string }[] = [
   
-    { value: 'SCALE_1', label: 'Everything is A-OK', color: '#bbf7d0', description: 'You are feeling really calm at the moment' }, // green-200
+    { value: 'SCALE_1', label: 'Everything is A-OK', color: '#4ade80', description: 'You are feeling really calm at the moment' }, // green-400
     { value: 'SCALE_2', label: 'You are slightly worried or scared', color: '#4ade80', description: 'You are easily distracted and cheered up with little effort' }, // green-400
     { value: 'SCALE_3', label: 'You are mildly worried', color: '#166534', description: 'Things are bothering you, but you are coping' }, // green-800
     { value: 'SCALE_4', label: 'Today is a bad day. You still have the skills to get through it', color: '#c4b5fd', description: 'You may need some extra self-care strategies today' }, // violet-300

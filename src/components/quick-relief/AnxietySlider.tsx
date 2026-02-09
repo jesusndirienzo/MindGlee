@@ -22,16 +22,14 @@ export default function AnxietySlider({ value, onChange }: Props) {
           </div>
         }
       >
-        <div className='flex flex-col gap-30 pt-7'>
+        <div className='flex flex-col gap-20 pt-7'>
           {AssessmentType[value[0] - 1].description && (
-            <div className='flex justify-center mt-4 pt-6'>
-              <p className='secondary text-gray-500 text-sm sm:text-base'>
-                {AssessmentType[value[0] - 1].description}
-              </p>
-            </div>
+            <h2 className="text-lg text-center py-10 mb-5">
+              {AssessmentType[value[0] - 1].description}
+            </h2>
           )}
           <div>
-            <div className='text-sm text-center'>
+            <div className='text-center'>
               {AssessmentType[value[0] - 1].label}
             </div>
             <Slider
