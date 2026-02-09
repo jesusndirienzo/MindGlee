@@ -21,7 +21,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang='es'>
-      <body className={`bg-color-main ${workSans.variable} font-sans antialiased min-h-full h-full text-foreground`}>
+      <body className='bg-color-main h-screen overflow-hidden'>
         <AppDesignWrapper>
           <main>{children}</main>
         </AppDesignWrapper>

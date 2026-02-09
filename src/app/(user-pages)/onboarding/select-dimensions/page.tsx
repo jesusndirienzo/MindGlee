@@ -1,14 +1,36 @@
 'use client'
 
-import { useState } from 'react'
-import { BackButton } from '@/components/back-button/back-button'
-import { DimensionCard } from '@/components/dimension-card/dimension-card'
-import { Button } from '@/components/ui/button'
-import { dimensions } from '@/utils/mock-dimensions'
+import { useMemo, useState } from 'react'
 import Link from 'next/link'
+import { BackButton } from '@/components/ui-components/BackButton'
+import { DimensionCard } from '@/components/ui-components/DimensionCard'
+import { FixedButton } from '@/components/ui-components/FixedButton'
+import PageLayout from '@/components/page-layout/PageLayout'
+import { dimensions } from '@/utils/mock-dimensions'
+
+const CARD_COLORS = [
+  'bg-violet',
+  'bg-indigo',
+  'bg-blue',
+  'bg-emerald',
+  'bg-orange',
+  'bg-rose',
+]
 
 export default function DimensionSelectPage() {
   const [selectedIds, setSelectedIds] = useState<string[]>([])
+
+  const dimensionsWithColors = useMemo(() => {
+    const shuffledColors = [...CARD_COLORS].sort(() => Math.random() - 0.5)
+
+    return dimensions.map((dim, index) => ({
+      id: dim.id,
+      name: dim.name,
+      description: dim.description,
+      icon: dim.icon,
+      color: shuffledColors[index % CARD_COLORS.length],
+    }))
+  }, [])
 
   const toggleDimension = (id: string) => {
     setSelectedIds((prev) =>
@@ -24,21 +46,26 @@ export default function DimensionSelectPage() {
   }
 
   return (
-    <div className='min-h-screen p-6 flex flex-col items-center'>
-      <header className='w-full max-w-md mb-8 flex justify-start'>
-        <BackButton fallbackRoute='/onboarding/about-you' />
-      </header>
+    <div className='relative flex flex-col h-screen overflow-hidden'>
+      <div className='flex-shrink-0'>
+        <PageLayout
+          leftComponent={<BackButton fallbackRoute='/onboarding/about-you' />}
+          title={
+            <div className='px-4 sm:px-6'>
+              <h1 className='title'>personalize your journey</h1>
+              <p className='secondary text-gray-500 text-sm sm:text-base'>
+                choose what feels most helpful for you
+                <br />
+                you can always change them later
+              </p>
+            </div>
+          }
+        ></PageLayout>
+      </div>
 
-      <main className='w-full max-w-md flex-1 flex flex-col'>
-        <h1 className='text-2xl font-bold mb-4 text-center text-black'>
-          personalize your journey
-        </h1>
-        <p className='text-gray-500 mb-10 text-center text-sm'>
-          choose what feels most helpful for you right now
-        </p>
-
-        <div className='w-full space-y-4'>
-          {dimensions.map((dim) => (
+      <div className='flex-1 overflow-y-auto overflow-x-hidden px-4 sm:px-6'>
+        <div className='w-full max-w-md mx-auto space-y-2 py-4'>
+          {dimensionsWithColors.map((dim) => (
             <DimensionCard
               key={dim.id}
               name={dim.name}
@@ -46,21 +73,22 @@ export default function DimensionSelectPage() {
               icon={dim.icon}
               isSelected={selectedIds.includes(dim.id)}
               onSelect={() => toggleDimension(dim.id)}
+              color={dim.color}
             />
           ))}
         </div>
-      </main>
+      </div>
 
-      <footer className='w-full max-w-md mt-10 pb-10 flex flex-col items-center gap-4'>
-        <p className='text-gray-500 text-sm text-center'>
-          You can change these anytime in settings
-        </p>
+      <div className='flex-shrink-0 sticky bottom-0'>
         <Link href='/anxiety-level'>
-          <Button onClick={handleContinue} disabled={selectedIds.length === 0}>
+          <FixedButton
+            onClick={handleContinue}
+            disabled={selectedIds.length === 0}
+          >
             begin your journey
-          </Button>
+          </FixedButton>
         </Link>
-      </footer>
+      </div>
     </div>
   )
 }
