@@ -11,7 +11,7 @@ interface Props {
 }
 
 export default function AnxietySlider({ value, onChange }: Props) {
-  const color = AssessmentType[value[0] - 1].color
+  const color = AssessmentType[value[0] - 1].color;
   return (
     <div className='w-full'>
       <PageLayout
