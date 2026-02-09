@@ -6,6 +6,7 @@ import { useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
+import { FixedButton } from './ui-components/FixedButton'
 
 export function ChangeAccountInfo() {
   const [preferredName, setPreferredName] = useState('')
@@ -27,7 +28,9 @@ export function ChangeAccountInfo() {
   return (
     <form onSubmit={handleSubmit} className='space-y-6 max-w-md'>
       <div>
-        <Label htmlFor='preferredName'>Preferred Name</Label>
+        <Label htmlFor='preferredName' className='body'>
+          preferred name
+        </Label>
         <Input
           id='preferredName'
           type='text'
@@ -37,7 +40,7 @@ export function ChangeAccountInfo() {
         />
       </div>
 
-      <Button type='submit'>Save Changes</Button>
+      <FixedButton type='submit'>save changes</FixedButton>
     </form>
   )
 }
