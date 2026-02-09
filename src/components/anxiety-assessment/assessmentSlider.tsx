@@ -29,14 +29,15 @@ export default function AssessmentSlider({
         />
         {/* Moving label under the slider */}
         <div
+          className="transition-all duration-200 ease-out"
           style={{
             position: 'absolute',
-            left: `calc(${percent}% - 40px)`, // Adjust -40px for label width/center
+            left: `${percent}%`,
             top: '2.2rem',
-            width: '80px',
+            transform: 'translateX(-50%)',
             textAlign: 'center',
             pointerEvents: 'none',
-            transition: 'left 0.2s',
+            whiteSpace: 'nowrap',
           }}
         >
           <p>{currentLevel.label}</p>
