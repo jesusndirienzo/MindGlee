@@ -15,8 +15,8 @@ export default function AnxietyAssessmentContainer({
   const [sliderValueAvoidance, setSliderValueAvoidance] = useState<number[]>([
     2,
   ])
-  const [hasInteractedAnxiety, setHasInteractedAnxiety] = useState(false)
-  const [hasInteractedAvoidance, setHasInteractedAvoidance] = useState(false)
+  // const [hasInteractedAnxiety, setHasInteractedAnxiety] = useState(false)
+  // const [hasInteractedAvoidance, setHasInteractedAvoidance] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
   const router = useRouter()
   const currentLevelAnxiety = AssessmentType[sliderValueAnxiety[0]]
@@ -55,23 +55,20 @@ export default function AnxietyAssessmentContainer({
           question='How often have you felt anxious this past month?'
           value={sliderValueAnxiety}
           onValueChange={setSliderValueAnxiety}
-          onInteract={() => setHasInteractedAnxiety(true)}
-          hasInteracted={hasInteractedAnxiety}
+
         />
 
         <AssessmentSlider
           question='How often have you avoided situations that trigger anxious thoughts or feelings this past month?'
           value={sliderValueAvoidance}
           onValueChange={setSliderValueAvoidance}
-          onInteract={() => setHasInteractedAvoidance(true)}
-          hasInteracted={hasInteractedAvoidance}
         />
       </div>
       <div className='fixed bottom-12 left-0 right-0 px-4 flex justify-center'>
         <Button
           onClick={handleSubmit}
           disabled={
-            isLoading || !hasInteractedAnxiety || !hasInteractedAvoidance
+            isLoading 
           }
         >
           {isLoading ? 'Saving...' : 'Continue'}
