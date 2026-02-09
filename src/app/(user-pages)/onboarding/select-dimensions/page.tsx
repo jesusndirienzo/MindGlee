@@ -1,7 +1,7 @@
 'use client'
 
 import { useMemo, useState } from 'react'
-import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import { BackButton } from '@/components/ui-components/BackButton'
 import { DimensionCard } from '@/components/ui-components/DimensionCard'
 import { FixedButton } from '@/components/ui-components/FixedButton'
@@ -19,6 +19,8 @@ const CARD_COLORS = [
 
 export default function DimensionSelectPage() {
   const [selectedIds, setSelectedIds] = useState<string[]>([])
+
+  const router = useRouter()
 
   const dimensionsWithColors = useMemo(() => {
     // Use deterministic color assignment to avoid hydration errors
@@ -42,6 +44,8 @@ export default function DimensionSelectPage() {
     // Store selected dimensions in localStorage
     localStorage.setItem('selectedDimensions', JSON.stringify(selectedIds))
     console.log('Selected dimensions:', selectedIds)
+
+    router.push('/anxiety-level')
   }
 
   return (
@@ -63,7 +67,7 @@ export default function DimensionSelectPage() {
       </div>
 
       <div className='flex-1 overflow-y-auto overflow-x-hidden px-4 sm:px-6 pb-40'>
-        <div className='w-full max-w-md mx-auto space-y-2 py-4'>
+        <div className='w-full max-w-md mx-auto space-y-2'>
           {dimensionsWithColors.map((dim) => (
             <DimensionCard
               key={dim.id}
@@ -79,14 +83,12 @@ export default function DimensionSelectPage() {
       </div>
 
       <div className='flex-shrink-0 sticky bottom-0'>
-        <Link href='/anxiety-level'>
-          <FixedButton
-            onClick={handleContinue}
-            disabled={selectedIds.length === 0}
-          >
-            begin your journey
-          </FixedButton>
-        </Link>
+        <FixedButton
+          onClick={handleContinue}
+          disabled={selectedIds.length === 0}
+        >
+          begin your journey
+        </FixedButton>
       </div>
     </div>
   )

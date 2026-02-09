@@ -181,7 +181,10 @@ export default function AboutYouPage() {
               }`}
               value={formData.gender}
               onChange={(e) =>
-                setFormData({ ...formData, gender: e.target.value as typeof formData.gender })
+                setFormData({
+                  ...formData,
+                  gender: e.target.value as typeof formData.gender,
+                })
               }
             >
               <option value='' disabled>
