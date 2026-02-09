@@ -16,10 +16,11 @@ export default async function Account() {
           </div>
         }
         children={
-          <div>
+          <div className='flex flex-col gap-10'>
             {user && (
-              <p className='my-4'>
-                you are logged in as <br />
+              <p>
+                you are logged in as:
+                <br />
                 <span className='font-bold'>{user.email}</span>
               </p>
             )}

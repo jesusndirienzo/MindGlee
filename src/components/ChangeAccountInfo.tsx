@@ -26,9 +26,9 @@ export function ChangeAccountInfo() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className='space-y-6 max-w-md'>
-      <div>
-        <Label htmlFor='preferredName' className='body'>
+    <form onSubmit={handleSubmit} className='max-w-md'>
+      <div className='flex flex-col gap-3'>
+        <Label htmlFor='preferredName' className='secondary'>
           preferred name
         </Label>
         <Input
@@ -36,7 +36,8 @@ export function ChangeAccountInfo() {
           type='text'
           value={preferredName}
           onChange={(e) => setPreferredName(e.target.value)}
-          placeholder='What should we call you?'
+          placeholder='what should we call you?'
+          className='rounded-full'
         />
       </div>
 
