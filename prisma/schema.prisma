@@ -101,11 +101,10 @@ enum Gender {
 }
 
 enum AssessmentLevel {
-  NOT_AT_ALL
-  SLIGHTLY
-  MODERATELY
-  VERY
-  EXTREMELY
+  NEVER
+  OCCASIONALLY
+  OFTEN
+  USUALLY
 }
 
 enum AnxietyLevel {

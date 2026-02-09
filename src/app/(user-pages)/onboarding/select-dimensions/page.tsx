@@ -21,14 +21,13 @@ export default function DimensionSelectPage() {
   const [selectedIds, setSelectedIds] = useState<string[]>([])
 
   const dimensionsWithColors = useMemo(() => {
-    const shuffledColors = [...CARD_COLORS].sort(() => Math.random() - 0.5)
-
+    // Use deterministic color assignment to avoid hydration errors
     return dimensions.map((dim, index) => ({
       id: dim.id,
       name: dim.name,
       description: dim.description,
       icon: dim.icon,
-      color: shuffledColors[index % CARD_COLORS.length],
+      color: CARD_COLORS[index % CARD_COLORS.length],
     }))
   }, [])
 
