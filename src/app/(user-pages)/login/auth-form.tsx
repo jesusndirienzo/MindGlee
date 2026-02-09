@@ -3,12 +3,13 @@
 import { Auth } from '@supabase/auth-ui-react'
 import { ThemeSupa } from '@supabase/auth-ui-shared'
 import { createClient } from '@/utils/supabase/client'
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 
 export default function AuthForm() {
   const supabase = createClient()
   const router = useRouter()
+  const [view, setView] = useState<'sign_in' | 'sign_up'>('sign_in')
 
   useEffect(() => {
     const {
@@ -23,47 +24,84 @@ export default function AuthForm() {
     return () => subscription.unsubscribe()
   }, [supabase, router])
 
+  useEffect(() => {
+    const observer = new MutationObserver(() => {
+      const button = document.querySelector('button[type="submit"]')
+      if (button) {
+        const buttonText = button.textContent?.toLowerCase() || ''
+        if (buttonText.includes('sign up') || buttonText.includes('create')) {
+          setView('sign_up')
+        } else if (
+          buttonText.includes('log in') ||
+          buttonText.includes('login')
+        ) {
+          setView('sign_in')
+        }
+      }
+    })
+
+    observer.observe(document.body, {
+      childList: true,
+      subtree: true,
+      characterData: true,
+    })
+
+    return () => observer.disconnect()
+  }, [])
+
   return (
-    <Auth
-      supabaseClient={supabase}
-      appearance={{
-        theme: ThemeSupa,
-        className: {
-          container: 'flex gap-3',
-          button:
-            'w-full py-4 border !border-black !rounded-full text-sm font-medium hover:!bg-gray-50 transition-all !bg-white !text-black h-auto',
-          input:
-            'w-full px-6 py-4 !rounded-full !border !border-gray-100 !bg-white placeholder:!text-gray-300 focus:!outline-none focus:!border-gray-300 transition-all h-auto',
-          label: 'hidden',
-          anchor: 'mt-4 text-xs !text-black hover:underline text-center block',
-          divider: 'hidden',
-        },
-      }}
-      localization={{
-        variables: {
-          sign_in: {
-            email_label: 'email',
-            password_label: 'password',
-            button_label: 'Log in',
-            social_provider_text: 'Continue with {{provider}}',
-            link_text: 'I already have an account',
-            email_input_placeholder: 'email',
-            password_input_placeholder: 'password',
+    <>
+      <div className='text-center mb-8'>
+        <h1 className='title mb-3'>
+          {view === 'sign_in' ? 'login' : 'create an account'}
+        </h1>
+        <p className='subtitle text-gray-500'>
+          {view === 'sign_in' ? '' : 'to get personalized experience'}
+        </p>
+      </div>
+
+      <Auth
+        supabaseClient={supabase}
+        appearance={{
+          theme: ThemeSupa,
+          className: {
+            container: 'flex gap-3',
+            button:
+              'w-full py-4 border !border-black !rounded-full text-sm font-medium hover:!bg-gray-50 transition-all !bg-transparent !text-black h-auto',
+            input:
+              'w-full px-6 py-4 !rounded-full !border !bg-color-main !bg-transparent placeholder:!text-gray-300 focus:!outline-none focus:!border-gray-400 transition-all h-auto',
+            label: 'hidden',
+            anchor:
+              'mt-2 !text-sm !no-underline !text-black hover:underline text-center block',
+            divider: 'hidden',
           },
-          sign_up: {
-            email_label: 'email',
-            password_label: 'password',
-            button_label: 'create an account',
-            social_provider_text: 'continue with {{provider}}',
-            link_text: "I don't have an account",
-            email_input_placeholder: 'email',
-            password_input_placeholder: 'password',
+        }}
+        localization={{
+          variables: {
+            sign_in: {
+              email_label: '',
+              password_label: '',
+              button_label: 'log in',
+              social_provider_text: 'continue with {{provider}}',
+              link_text: 'I already have an account',
+              email_input_placeholder: 'email',
+              password_input_placeholder: 'password',
+            },
+            sign_up: {
+              email_label: '',
+              password_label: '',
+              button_label: 'create an account',
+              social_provider_text: 'continue with {{provider}}',
+              link_text: "I don't have an account",
+              email_input_placeholder: 'email',
+              password_input_placeholder: 'password',
+            },
           },
-        },
-      }}
-      theme='default'
-      providers={['google', 'apple']}
-      redirectTo={`${typeof window !== 'undefined' ? window.location.origin : ''}/auth/callback`}
-    />
+        }}
+        theme='default'
+        providers={['google', 'apple']}
+        redirectTo={`${typeof window !== 'undefined' ? window.location.origin : ''}/auth/callback`}
+      />
+    </>
   )
 }
