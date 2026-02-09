@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation'
 import { BackButton } from '@/components/ui-components/BackButton'
 import { Button } from '@/components/ui/button'
 import { createClient } from '@/utils/supabase/client'
+import { form } from 'sanity/structure'
 
 export default function AboutYouPage() {
   const router = useRouter()
@@ -180,7 +181,7 @@ export default function AboutYouPage() {
               }`}
               value={formData.gender}
               onChange={(e) =>
-                setFormData({ ...formData, gender: e.target.value as any })
+                setFormData({ ...formData, gender: e.target.value as typeof formData.gender })
               }
             >
               <option value='' disabled>
