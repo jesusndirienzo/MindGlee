@@ -12,7 +12,7 @@ export default function AnxietyLevelPage() {
     if (currentMood) {
       addMoodToHistory(currentMood)
     }
-    // router.back();
+    // router.back()
     router.push('/your-journey')
   }
 
