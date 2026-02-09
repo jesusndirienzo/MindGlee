@@ -33,10 +33,16 @@ export default async function JourneyDetailPage({
       >
         <div className='max-w-md mx-auto mb-8'>
           <div className='flex items-center justify-between mb-2'>
-            <span className='subtitle' style={{ color: colors.progress }}>
+            <span
+              className='body text-shadow-2xs text-shadow-gray-200'
+              style={{ color: colors.progress }}
+            >
               progress
             </span>
-            <span className='subtitle' style={{ color: colors.progress }}>
+            <span
+              className='body text-shadow-2xs text-shadow-gray-200'
+              style={{ color: colors.progress }}
+            >
               {journey.exercisesLeft} exercise
               {journey.exercisesLeft !== 1 ? 's' : ''} left
             </span>
