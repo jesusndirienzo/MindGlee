@@ -1,13 +1,12 @@
 'use client'
 
 import { useMemo, useState } from 'react'
-import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import { BackButton } from '@/components/ui-components/BackButton'
 import { DimensionCard } from '@/components/ui-components/DimensionCard'
 import { FixedButton } from '@/components/ui-components/FixedButton'
 import PageLayout from '@/components/page-layout/PageLayout'
 import { dimensions } from '@/utils/mock-dimensions'
-import { useRouter } from 'next/navigation'
 
 const CARD_COLORS = [
   'bg-violet',

@@ -96,8 +96,6 @@ export default function YourJourney() {
           />
         ))}
       </div>
-
-      <FooterNavbar />
     </div>
   )
 }
