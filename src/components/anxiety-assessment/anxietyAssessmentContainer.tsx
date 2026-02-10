@@ -48,7 +48,7 @@ export default function AnxietyAssessmentContainer({
     <div className='relative flex flex-col h-screen overflow-hidden'>
       <div className='flex-shrink-0'>
         <PageLayout
-          leftComponent={<div />}
+          leftComponent={<BackButton />}
           title={
             <div className='px-4 sm:px-6'>
               <h1 className='title'>managing your anxiety</h1>
