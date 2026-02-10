@@ -5,7 +5,7 @@ import { Button } from '../ui/button'
 
 export default function GuestCTA() {
   return (
-    <div className='flex flex-col items-center'>
+    <div className='flex flex-col items-center animate-fade-in'>
       <p className='secondary text-center mb-12'>
         Join MindGlee to unlock your personalized wellness journey
       </p>
