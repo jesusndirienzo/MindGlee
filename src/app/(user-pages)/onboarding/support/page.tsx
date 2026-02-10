@@ -74,11 +74,11 @@ export default function SupportPage() {
     <div className='relative flex flex-col h-screen overflow-hidden'>
       <div className='flex-shrink-0'>
         <PageLayout
-          leftComponent={<BackButton fallbackRoute='/onboarding/about-you' />}
+          leftComponent={<BackButton />}
           title={
             <div className='px-4 sm:px-6'>
-              <h1 className='title'>what would you like help with?</h1>
-              <p className='secondary text-black text-sm sm:text-base'>
+              <h1 className='title mb-2'>what would you like help with?</h1>
+              <p className='secondary text-gray-500 text-sm sm:text-base'>
                 select up to 3 topics that resonate with you
               </p>
             </div>
@@ -88,17 +88,17 @@ export default function SupportPage() {
 
       <div className='flex-1 overflow-y-auto px-4 sm:px-6 pb-40'>
         <div className='w-full max-w-md mx-auto py-4'>
-          <div className='flex flex-wrap gap-3 justify-center'>
+          <div className='flex flex-col gap-3 justify-center'>
             {topics.map((topic) => {
               const isSelected = selectedTopicIds.includes(topic.id)
               return (
                 <button
                   key={topic.id}
                   onClick={() => toggleTopic(topic.id)}
-                  className={`px-6 py-3 rounded-full border text-sm transition-all duration-200 ${
+                  className={`px-6 py-2 rounded-full border text-sm transition-all duration-200 ${
                     isSelected
-                      ? 'bg-gray-200 text-gray-900 border-gray-400'
-                      : 'bg-transparent text-gray-600 border-gray-300'
+                      ? 'bg-stone-300 text-gray-900 border-stone-300 shadow-xs'
+                      : 'bg-transparent text-gray-600 shadow-xs'
                   }`}
                 >
                   {topic.title.toLowerCase()}

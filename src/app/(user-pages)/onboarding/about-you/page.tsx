@@ -66,8 +66,8 @@ export default function AboutYouPage() {
           leftComponent={<BackButton fallbackRoute='/onboarding' />}
           title={
             <div className='px-4 sm:px-6'>
-              <h1 className='title'>a few things about you</h1>
-              <p className='secondary text-black text-sm sm:text-base'>
+              <h1 className='title mb-2'>a few things about you</h1>
+              <p className='secondary text-gray-500 text-sm sm:text-base'>
                 it helps us personalize your experience
               </p>
             </div>
@@ -78,7 +78,7 @@ export default function AboutYouPage() {
       <div className='flex-1 overflow-y-auto px-4 sm:px-6 pb-40'>
         <div className='w-full max-w-md mx-auto py-4 space-y-6'>
           <div className='flex flex-col gap-2'>
-            <label className='text-base font-semibold text-gray-900'>
+            <label className='secondary text-center'>
               what should we call you?
             </label>
             <input
@@ -92,10 +92,8 @@ export default function AboutYouPage() {
             />
           </div>
 
-          <div className='flex flex-col gap-2'>
-            <label className='text-base font-semibold text-gray-900'>
-              how old are you?
-            </label>
+          <div className='flex flex-col gap-3'>
+            <label className='secondary text-center'>how old are you?</label>
             <select
               className={`w-full p-3 text-sm rounded-xl border border-gray-200 bg-transparent focus:outline-none ${
                 formData.ageRange === '' ? 'text-gray-400' : 'text-gray-900'
@@ -120,7 +118,7 @@ export default function AboutYouPage() {
           </div>
 
           <div className='flex flex-col gap-2'>
-            <label className='text-base font-semibold text-gray-900'>
+            <label className='secondary text-center'>
               what is your gender?
             </label>
             <select

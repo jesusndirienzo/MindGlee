@@ -8,6 +8,7 @@ import { toast } from 'sonner'
 import AssessmentSlider from './assessmentSlider'
 import { AssessmentType, AnxietyAssessmentContainerProps } from './types'
 import PageLayout from '../page-layout/PageLayout'
+import { BackButton } from '../ui-components/BackButton'
 
 export default function AnxietyAssessmentContainer({
   redirectOnSuccessLink,
@@ -46,12 +47,12 @@ export default function AnxietyAssessmentContainer({
   return (
     <div>
       <PageLayout
-        leftComponent={<div />}
+        leftComponent={<BackButton />}
         title={
           <div className='px-4 sm:px-6'>
-            <h1 className='title'>Managing your anxiety</h1>
+            <h1 className='title'>managing your anxiety</h1>
             <p className='secondary text-gray-500 text-sm sm:text-base pt-2'>
-              Please answer the questions below to help us understand your
+              please answer the questions below to help us understand your
               experience.
             </p>
           </div>
@@ -60,12 +61,12 @@ export default function AnxietyAssessmentContainer({
 
       <div className='w-full max-w-md mx-auto space-y-15 py-4'>
         <AssessmentSlider
-          question='How often have you felt anxious this past month?'
+          question='how often have you felt anxious this past month?'
           value={sliderValueAnxiety}
           onValueChange={setSliderValueAnxiety}
         />
         <AssessmentSlider
-          question='How often have you avoided situations that trigger anxious thoughts or feelings this past month?'
+          question='how often have you avoided situations that trigger anxious thoughts or feelings this past month?'
           value={sliderValueAvoidance}
           onValueChange={setSliderValueAvoidance}
         />

@@ -106,10 +106,10 @@ export default function DimensionSelectPage() {
     <div className='relative flex flex-col h-screen overflow-hidden'>
       <div className='flex-shrink-0'>
         <PageLayout
-          leftComponent={<BackButton fallbackRoute='/onboarding/support' />}
+          leftComponent={<BackButton />}
           title={
             <div className='px-4 sm:px-6'>
-              <h1 className='title'>personalize your journey</h1>
+              <h1 className='title mb-2'>personalize your journey</h1>
               <p className='secondary text-gray-500 text-sm sm:text-base'>
                 choose what feels most helpful for you
                 <br />
