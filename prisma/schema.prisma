@@ -58,10 +58,11 @@ model JourneyPreference {
   @@unique([userId, dimensionId]) 
 }
 
+
 model QuickReliefLog {
   id                String   @id @default(uuid())
   userId            String
-  userInput         String   
+  anxietyLevel      AnxietyLevel
   llmCategory       String   
   requestedDuration Int?     
   sanityActivityId  String   
@@ -69,6 +70,7 @@ model QuickReliefLog {
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
+
 
 model JourneyLog {
   id               String   @id @default(uuid())
@@ -103,6 +105,19 @@ enum AssessmentLevel {
   OCCASIONALLY
   OFTEN
   USUALLY
+}
+
+enum AnxietyLevel {
+  SCALE_1
+  SCALE_2
+  SCALE_3
+  SCALE_4
+  SCALE_5
+  SCALE_6
+  SCALE_7
+  SCALE_8
+  SCALE_9
+  SCALE_10
 }
 
 enum AgeRange {
