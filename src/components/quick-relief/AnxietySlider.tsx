@@ -12,12 +12,17 @@ interface Props {
   isComplete?: boolean
 }
 
-export default function AnxietySlider({ value, onChange, isUser, isComplete }: Props) {
+export default function AnxietySlider({
+  value,
+  onChange,
+  isUser,
+  isComplete,
+}: Props) {
   const color = AssessmentType[value[0] - 1].color
   return (
     <div className='w-full animate-fade-in'>
       <PageLayout
-         leftComponent={
+        leftComponent={
           !isComplete ? (
             <BackButton fallbackRoute={isUser ? '/your-journey' : '/'} />
           ) : null

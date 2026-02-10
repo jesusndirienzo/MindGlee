@@ -45,7 +45,7 @@ export default function DimensionSelectPage() {
     localStorage.setItem('selectedDimensions', JSON.stringify(selectedIds))
     console.log('Selected dimensions:', selectedIds)
 
-    router.push('/anxiety-level')
+    router.push('/your-journey')
   }
 
   return (
