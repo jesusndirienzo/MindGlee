@@ -47,6 +47,7 @@ export default function BreathingExercisePage() {
       setTimeRemaining((prev) => {
         if (prev <= 1) {
           setIsRunning(false)
+          setIsCompleted(true)
           router.push('/quick-relief')
           return 0
         }

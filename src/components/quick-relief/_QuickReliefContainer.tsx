@@ -44,6 +44,7 @@ export default function QuickReliefContainer({ isUser }: { isUser: boolean }) {
       <AnxietySlider
         value={anxietyLevel}
         isUser={isUser}
+        isComplete={isComplete}
         onChange={(val: number[]) => {
           setAnxietyLevel(val)
         }}

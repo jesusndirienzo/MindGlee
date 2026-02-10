@@ -23,10 +23,15 @@ const TOTAL_TIME = 1 * 60 // 1 minute in seconds
 
 export default function BreathingExercisePage() {
   const router = useRouter()
-  const [timeRemaining, setTimeRemaining] = useState(TOTAL_TIME)
-  const [phase, setPhase] = useState<BreathPhase>('inhale')
-  const [isRunning, setIsRunning] = useState(true)
-  const [isCompleted, setIsCompleted] = useState(false)
+//   const [timeRemaining, setTimeRemaining] = useState(TOTAL_TIME)
+//   const [phase, setPhase] = useState<BreathPhase>('inhale')
+//   const [isRunning, setIsRunning] = useState(true)
+//   const [isCompleted, setIsCompleted] = useState(false)
+const [timeRemaining, setTimeRemaining] = useState(TOTAL_TIME)
+const [phase, setPhase] = useState<BreathPhase>('inhale')
+const [isRunning, setIsRunning] = useState(true)
+
+const isCompleted = timeRemaining <= 0
 
   const formatTime = (seconds: number) => {
     const mins = Math.floor(seconds / 60)
@@ -40,33 +45,101 @@ export default function BreathingExercisePage() {
     return phases[(currentIndex + 1) % phases.length]
   }, [])
 
-  useEffect(() => {
-    if (!isRunning || timeRemaining <= 0) return
+//   useEffect(() => {
+//     if (!isRunning || timeRemaining <= 0) return
 
-    const interval = setInterval(() => {
-      setTimeRemaining((prev) => {
-        if (prev <= 1) {
-          setIsRunning(false)
-          setIsCompleted(true)
-          router.push('/quick-relief?complete=true')
-          return 0
-        }
-        return prev - 1
-      })
-    }, 1000)
+//     const interval = setInterval(() => {
+//       setTimeRemaining((prev) => {
+//         if (prev <= 1) {
+//           setIsRunning(false)
+//           setIsCompleted(true)
+//           router.push('/quick-relief?complete=true')
+//           return 0
+//         }
+//         return prev - 1
+//       })
+//     }, 1000)
 
-    return () => clearInterval(interval)
-  }, [isRunning, timeRemaining, router])
+//     return () => clearInterval(interval)
+//   }, [isRunning, timeRemaining, router])
 
-  useEffect(() => {
-    if (!isRunning) return
+// // Countdown timer
+// useEffect(() => {
+//   if (!isRunning || timeRemaining <= 0) return
 
-    const timeout = setTimeout(() => {
-      setPhase(getNextPhase(phase))
-    }, PHASE_DURATIONS[phase])
+//   const interval = setInterval(() => {
+//     setTimeRemaining((prev) => prev - 1)
+//   }, 1000)
 
-    return () => clearTimeout(timeout)
-  }, [phase, isRunning, getNextPhase])
+//   return () => clearInterval(interval)
+// }, [isRunning, timeRemaining])
+
+// // Handle completion
+// useEffect(() => {
+//   if (timeRemaining <= 0 && isRunning) {
+//     setIsRunning(false)
+//     setIsCompleted(true)
+//   }
+// }, [timeRemaining, isRunning])
+
+// // Navigate after completion
+// useEffect(() => {
+//   if (!isCompleted) return
+
+//   const timeout = setTimeout(() => {
+//     router.replace('/quick-relief?complete=true')
+//   }, 800)
+
+//   return () => clearTimeout(timeout)
+// }, [isCompleted, router])
+
+//   useEffect(() => {
+//     if (!isRunning) return
+
+//     const timeout = setTimeout(() => {
+//       setPhase(getNextPhase(phase))
+//     }, PHASE_DURATIONS[phase])
+
+//     return () => clearTimeout(timeout)
+//   }, [phase, isRunning, getNextPhase])
+
+// Prefetch destination
+useEffect(() => {
+  router.prefetch('/quick-relief?complete=true')
+}, [router])
+
+// Countdown timer
+useEffect(() => {
+  if (!isRunning || isCompleted) return
+
+  const interval = setInterval(() => {
+    setTimeRemaining((prev) => prev - 1)
+  }, 1000)
+
+  return () => clearInterval(interval)
+}, [isRunning, isCompleted])
+
+// Navigate after completion
+useEffect(() => {
+  if (!isCompleted) return
+
+  const timeout = setTimeout(() => {
+    router.replace('/quick-relief?complete=true')
+  }, 800)
+
+  return () => clearTimeout(timeout)
+}, [isCompleted, router])
+
+// Breathing phase cycle
+useEffect(() => {
+  if (!isRunning || isCompleted) return
+
+  const timeout = setTimeout(() => {
+    setPhase(getNextPhase(phase))
+  }, PHASE_DURATIONS[phase])
+
+  return () => clearTimeout(timeout)
+}, [phase, isRunning, isCompleted, getNextPhase])
 
   const handleStop = () => {
     setIsRunning(false)

@@ -33,8 +33,8 @@ export const dimensions = [
     description: 'movement and energy',
   },
   {
-    id: 'psichology',
-    name: 'psichology',
+    id: 'psychology',
+    name: 'psychology',
     icon: Brain,
     description: 'explore through roleplay',
   },
