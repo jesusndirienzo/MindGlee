@@ -45,31 +45,35 @@ export default function AnxietyAssessmentContainer({
   }
 
   return (
-    <div>
-      <PageLayout
-        leftComponent={<BackButton />}
-        title={
-          <div className='px-4 sm:px-6'>
-            <h1 className='title'>managing your anxiety</h1>
-            <p className='secondary text-gray-500 text-sm sm:text-base pt-2'>
-              please answer the questions below to help us understand your
-              experience.
-            </p>
-          </div>
-        }
-      />
+    <div className='relative flex flex-col h-screen overflow-hidden'>
+      <div className='flex-shrink-0'>
+        <PageLayout
+          leftComponent={<div />}
+          title={
+            <div className='px-4 sm:px-6'>
+              <h1 className='title'>managing your anxiety</h1>
+              <p className='secondary text-gray-500 text-sm sm:text-base pt-2'>
+                please answer the questions below to help us understand your
+                experience
+              </p>
+            </div>
+          }
+        ></PageLayout>
+      </div>
 
-      <div className='w-full max-w-md mx-auto space-y-15 py-4'>
-        <AssessmentSlider
-          question='how often have you felt anxious this past month?'
-          value={sliderValueAnxiety}
-          onValueChange={setSliderValueAnxiety}
-        />
-        <AssessmentSlider
-          question='how often have you avoided situations that trigger anxious thoughts or feelings this past month?'
-          value={sliderValueAvoidance}
-          onValueChange={setSliderValueAvoidance}
-        />
+      <div className='flex-1 overflow-y-auto overflow-x-hidden px-4 sm:px-6 pb-40'>
+        <div className='w-full max-w-md mx-auto space-y-2'>
+          <AssessmentSlider
+            question='How often have you felt anxious this past month?'
+            value={sliderValueAnxiety}
+            onValueChange={setSliderValueAnxiety}
+          />
+          <AssessmentSlider
+            question='How often have you avoided situations that trigger anxious thoughts or feelings this past month?'
+            value={sliderValueAvoidance}
+            onValueChange={setSliderValueAvoidance}
+          />
+        </div>
       </div>
 
       <div className='flex-shrink-0 sticky bottom-0'>

@@ -32,12 +32,12 @@ export default function Home() {
         animate={{ opacity: 1 }}
       >
         <Link href='/quick-relief'>
-          <Button variant='fill' className='w-full'>
+          <Button className='w-full bg-color-main text-black subtitle'>
             Try Quick Relief Now
           </Button>
         </Link>
         <Link href='/more-details'>
-          <Button variant='fill' className='w-full'>
+          <Button className='w-full bg-color-main text-black subtitle'>
             Find Out More
           </Button>
         </Link>

@@ -1,10 +1,10 @@
 'use client'
 
 import { useEffect, useMemo, useState } from 'react'
-import { MeshGradient } from '@paper-design/shaders-react'
 import { createClient } from '@/utils/supabase/client'
 import GuestCTA from '@/components/congratulations/GuestCTA'
 import AuthenticatedCTA from '@/components/congratulations/AuthenticatedCTA'
+import AnimatedGradientBackground from '@/components/AnimatedGradientBackground'
 
 const getCssVariable = (name: string) =>
   getComputedStyle(document.documentElement).getPropertyValue(name).trim()
@@ -34,45 +34,33 @@ export default function CongratulationsPage() {
   }, [])
 
   return (
-    <div className='min-h-[85vh] flex flex-col text-white text-shadow-accent'>
+    <div className='min-h-screen flex flex-col text-white text-shadow-lg'>
       {/* Gradient Background */}
-      <div className='fixed inset-0 -z-10'>
-        {gradientColors.length > 0 && (
-          <MeshGradient
-            speed={0.3}
-            distortion={0.5}
-            swirl={0.5}
-            colors={gradientColors}
-            style={{
-              height: '100vh',
-              width: '100vw',
-            }}
-          />
-        )}
-      </div>
+      <div className='flex-1 flex flex-col'>
+        <AnimatedGradientBackground>
+          <div className='h-full min-h-screen flex flex-col justify-between py-8 px-4'>
+            {/* Top Section - Content */}
+            <div className='flex flex-col items-center text-center flex-1 mt-30'>
+              <h1 className='title mb-12'>congratulations!</h1>
+              <p className='body max-w-md'>
+                you've completed your breathing exercise
+                <br />
+                take a moment to notice how you feel
+              </p>
+            </div>
 
-      {/* Content */}
-      <div className='relative z-10 flex flex-col flex-1 justify-around'>
-        {/* Top Section - Congratulations */}
-        <div className='flex flex-col justify-around items-center text-center'>
-          <h1 className='title mb-12'>Congratulations!</h1>
-          <p className='subtitle'>
-            {
-              "You've completed your breathing exercise. Take a moment to notice how you feel."
-            }
-          </p>
-        </div>
-
-        {/* Bottom Section - CTA */}
-        <div className=''>
-          {isLoggedIn === null ? (
-            <div className='h-14' />
-          ) : isLoggedIn ? (
-            <AuthenticatedCTA />
-          ) : (
-            <GuestCTA />
-          )}
-        </div>
+            {/* Bottom Section - CTA */}
+            <div className='w-full mb-[32px]'>
+              {isLoggedIn === null ? (
+                <div className='h-14' />
+              ) : isLoggedIn ? (
+                <AuthenticatedCTA />
+              ) : (
+                <GuestCTA />
+              )}
+            </div>
+          </div>
+        </AnimatedGradientBackground>
       </div>
     </div>
   )

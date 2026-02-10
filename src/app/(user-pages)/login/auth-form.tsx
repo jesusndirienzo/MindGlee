@@ -54,6 +54,7 @@ export default function AuthForm() {
   return (
     <>
       <PageLayout
+        className='right-4'
         leftComponent={<BackButton />}
         title={
           <div className='text-center mb-8'>

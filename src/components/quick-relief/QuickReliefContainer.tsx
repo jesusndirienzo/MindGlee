@@ -34,7 +34,7 @@ export default function QuickReliefContainer({
       )
 
       if (result.success) {
-        router.push(`/breathing-exercise`)
+        router.push(`/quick-relief/exercises`)
       } else {
         alert(result.error)
       }
@@ -45,7 +45,7 @@ export default function QuickReliefContainer({
     }
 
     if (!isComplete) {
-      router.push('/breathing-exercise')
+      router.push('/quick-relief/exercises')
     }
   }
 

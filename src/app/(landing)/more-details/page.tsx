@@ -79,13 +79,13 @@ export default function MoreDetails() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
       >
-        <Link href='/quick-relief'>
-          <Button variant='fill' className='w-full'>
+        <Link href='/quick-relief/exercises'>
+          <Button className='w-full bg-color-main text-black subtitle'>
             Try Quick Relief Now
           </Button>
         </Link>
         <Link href='/login'>
-          <Button variant='fill' className='w-full'>
+          <Button className='w-full bg-color-main text-black subtitle'>
             Start Your Journey
           </Button>
         </Link>
