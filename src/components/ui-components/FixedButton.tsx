@@ -23,6 +23,7 @@ export function FixedButton({
         <Button
           formAction={formAction}
           onClick={onClick}
+          className='subtitle w-full'
           disabled={disabled}
           type={type}
           variant={variant}
