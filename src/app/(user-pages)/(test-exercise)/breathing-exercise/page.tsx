@@ -50,7 +50,6 @@ export default function BreathingExercisePage() {
       setTimeRemaining((prev) => {
         if (prev <= 1) {
           setIsRunning(false)
-          router.push('/congratulations')
           return 0
         }
         return prev - 1
@@ -58,6 +57,13 @@ export default function BreathingExercisePage() {
     }, 1000)
 
     return () => clearInterval(interval)
+  }, [isRunning, timeRemaining, router])
+
+  // Redirect to congratulations when exercise ends
+  useEffect(() => {
+    if (!isRunning && timeRemaining === 0) {
+      router.push('/congratulations')
+    }
   }, [isRunning, timeRemaining, router])
 
   // Breathing phase cycle
@@ -73,7 +79,7 @@ export default function BreathingExercisePage() {
 
   const handleStop = () => {
     setIsRunning(false)
-    router.push('/quick-relief')
+    router.push('/')
   }
 
   return (

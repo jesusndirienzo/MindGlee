@@ -10,7 +10,7 @@ export default function GuestCTA() {
         join MindGlee to unlock your personalized wellness journey
       </p>
       <div className='flex flex-col gap-4'>
-        <Link href='/login'>
+        <Link href='/login?view=sign_up'>
           <Button variant='outline' className='rounded-full'>
             start your journey
           </Button>
