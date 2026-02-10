@@ -19,13 +19,14 @@ const PHASE_INSTRUCTIONS: Record<BreathPhase, string> = {
   'hold-out': 'Hold...',
 }
 
-const TOTAL_TIME = 1 * 60 // 5 minutes in seconds
+const TOTAL_TIME = 1 * 60 // 1 minute in seconds
 
 export default function BreathingExercisePage() {
   const router = useRouter()
   const [timeRemaining, setTimeRemaining] = useState(TOTAL_TIME)
   const [phase, setPhase] = useState<BreathPhase>('inhale')
   const [isRunning, setIsRunning] = useState(true)
+  const [isCompleted, setIsCompleted] = useState(false)
 
   const formatTime = (seconds: number) => {
     const mins = Math.floor(seconds / 60)
@@ -39,7 +40,6 @@ export default function BreathingExercisePage() {
     return phases[(currentIndex + 1) % phases.length]
   }, [])
 
-  // Countdown timer
   useEffect(() => {
     if (!isRunning || timeRemaining <= 0) return
 
@@ -47,6 +47,8 @@ export default function BreathingExercisePage() {
       setTimeRemaining((prev) => {
         if (prev <= 1) {
           setIsRunning(false)
+          setIsCompleted(true)
+          router.push('/quick-relief?complete=true')
           return 0
         }
         return prev - 1
@@ -54,16 +56,8 @@ export default function BreathingExercisePage() {
     }, 1000)
 
     return () => clearInterval(interval)
-  }, [isRunning, timeRemaining])
-
-  // Redirect to congratulations when exercise ends
-  useEffect(() => {
-    if (!isRunning && timeRemaining === 0) {
-      router.push('/congratulations')
-    }
   }, [isRunning, timeRemaining, router])
 
-  // Breathing phase cycle
   useEffect(() => {
     if (!isRunning) return
 
@@ -90,14 +84,12 @@ export default function BreathingExercisePage() {
       </div>
 
       <div className='flex-1 flex flex-col items-center justify-center'>
-        {/* Breathing bubble */}
         <BreathingBubble phase={phase}>
           <span className='text-4xl font-bold text-white drop-shadow-md'>
             {formatTime(timeRemaining)}
           </span>
         </BreathingBubble>
 
-        {/* Instructions */}
         <p className='mt-8 text-xl font-semibold text-foreground'>
           {PHASE_INSTRUCTIONS[phase]}
         </p>

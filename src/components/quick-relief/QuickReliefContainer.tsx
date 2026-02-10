@@ -6,16 +6,27 @@ import { createQuickReliefLog } from '@/app/actions/quick-relief'
 import { useRouter } from 'next/navigation'
 import { AssessmentType } from './types'
 import { FixedButton } from '../ui-components/FixedButton'
-export default function QuickReliefContainer({ isUser }: { isUser: boolean }) {
+
+export default function QuickReliefContainer({
+  isUser,
+  isComplete,
+}: {
+  isUser: boolean
+  isComplete: boolean
+}) {
   const [isLoading, setIsLoading] = useState(false)
   const [anxietyLevel, setAnxietyLevel] = useState<number[]>([1])
 
   const router = useRouter()
 
   const handleStart = async () => {
+    if (isComplete) {
+      router.push('/congratulations')
+      return
+    }
+
     setIsLoading(true)
     try {
-      // You may want to pass reason and minutes, but for now just pass anxietyLevel
       const result = await createQuickReliefLog(
         '',
         0,
@@ -23,7 +34,6 @@ export default function QuickReliefContainer({ isUser }: { isUser: boolean }) {
       )
 
       if (result.success) {
-        //        router.push(`/quick-relief/exercise/${result.data?.id}`)
         router.push(`/breathing-exercise`)
       } else {
         alert(result.error)
@@ -34,7 +44,7 @@ export default function QuickReliefContainer({ isUser }: { isUser: boolean }) {
       setIsLoading(false)
     }
 
-    if (!isUser) {
+    if (!isComplete) {
       router.push('/breathing-exercise')
     }
   }

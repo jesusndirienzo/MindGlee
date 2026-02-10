@@ -21,7 +21,7 @@ export default function AnxietySlider({ value, onChange, isUser }: Props) {
         }
         title={
           <div className='px-4 sm:px-6'>
-            <h1 className='title'>how are you feeling today?</h1>
+            <h1 className='title'>how are you feeling?</h1>
           </div>
         }
       >
