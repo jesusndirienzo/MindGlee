@@ -1,4 +1,5 @@
 'use client'
+import { MeshGradient } from '@paper-design/shaders-react'
 
 type BreathPhase = 'inhale' | 'hold-in' | 'exhale' | 'hold-out'
 
@@ -16,36 +17,60 @@ export default function BreathingBubble({
   const getBubbleScale = () => {
     switch (phase) {
       case 'inhale':
+        return 'scale-120'
       case 'hold-in':
-        return 'scale-100'
+        return 'scale-120'
       case 'exhale':
+        return 'scale-90'
       case 'hold-out':
-        return 'scale-75'
+        return 'scale-90'
     }
   }
 
   const getTransitionDuration = () => {
-    if (phase === 'inhale' || phase === 'exhale') {
-      return 'duration-[4000ms]'
+    switch (phase) {
+      case 'inhale':
+        return 'duration-[4000ms]'
+      case 'hold-in':
+        return 'duration-[500ms]'
+      case 'exhale':
+        return 'duration-[4000ms]'
+      case 'hold-out':
+        return 'duration-[500ms]'
     }
-    return 'duration-0'
   }
 
   return (
-    <div
-      className={`
-        w-48 h-48 rounded-full flex items-center justify-center
-        transition-transform ease-in-out
-        ${getBubbleScale()}
-        ${getTransitionDuration()}
-        ${className}
-      `}
-      style={{
-        background:
-          'linear-gradient(135deg, var(--color-violet), var(--color-indigo), var(--color-blue), var(--color-emerald))',
-      }}
-    >
-      {children}
+    <div className='relative'>
+      {/* MeshGradient bubble */}
+      <MeshGradient
+        className={`
+          border border-color-main
+          transition-transform ease-in-out
+          ${getBubbleScale()}
+          ${getTransitionDuration()}
+          ${className}
+        `}
+        speed={0.6}
+        distortion={1}
+        swirl={0.2}
+        frame={421944.3460003617}
+        scale={0.8}
+        colors={['#CCB6E6', '#A6B1EC', '#98C8DA']}
+        style={{
+          borderRadius: 'calc(infinity * 1px)',
+          boxShadow: '#00000033 0px 0px 4px 1px',
+          height: '192px',
+          opacity: '100%',
+          rotate: '0deg',
+          width: '192px',
+        }}
+      />
+
+      {/* Timer sobreposto */}
+      <div className='absolute inset-0 flex items-center justify-center pointer-events-none'>
+        {children}
+      </div>
     </div>
   )
 }
