@@ -21,7 +21,7 @@ export interface Exercise {
 export const exercises: Exercise[] = [
   {
     id: 'exercise-1',
-    name: 'Exercise 1',
+    name: 'deep breathing',
     description: 'Meditation and breathing exercises',
     icon: <Leaf className='w-5 h-5 text-white' />,
   },
@@ -57,6 +57,9 @@ const CARD_COLORS = [
 const DURATIONS = ['1min', '5min', '10min'] as const
 type Duration = (typeof DURATIONS)[number]
 
+const ENABLED_EXERCISE_ID = 'exercise-1'
+const ENABLED_DURATION: Duration = '1min'
+
 export interface SelectedExercise {
   id: string
   name: string
@@ -64,9 +67,10 @@ export interface SelectedExercise {
 }
 
 export default function ExerciseSelectPage() {
-  const [selectedDuration, setSelectedDuration] = useState<Duration>('5min')
+  const [selectedDuration, setSelectedDuration] =
+    useState<Duration>(ENABLED_DURATION)
   const [selectedExerciseId, setSelectedExerciseId] = useState<string | null>(
-    null
+    ENABLED_EXERCISE_ID
   )
 
   const router = useRouter()
@@ -81,11 +85,17 @@ export default function ExerciseSelectPage() {
   }, [])
 
   const toggleExercise = (exercise: (typeof exercisesWithColors)[number]) => {
-    setSelectedExerciseId((prev) => (prev === exercise.id ? null : exercise.id))
+    if (exercise.id === ENABLED_EXERCISE_ID) {
+      setSelectedExerciseId((prev) =>
+        prev === exercise.id ? exercise.id : exercise.id
+      )
+    }
   }
 
   const handleDurationChange = (duration: Duration) => {
-    setSelectedDuration(duration)
+    if (duration === ENABLED_DURATION) {
+      setSelectedDuration(duration)
+    }
   }
 
   const handleStart = () => {
@@ -123,16 +133,20 @@ export default function ExerciseSelectPage() {
 
       <div className='flex-1 overflow-y-auto overflow-x-hidden px-4 sm:px-6 pb-40'>
         <div className='w-full max-w-md mx-auto space-y-6'>
+          {/* Duration Selector - Solo 5min habilitado */}
           <div className='flex gap-3 justify-center'>
             {DURATIONS.map((duration) => (
               <Button
                 key={duration}
                 onClick={() => handleDurationChange(duration)}
+                disabled={duration !== ENABLED_DURATION}
                 variant={selectedDuration === duration ? 'outline' : 'outline'}
                 className={`subtitle rounded-full px-6 py-5 font-medium transition-all ${
-                  selectedDuration === duration
-                    ? 'bg-color-2 text-black'
-                    : ' text-gray-700 hover:border-gray-400'
+                  duration === ENABLED_DURATION
+                    ? selectedDuration === duration
+                      ? 'bg-color-2 text-black'
+                      : 'text-gray-700 hover:border-gray-400'
+                    : 'opacity-40 cursor-not-allowed text-gray-400'
                 }`}
               >
                 {duration}
@@ -143,16 +157,22 @@ export default function ExerciseSelectPage() {
           <div className='space-y-2'>
             {exercisesWithColors.map((exercise) => {
               const isSelected = selectedExerciseId === exercise.id
+              const isEnabled = exercise.id === ENABLED_EXERCISE_ID
+
               return (
-                <ExerciseCard
+                <div
                   key={exercise.id}
-                  name={exercise.name}
-                  duration={selectedDuration}
-                  icon={exercise.icon}
-                  isSelected={isSelected}
-                  onSelect={() => toggleExercise(exercise)}
-                  color={exercise.color}
-                />
+                  className={!isEnabled ? 'opacity-50 pointer-events-none' : ''}
+                >
+                  <ExerciseCard
+                    name={exercise.name}
+                    duration={selectedDuration}
+                    icon={exercise.icon}
+                    isSelected={isSelected}
+                    onSelect={() => toggleExercise(exercise)}
+                    color={exercise.color}
+                  />
+                </div>
               )
             })}
           </div>
