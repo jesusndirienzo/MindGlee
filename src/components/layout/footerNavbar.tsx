@@ -42,7 +42,7 @@ export default function FooterNavbar() {
 
           {/* Center circle button positioned on separator */}
           <div className='flex flex-col items-center gap-1'>
-            <Link href='/quick-relief'>
+            <Link href='/quick-relief/exercises'>
               <MeshGradient
                 speed={0.4}
                 distortion={1}

@@ -143,7 +143,7 @@ export default function BreathingExercisePage() {
 
   const handleStop = () => {
     setIsRunning(false)
-    router.push('/quick-relief')
+    router.push('/more-details')
   }
 
   return (
