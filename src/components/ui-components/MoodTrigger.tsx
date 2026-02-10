@@ -22,7 +22,7 @@ export const MoodTrigger: React.FC<MoodTriggerProps> = ({
 
   return (
     <button
-      onClick={() => router.push('/anxiety-level')}
+      onClick={() => router.push('/quick-relief')}
       className={`rounded-full transition-all duration-300 hover:scale-110 ${!hasMood} ${className}`}
       style={{
         width: size,
