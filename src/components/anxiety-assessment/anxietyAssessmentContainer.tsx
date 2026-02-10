@@ -8,6 +8,7 @@ import { toast } from 'sonner'
 import AssessmentSlider from './assessmentSlider'
 import { AssessmentType, AnxietyAssessmentContainerProps } from './types'
 import PageLayout from '../page-layout/PageLayout'
+import { BackButton } from '../ui-components/BackButton'
 
 export default function AnxietyAssessmentContainer({
   redirectOnSuccessLink,
@@ -47,13 +48,13 @@ export default function AnxietyAssessmentContainer({
     <div className='relative flex flex-col h-screen overflow-hidden'>
       <div className='flex-shrink-0'>
         <PageLayout
-          leftComponent={<div />}
+          leftComponent={<BackButton />}
           title={
             <div className='px-4 sm:px-6'>
-              <h1 className='title'>Managing your anxiety</h1>
+              <h1 className='title'>managing your anxiety</h1>
               <p className='secondary text-gray-500 text-sm sm:text-base pt-2'>
-                Please answer the questions below to help us understand your
-                experience.
+                please answer the questions below to help us understand your
+                experience
               </p>
             </div>
           }

@@ -2,10 +2,22 @@
 
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
-import { BackButton } from '@/components/ui-components/BackButton'
-import { Button } from '@/components/ui/button'
 import { createClient } from '@/utils/supabase/client'
-import { form } from 'sanity/structure'
+import { BackButton } from '@/components/ui-components/BackButton'
+import { FixedButton } from '@/components/ui-components/FixedButton'
+import PageLayout from '@/components/page-layout/PageLayout'
+import { updateBasicProfile } from '@/app/actions/onboarding'
+import { AgeRange, Gender } from '@prisma/client'
+
+const ageRangeLabels: Record<AgeRange, string> = {
+  UNDER_18: 'Under 18',
+  FROM_18_TO_24: '18-24',
+  FROM_25_TO_34: '25-34',
+  FROM_35_TO_44: '35-44',
+  FROM_45_TO_54: '45-54',
+  FROM_55_TO_64: '55-64',
+  OVER_65: '65+',
+}
 
 export default function AboutYouPage() {
   const router = useRouter()
@@ -14,132 +26,65 @@ export default function AboutYouPage() {
   const [userId, setUserId] = useState<string | null>(null)
   const [formData, setFormData] = useState({
     name: '',
-    age: '',
-    gender: '' as
-      | 'MALE'
-      | 'FEMALE'
-      | 'NON_BINARY'
-      | 'OTHER'
-      | 'PREFER_NOT_TO_SAY'
-      | '',
+    ageRange: '' as AgeRange | '',
+    gender: '' as Gender | '',
   })
 
-  const [selectedKeywords, setSelectedKeywords] = useState<string[]>([])
-
-  const keywords = [
-    'Meeting new people',
-    'Public speaking',
-    'Group conversations',
-    'Being judged',
-    'Small talk',
-    'Phone calls',
-    'Eating in public',
-    'Performance situations',
-    'Authority figures',
-    'Crowded spaces',
-    'Being center of attention',
-    'Work presentations',
-    'Dating',
-    'Job interview',
-    'Asserting myself',
-    'Embarrassment fear',
-    'Overthinking',
-    'Rumination',
-    'Avoidance',
-    'Perfectionism',
-    'Self-criticism',
-  ]
-
-  const ageRanges = [
-    'Under 18',
-    '18-24',
-    '25-34',
-    '35-44',
-    '45-54',
-    '55-64',
-    '65+',
-  ]
+  const ageRangeOptions = Object.values(AgeRange)
 
   useEffect(() => {
     const getUser = async () => {
       const {
         data: { user },
       } = await supabase.auth.getUser()
-      if (user) {
-        setUserId(user.id)
-      }
+      if (user) setUserId(user.id)
     }
     getUser()
   }, [supabase])
 
-  const toggleKeyword = (word: string) => {
-    setSelectedKeywords((prev) =>
-      prev.includes(word)
-        ? prev.filter((w) => w !== word)
-        : prev.length < 3
-          ? [...prev, word]
-          : prev
-    )
-  }
-
-  const isFormValid =
-    formData.name &&
-    formData.age &&
-    formData.gender &&
-    selectedKeywords.length > 0
+  const isFormValid = formData.name && formData.ageRange && formData.gender
 
   const handleContinue = async () => {
-    if (!isFormValid) return
+    if (!isFormValid || !userId) return
 
     try {
-      const response = await fetch('/api/onboarding/user', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          userId: userId,
-          name: formData.name,
-          ageRange: formData.age,
-          gender: formData.gender,
-          topics: selectedKeywords,
-        }),
+      await updateBasicProfile(userId, {
+        name: formData.name,
+        ageRange: formData.ageRange as AgeRange,
+        gender: formData.gender as Gender,
       })
-
-      if (response.ok) {
-        router.push('/onboarding/anxiety-assessment')
-      }
+      router.push('/onboarding/support')
     } catch (error) {
       console.error(error)
     }
   }
 
-  const inputClasses =
-    'w-full p-4 rounded-full border border-gray-100 bg-white text-sm outline-none focus:border-black transition-all text-black placeholder:text-gray-400'
-
   return (
-    <div className='min-h-screen   p-6 flex flex-col items-center'>
-      <header className='w-full max-w-md mb-8 flex justify-start'>
-        <BackButton fallbackRoute='/onboarding' />
-      </header>
+    <div className='relative flex flex-col min-h-[100dvh] overflow-hidden'>
+      <div className='flex-shrink-0'>
+        <PageLayout
+          leftComponent={<BackButton fallbackRoute='/onboarding' />}
+          title={
+            <div className='px-4 sm:px-6'>
+              <h1 className='title mb-2'>a few things about you</h1>
+              <p className='secondary text-gray-500 text-sm sm:text-base'>
+                it helps us personalize your experience
+              </p>
+            </div>
+          }
+        />
+      </div>
 
-      <main className='w-full max-w-md flex-1 flex flex-col'>
-        <h1 className='text-2xl font-bold mb-4 text-center text-black'>
-          about you...
-        </h1>
-        <p className='text-gray-500 mb-8 text-center text-sm'>
-          Help us personalize your experience
-          <br />
-          and track your progress
-        </p>
-
-        <div className='w-full space-y-6'>
-          <div className='space-y-2'>
-            <label className='text-lg font-bold text-black ml-1'>
+      <div className='flex-1 overflow-y-auto px-4 sm:px-6 pb-40'>
+        <div className='w-full max-w-md mx-auto py-4 space-y-6'>
+          <div className='flex flex-col gap-2'>
+            <label className='secondary text-center'>
               what should we call you?
             </label>
             <input
               type='text'
-              placeholder='your name'
-              className={inputClasses}
+              placeholder='e.g. alex, sam, jamie'
+              className='w-full p-3 text-sm rounded-xl border border-gray-200 bg-transparent focus:outline-none placeholder:text-gray-400'
               value={formData.name}
               onChange={(e) =>
                 setFormData({ ...formData, name: e.target.value })
@@ -147,90 +92,62 @@ export default function AboutYouPage() {
             />
           </div>
 
-          <div className='space-y-2'>
-            <label className='text-lg font-bold text-black ml-1'>
-              how old are you?
-            </label>
+          <div className='flex flex-col gap-3'>
+            <label className='secondary text-center'>how old are you?</label>
             <select
-              className={`${inputClasses} cursor-pointer ${
-                formData.age === '' ? 'text-gray-400' : 'text-black'
+              className={`w-full p-3 text-sm rounded-xl border border-gray-200 bg-transparent focus:outline-none ${
+                formData.ageRange === '' ? 'text-gray-400' : 'text-gray-900'
               }`}
-              value={formData.age}
+              value={formData.ageRange}
               onChange={(e) =>
-                setFormData({ ...formData, age: e.target.value })
+                setFormData({
+                  ...formData,
+                  ageRange: e.target.value as AgeRange,
+                })
               }
             >
               <option value='' disabled>
-                select age range
+                type your age here
               </option>
-              {ageRanges.map((range) => (
-                <option key={range} value={range}>
-                  {range}
+              {ageRangeOptions.map((range) => (
+                <option key={range} value={range} className='text-gray-900'>
+                  {ageRangeLabels[range]}
                 </option>
               ))}
             </select>
           </div>
 
-          <div className='space-y-2'>
-            <label className='text-lg font-bold text-black ml-1'>
+          <div className='flex flex-col gap-2'>
+            <label className='secondary text-center'>
               what is your gender?
             </label>
             <select
-              className={`${inputClasses} cursor-pointer ${
-                formData.gender === '' ? 'text-gray-400' : 'text-black'
+              className={`w-full p-3 text-sm rounded-xl border border-gray-200 bg-transparent focus:outline-none ${
+                formData.gender === '' ? 'text-gray-400' : 'text-gray-900'
               }`}
               value={formData.gender}
               onChange={(e) =>
-                setFormData({
-                  ...formData,
-                  gender: e.target.value as typeof formData.gender,
-                })
+                setFormData({ ...formData, gender: e.target.value as Gender })
               }
             >
               <option value='' disabled>
                 select your gender
               </option>
-              <option value='MALE'>male</option>
-              <option value='FEMALE'>female</option>
-              <option value='NON_BINARY'>non-binary</option>
-              <option value='OTHER'>other</option>
-              <option value='PREFER_NOT_TO_SAY'>prefer not to say</option>
+              {Object.values(Gender).map((g) => (
+                <option key={g} value={g} className='text-gray-900'>
+                  {g.toLowerCase().replace(/_/g, ' ')}
+                </option>
+              ))}
             </select>
           </div>
-
-          <div className='space-y-3'>
-            <label className='text-lg font-bold text-black ml-1'>
-              what would you like help with?
-            </label>
-            <p className='text-xs text-gray-400 ml-1'>select up to 3 topics</p>
-            <div className='flex flex-wrap gap-2'>
-              {keywords.map((word) => {
-                const isSelected = selectedKeywords.includes(word)
-                return (
-                  <button
-                    key={word}
-                    type='button'
-                    onClick={() => toggleKeyword(word)}
-                    className={`px-4 py-2 rounded-full border text-xs transition-all ${
-                      isSelected
-                        ? 'bg-black text-white border-black'
-                        : 'bg-white text-gray-500 border-gray-100'
-                    }`}
-                  >
-                    {word.toLowerCase()}
-                  </button>
-                )
-              })}
-            </div>
-          </div>
         </div>
-      </main>
+      </div>
 
-      <footer className='w-full max-w-md mt-10 pb-10'>
-        <Button onClick={handleContinue} disabled={!isFormValid}>
+      <div className='flex-shrink-0 sticky bottom-0 z-50'>
+        <FixedButton onClick={handleContinue} disabled={!isFormValid}>
           continue
-        </Button>
-      </footer>
+        </FixedButton>
+      </div>
     </div>
   )
 }

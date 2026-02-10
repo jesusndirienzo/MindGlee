@@ -10,31 +10,37 @@ model User {
   id          String    @id @default(uuid())
   email       String    @unique
   name        String?
-  // Changed from age (Int) to ageRange (Enum) to better categorize users for tailored content
   ageRange    AgeRange? 
   gender      Gender? 
-  location    String?   // Initially static, can store city/country
-  helpContext String?   // This is for the "What would you like to have help with?" question
+  location    String?   
+  helpContext String?   
   createdAt   DateTime  @default(now())
 
   // Relations
-  anxietyLogs         AnxietyLog[]
-  journeyPreferences  JourneyPreference[]
-  quickReliefLogs     QuickReliefLog[]
-  journeyLogs         JourneyLog[]
-  anxietyAssessments  AnxietyAssessment[]
-  
-  // Relation to allow choosing between 1 and 3 topics
-  situationTopics   SituationTopic[]
+  anxietyLogs        AnxietyLog[]
+  journeyPreferences JourneyPreference[]
+  quickReliefLogs    QuickReliefLog[]
+  journeyLogs        JourneyLog[]
+  anxietyAssessments AnxietyAssessment[]
+  situationTopics    SituationTopic[]
+  dimensions         Dimension[]
 }
 
 model SituationTopic {
-  id          String @id @default(uuid())
-  sanityId    String @unique // Matches the _id from Sanity
-  name        String
-  title       String
+  id       String @id @default(uuid())
+  sanityId String @unique 
+  name     String
+  title    String
 
-  // Back-relation to users
+  users    User[]
+}
+
+model Dimension {
+  id          String @id @default(uuid())
+  sanityId    String @unique 
+  name        String
+  description String
+
   users       User[]
 }
 
@@ -51,7 +57,7 @@ model AnxietyLog {
 model JourneyPreference {
   id          String @id @default(uuid())
   userId      String
-  dimensionId String // e.g., "ART", "SPORT" - matches CMS id
+  dimensionId String 
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 

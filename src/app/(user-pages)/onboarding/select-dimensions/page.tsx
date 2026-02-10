@@ -1,12 +1,31 @@
 'use client'
 
-import { useMemo, useState } from 'react'
+import { useState, useEffect, useMemo } from 'react'
 import { useRouter } from 'next/navigation'
+import { createClient } from '@/utils/supabase/client'
 import { BackButton } from '@/components/ui-components/BackButton'
 import { DimensionCard } from '@/components/ui-components/DimensionCard'
 import { FixedButton } from '@/components/ui-components/FixedButton'
 import PageLayout from '@/components/page-layout/PageLayout'
-import { dimensions } from '@/utils/mock-dimensions'
+import { getDimensions, saveUserDimensions } from '@/app/actions/onboarding'
+import {
+  Palette,
+  Music,
+  Sparkles,
+  Brain,
+  Dumbbell,
+  Apple,
+  HelpCircle,
+} from 'lucide-react'
+
+const iconMap: Record<string, any> = {
+  'art therapy': Palette,
+  'music therapy': Music,
+  spirituality: Sparkles,
+  psychology: Brain,
+  'physical therapy': Dumbbell,
+  nutrition: Apple,
+}
 
 const CARD_COLORS = [
   'bg-violet',
@@ -17,21 +36,47 @@ const CARD_COLORS = [
   'bg-rose',
 ]
 
+interface Dimension {
+  id: string
+  name: string
+  description: string
+  icon?: string
+}
+
 export default function DimensionSelectPage() {
-  const [selectedIds, setSelectedIds] = useState<string[]>([])
-
   const router = useRouter()
+  const supabase = createClient()
 
-  const dimensionsWithColors = useMemo(() => {
-    // Use deterministic color assignment to avoid hydration errors
-    return dimensions.map((dim, index) => ({
-      id: dim.id,
-      name: dim.name,
-      description: dim.description,
-      icon: dim.icon,
-      color: CARD_COLORS[index % CARD_COLORS.length],
+  const [userId, setUserId] = useState<string | null>(null)
+  const [dbDimensions, setDbDimensions] = useState<Dimension[]>([])
+  const [selectedIds, setSelectedIds] = useState<string[]>([])
+  const [isLoading, setIsLoading] = useState(true)
+
+  useEffect(() => {
+    const initPage = async () => {
+      const {
+        data: { user },
+      } = await supabase.auth.getUser()
+      if (user) setUserId(user.id)
+
+      const response = await getDimensions()
+      if (response.success && response.data) {
+        setDbDimensions(response.data as Dimension[])
+      }
+      setIsLoading(false)
+    }
+    initPage()
+  }, [supabase])
+
+  const dimensionsWithUI = useMemo(() => {
+    const shuffledColors = [...CARD_COLORS].sort(() => Math.random() - 0.5)
+
+    return dbDimensions.map((dim, index) => ({
+      ...dim,
+      IconComponent: iconMap[dim.name.toLowerCase()] || HelpCircle,
+      color: shuffledColors[index % CARD_COLORS.length],
     }))
-  }, [])
+  }, [dbDimensions])
 
   const toggleDimension = (id: string) => {
     setSelectedIds((prev) =>
@@ -39,23 +84,32 @@ export default function DimensionSelectPage() {
     )
   }
 
-  const handleContinue = () => {
-    if (selectedIds.length === 0) return
-    // Store selected dimensions in localStorage
-    localStorage.setItem('selectedDimensions', JSON.stringify(selectedIds))
-    console.log('Selected dimensions:', selectedIds)
+  const handleContinue = async () => {
+    if (!userId || selectedIds.length === 0) return
 
-    router.push('/your-journey')
+    try {
+      await saveUserDimensions(userId, selectedIds)
+      router.push('/your-journey')
+    } catch (error) {
+      console.error(error)
+    }
   }
+
+  if (isLoading)
+    return (
+      <div className='flex h-screen items-center justify-center'>
+        Loading...
+      </div>
+    )
 
   return (
     <div className='relative flex flex-col h-screen overflow-hidden'>
       <div className='flex-shrink-0'>
         <PageLayout
-          leftComponent={<BackButton fallbackRoute='/onboarding/about-you' />}
+          leftComponent={<BackButton />}
           title={
-            <div className='px-4 sm:px-6 space-y-3'>
-              <h1 className='title'>personalize your journey</h1>
+            <div className='px-4 sm:px-6'>
+              <h1 className='title mb-2'>personalize your journey</h1>
               <p className='secondary text-gray-500 text-sm sm:text-base'>
                 choose what feels most helpful for you
                 <br />
@@ -63,17 +117,17 @@ export default function DimensionSelectPage() {
               </p>
             </div>
           }
-        ></PageLayout>
+        />
       </div>
 
       <div className='flex-1 overflow-y-auto overflow-x-hidden px-4 sm:px-6 pb-40'>
-        <div className='w-full max-w-md mx-auto space-y-2'>
-          {dimensionsWithColors.map((dim) => (
+        <div className='w-full max-w-md mx-auto space-y-2 py-4'>
+          {dimensionsWithUI.map((dim) => (
             <DimensionCard
               key={dim.id}
               name={dim.name}
               description={dim.description}
-              icon={dim.icon}
+              icon={dim.IconComponent}
               isSelected={selectedIds.includes(dim.id)}
               onSelect={() => toggleDimension(dim.id)}
               color={dim.color}
