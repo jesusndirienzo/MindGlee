@@ -6,6 +6,9 @@ import { createQuickReliefLog } from '@/app/actions/quick-relief'
 import { useRouter } from 'next/navigation'
 import { AssessmentType } from './types'
 import { FixedButton } from '../ui-components/FixedButton'
+import PageLayout from '../page-layout/PageLayout'
+import { BackButton } from '../ui-components/BackButton'
+import { AnxietyLevelCard } from '../ui-components/AnxietyLevelCard'
 
 export default function QuickReliefContainer({
   isUser,
@@ -50,16 +53,21 @@ export default function QuickReliefContainer({
   }
 
   return (
-    <div className='flex-1 flex flex-col justify-start space-y-2 pb-20'>
-      <AnxietySlider
-        value={anxietyLevel}
-        isUser={isUser}
-        isComplete={isComplete}
-        onChange={(val: number[]) => {
-          setAnxietyLevel(val)
-        }}
-      />
-      <div className='fixed left-0 right-0 bottom-15 px-4 flex justify-center'>
+    <div>
+      <div>
+        <PageLayout
+          leftComponent={
+            !isComplete ? (
+              <BackButton fallbackRoute={isUser ? '/your-journey' : '/'} />
+            ) : null
+          }
+          title={
+            <div className='px-4 sm:px-6'>
+              <h1 className='title'>how are you feeling now?</h1>
+            </div>
+          }
+        />
+        <AnxietyLevelCard emoji='1' description='everything is a-ok!' />
         <FixedButton onClick={handleStart} disabled={isLoading}>
           {isLoading ? 'starting...' : 'continue'}
         </FixedButton>
