@@ -43,7 +43,7 @@ export default function CongratulationsPage() {
             <div className='flex flex-col items-center text-center flex-1 mt-30'>
               <h1 className='title mb-12'>congratulations!</h1>
               <p className='body max-w-md'>
-                you've completed your breathing exercise
+                you have completed your breathing exercise
                 <br />
                 take a moment to notice how you feel
               </p>

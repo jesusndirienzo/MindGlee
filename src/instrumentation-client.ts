@@ -5,7 +5,8 @@
 import * as Sentry from '@sentry/nextjs'
 
 Sentry.init({
-  dsn: 'https://017d30bf267ea7baf04a2533e80bb982@o4510824296415232.ingest.de.sentry.io/4510824307490896',
+  // dsn: 'https://017d30bf267ea7baf04a2533e80bb982@o4510824296415232.ingest.de.sentry.io/4510824307490896',
+  dsn: process.env.NEXT_PUBLIC_SENTRY_DSN,
 
   // Add optional integrations for additional features
   integrations: [Sentry.replayIntegration()],
