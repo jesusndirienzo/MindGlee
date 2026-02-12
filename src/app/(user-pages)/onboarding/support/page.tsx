@@ -106,14 +106,14 @@ export default function SupportPage() {
                 <button
                   key={topic.id}
                   onClick={() => toggleTopic(topic.id)}
-                  className={`relative flex items-center justify-center px-6 py-2 rounded-full border text-sm transition-all duration-200 ${
+                  className={`relative flex items-center justify-center px-6 py-4 rounded-2xl border text-sm transition-all duration-200 ${
                     isSelected
-                      ? 'bg-stone-300 text-gray-900 border-stone-300 shadow-xs'
-                      : 'bg-transparent text-gray-600 shadow-xs'
+                      ? 'bg-transparent text-gray-600 border-gray-200 shadow-xs'
+                      : 'bg-transparent text-gray-600 border-gray-200 shadow-xs'
                   }`}
                 >
                   {isSelected && (
-                    <span className='absolute left-4 flex h-5 w-5 items-center justify-center rounded-full bg-gray-600 text-[10px] text-white'>
+                    <span className='absolute left-4 flex h-5 w-5 items-center justify-center rounded-full bg-gray-400 text-[10px] text-white'>
                       {priorityIndex + 1}
                     </span>
                   )}
