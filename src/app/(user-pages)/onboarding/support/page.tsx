@@ -28,16 +28,26 @@ export default function SupportPage() {
 
   useEffect(() => {
     const initPage = async () => {
-      // 1. Obtener usuario
       const {
         data: { user },
       } = await supabase.auth.getUser()
       if (user) setUserId(user.id)
 
-      // 2. Obtener topics de la DB (que vienen de Sanity)
       const response = await getSituationTopics()
       if (response.success && response.data) {
-        setTopics(response.data as Topic[])
+        const orderedIds = [
+          'e3577820-3e7e-4d59-ab87-d2907c185dd5',
+          'a65038b9-60fa-41eb-aac6-78ac45c01cfc',
+          '70de01c9-970d-4811-b432-7a6995b7c498',
+          '5acbe0c7-316d-472e-a9c3-31fab612b83a',
+          'de762502-19d9-42ee-bb9c-914b1c28ac18',
+        ]
+
+        const filteredAndOrdered = orderedIds
+          .map((id) => response.data.find((t: Topic) => t.id === id))
+          .filter(Boolean) as Topic[]
+
+        setTopics(filteredAndOrdered)
       }
       setIsLoading(false)
     }
@@ -57,7 +67,7 @@ export default function SupportPage() {
 
     try {
       await saveUserSituations(userId, selectedTopicIds)
-      router.push('/onboarding/anxiety-assessment')
+      router.push('/onboarding/situations-anxiety')
     } catch (error) {
       console.error('Error saving topics:', error)
     }
@@ -90,18 +100,26 @@ export default function SupportPage() {
         <div className='w-full max-w-md mx-auto py-4'>
           <div className='flex flex-col gap-3 justify-center'>
             {topics.map((topic) => {
-              const isSelected = selectedTopicIds.includes(topic.id)
+              const priorityIndex = selectedTopicIds.indexOf(topic.id)
+              const isSelected = priorityIndex !== -1
               return (
                 <button
                   key={topic.id}
                   onClick={() => toggleTopic(topic.id)}
-                  className={`px-6 py-2 rounded-full border text-sm transition-all duration-200 ${
+                  className={`relative flex items-center justify-center px-6 py-2 rounded-full border text-sm transition-all duration-200 ${
                     isSelected
                       ? 'bg-stone-300 text-gray-900 border-stone-300 shadow-xs'
                       : 'bg-transparent text-gray-600 shadow-xs'
                   }`}
                 >
-                  {topic.title.toLowerCase()}
+                  {isSelected && (
+                    <span className='absolute left-4 flex h-5 w-5 items-center justify-center rounded-full bg-gray-600 text-[10px] text-white'>
+                      {priorityIndex + 1}
+                    </span>
+                  )}
+                  <span className={isSelected ? 'ml-4' : ''}>
+                    {topic.title.toLowerCase()}
+                  </span>
                 </button>
               )
             })}
