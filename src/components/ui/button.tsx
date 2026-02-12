@@ -10,7 +10,7 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          'border border-stone-300 shadow-sm hover:bg-accent hover:text-accent-foreground cursor-pointer rounded-full secondary',
+          'border border-stone-400 shadow-sm hover:bg-accent hover:text-accent-foreground cursor-pointer rounded-full secondary',
         outline:
           'border border-input text-primary-foreground shadow-sm hover:border-gray-300 hover:text-gray-300 cursor-pointer rounded-2xl',
         fill: 'bg-white/80 backdrop-blur-sm text-gray-900 shadow-sm hover:bg-white/95 cursor-pointer rounded-2xl',
