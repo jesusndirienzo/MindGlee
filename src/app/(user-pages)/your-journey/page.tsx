@@ -84,17 +84,19 @@ export default function YourJourney() {
         }
       ></PageLayout>
 
-      <div className='flex flex-col gap-4 max-w-md px-4'>
-        {journeys.map((journey) => (
-          <JourneyCard
-            key={journey.id}
-            href={`/your-journey/${journey.id}`}
-            name={journey.name}
-            exercisesLeft={journey.exercisesLeft}
-            totalExercises={journey.totalExercises}
-            color={journey.color}
-          />
-        ))}
+      <div className='flex justify-center px-4'>
+        <div className='flex flex-col gap-4 w-full max-w-md'>
+          {journeys.map((journey) => (
+            <JourneyCard
+              key={journey.id}
+              href={`/your-journey/${journey.id}`}
+              name={journey.name}
+              exercisesLeft={journey.exercisesLeft}
+              totalExercises={journey.totalExercises}
+              color={journey.color}
+            />
+          ))}
+        </div>
       </div>
       <FooterNavbar />
     </div>
