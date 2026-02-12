@@ -3,7 +3,6 @@
 import FooterNavbar from '@/components/layout/footerNavbar'
 import PageLayout from '@/components/page-layout/PageLayout'
 import { JourneyCard } from '@/components/ui-components/JourneyCard'
-import { MoodTrigger } from '@/components/ui-components/MoodTrigger'
 import { useState } from 'react'
 import { dimensions } from '@/utils/mock-dimensions'
 import { journeys } from '@/utils/mock-journeys'
@@ -76,10 +75,9 @@ export default function YourJourney() {
   return (
     <div className='relative flex flex-col h-screen'>
       <PageLayout
-        rightComponent={<MoodTrigger />}
         title={
           <div>
-            <h1 className='title'>your journey</h1>
+            <h1 className='title mt-20'>your journeys</h1>
           </div>
         }
       ></PageLayout>

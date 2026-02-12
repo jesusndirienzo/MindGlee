@@ -133,7 +133,7 @@ export default function BreathingExercisePage() {
     if (!isCompleted) return
 
     const timeout = setTimeout(() => {
-      router.replace('/quick-relief?complete=true')
+      router.replace('/anxiety-level?next=/congratulations')
     }, 800)
 
     return () => clearTimeout(timeout)
@@ -142,7 +142,7 @@ export default function BreathingExercisePage() {
   // Redirect to congratulations when exercise ends
   useEffect(() => {
     if (!isRunning && timeRemaining === 0) {
-      router.push('/congratulations')
+      router.push('/anxiety-level?next=/congratulations')
     }
   }, [isRunning, timeRemaining, router])
 

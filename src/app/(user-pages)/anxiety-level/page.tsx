@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { useRouter } from 'next/navigation'
+import { useRouter, useSearchParams } from 'next/navigation'
 import AnxietyCheck from '@/components/anxiety-level/AnxietyCheck'
 import { AnxietyLevel } from '@/components/anxiety-level/AnxietyCard'
 import { FixedButton } from '@/components/ui-components/FixedButton'
@@ -10,21 +10,27 @@ import { BackButton } from '@/components/ui-components/BackButton'
 
 export default function AnxietyLevelPage() {
   const router = useRouter()
+  const searchParams = useSearchParams()
   const [selected, setSelected] = useState<AnxietyLevel | null>(null)
 
+  const nextRoute = searchParams.get('next') || '/'
+
+  const fromContext = searchParams.get('from') || 'general'
+
   const handleContinue = () => {
-    if (selected) {
-      // Save to localStorage
-      const records = JSON.parse(
-        localStorage.getItem('anxiety_records') || '[]'
-      )
-      records.push({
-        level: selected.level,
-        levelId: selected.id,
-        timestamp: new Date().toISOString(),
-      })
-      localStorage.setItem('anxiety_records', JSON.stringify(records))
-    }
+    if (!selected) return
+
+    // Save to localStorage
+    const records = JSON.parse(localStorage.getItem('anxiety_records') || '[]')
+    records.push({
+      level: selected.level,
+      levelId: selected.id,
+      timestamp: new Date().toISOString(),
+      context: fromContext,
+    })
+    localStorage.setItem('anxiety_records', JSON.stringify(records))
+
+    router.push(nextRoute)
   }
 
   return (
@@ -41,7 +47,9 @@ export default function AnxietyLevelPage() {
       </div>
 
       <div className='flex-shrink-0 sticky bottom-0'>
-        <FixedButton onClick={handleContinue}>continue</FixedButton>
+        <FixedButton onClick={handleContinue} disabled={!selected}>
+          continue
+        </FixedButton>
       </div>
     </div>
   )
