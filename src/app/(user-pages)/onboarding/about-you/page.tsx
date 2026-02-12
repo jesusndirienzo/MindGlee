@@ -60,8 +60,8 @@ export default function AboutYouPage() {
   }
 
   return (
-    <div className='relative flex flex-col min-h-[100dvh] overflow-hidden'>
-      <div className='flex-shrink-0'>
+    <div className='relative flex flex-col min-h-dvh overflow-hidden'>
+      <div className='shrink-0'>
         <PageLayout
           leftComponent={<BackButton fallbackRoute='/onboarding' />}
           title={
@@ -143,7 +143,7 @@ export default function AboutYouPage() {
         </div>
       </div>
 
-      <div className='flex-shrink-0 sticky bottom-0 z-50'>
+      <div className='shrink-0 sticky bottom-0 z-50'>
         <FixedButton onClick={handleContinue} disabled={!isFormValid}>
           continue
         </FixedButton>

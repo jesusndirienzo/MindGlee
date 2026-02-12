@@ -1,6 +1,5 @@
 'use client'
 
-import { useMemo } from 'react'
 import {
   Settings,
   ChartNoAxesColumnIncreasing,
@@ -16,7 +15,7 @@ export default function FooterNavbar() {
   const isJourneyPage = pathname === '/your-journey'
 
   return (
-    <div className='fixed bottom-0 left-0 w-full sm:hidden bg-color-main z-50'>
+    <div className='fixed bottom-0 left-0 w-full bg-color-main z-50'>
       <div className='relative'>
         {/* Separator line positioned to intersect circle center */}
         <Separator className='absolute top-10 w-full' />
