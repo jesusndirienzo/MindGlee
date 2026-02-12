@@ -32,20 +32,41 @@ export default function AnxietyCard({
   shouldBlur,
   onClick,
 }: AnxietyCardProps) {
-  const [open, setOpen] = useState(false)
+  // const [open, setOpen] = useState(false)
+  const [showPopover, setShowPopover] = useState(false)
 
   useEffect(() => {
     if (isSelected) {
-      setOpen(true)
-      const timer = setTimeout(() => setOpen(false), 4000)
-      return () => clearTimeout(timer)
-    } else {
-      setOpen(false)
+      const frame = requestAnimationFrame(() => {
+        setShowPopover(true)
+      })
+      const timer = setTimeout(() => setShowPopover(false), 4000)
+      return () => {
+        cancelAnimationFrame(frame)
+        clearTimeout(timer)
+      }
     }
   }, [isSelected])
 
+  const open = isSelected && showPopover
+
+  // useEffect(() => {
+  //   if (isSelected) {
+  //     setOpen(true)
+  //     const timer = setTimeout(() => setOpen(false), 4000)
+  //     return () => clearTimeout(timer)
+  //   } else {
+  //     setOpen(false)
+  //   }
+  // }, [isSelected])
+
   return (
-    <Popover open={open} onOpenChange={setOpen}>
+    <Popover
+      open={open}
+      onOpenChange={(value) => {
+        setShowPopover(value)
+      }}
+    >
       <PopoverTrigger asChild>
         <div
           className={`
