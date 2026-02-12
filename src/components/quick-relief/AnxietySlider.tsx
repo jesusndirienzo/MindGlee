@@ -20,7 +20,7 @@ export default function AnxietySlider({
 }: Props) {
   const color = AssessmentType[value[0] - 1].color
   return (
-    <div className='w-full animate-fade-in'>
+    <div>
       <PageLayout
         leftComponent={
           !isComplete ? (
@@ -29,7 +29,7 @@ export default function AnxietySlider({
         }
         title={
           <div className='px-4 sm:px-6'>
-            <h1 className='title'>how are you feeling?</h1>
+            <h1 className='title'>how are you feeling right now?</h1>
           </div>
         }
       >

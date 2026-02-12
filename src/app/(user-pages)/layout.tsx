@@ -1,23 +1,19 @@
-import { MoodProvider } from '@/contexts/MoodContext'
-
 export default async function ProfilePagesLayout({
   children,
 }: {
   children: React.ReactNode
 }) {
   return (
-    <MoodProvider>
-      <div className='h-screen flex flex-col'>
-        <main className='flex-1 overflow-hidden'>
-          <div>{children}</div>
-        </main>
+    <div className='h-screen flex flex-col'>
+      <main className='flex-1 overflow-hidden'>
+        <div>{children}</div>
+      </main>
 
-        <footer className='border-t py-6 mt-auto hidden md:block'>
-          <div className='container mx-auto px-4 text-center text-sm text-muted-foreground'>
-            © 2026 MindGlee. All rights reserved.
-          </div>
-        </footer>
-      </div>
-    </MoodProvider>
+      <footer className='border-t py-6 mt-auto hidden md:block'>
+        <div className='container mx-auto px-4 text-center text-sm text-muted-foreground'>
+          © 2026 MindGlee. All rights reserved.
+        </div>
+      </footer>
+    </div>
   )
 }
