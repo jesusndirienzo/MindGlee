@@ -55,7 +55,7 @@ export default function MoreDetails() {
               <feature.icon className='w-5 h-5' />
             </div>
             <div>
-              <h3 className='landing-feature-title'>{feature.title}</h3>
+              <h3 className='subtitle'>{feature.title}</h3>
               <p className='landing-feature-desc opacity-100'>
                 {feature.description}
               </p>

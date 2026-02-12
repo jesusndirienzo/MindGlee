@@ -16,7 +16,7 @@ export default async function LoginPage() {
       </div>
 
       <div className='mt-auto pt-12 text-center'>
-        <p className='text-[10px] text-gray-500'>
+        <p className='text-[12px] text-gray-800'>
           by continuing, you agree to our terms & privacy policy
         </p>
       </div>

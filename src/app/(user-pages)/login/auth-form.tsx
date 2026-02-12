@@ -7,6 +7,7 @@ import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import PageLayout from '@/components/page-layout/PageLayout'
 import { BackButton } from '@/components/ui-components/BackButton'
+import AnimatedGradientBackground from '@/components/AnimatedGradientBackground'
 
 export default function AuthForm() {
   const supabase = createClient()
@@ -53,62 +54,78 @@ export default function AuthForm() {
 
   return (
     <>
-      <PageLayout
-        className='right-4'
-        leftComponent={<BackButton />}
-        title={
-          <div className='text-center mb-8'>
-            <h1 className='title mb-3'>
-              {view === 'sign_in' ? 'login' : 'create an account'}
-            </h1>
-            <p className='subtitle text-gray-500'>
-              {view === 'sign_in' ? '' : 'to get personalized experience'}
-            </p>
-          </div>
-        }
-      ></PageLayout>
-      <Auth
-        supabaseClient={supabase}
-        appearance={{
-          theme: ThemeSupa,
-          className: {
-            container: 'flex gap-3',
-            button:
-              'w-full py-4 border !border-black !rounded-full text-sm font-medium hover:!bg-gray-50 transition-all !bg-transparent !text-black h-auto',
-            input:
-              'w-full px-6 py-4 !rounded-full !border !bg-color-main !bg-transparent placeholder:!text-gray-300 focus:!outline-none focus:!border-gray-400 transition-all h-auto',
-            label: 'hidden',
-            anchor:
-              'mt-2 !text-sm !no-underline !text-black hover:underline text-center block',
-            divider: 'hidden',
-          },
-        }}
-        localization={{
-          variables: {
-            sign_in: {
-              email_label: '',
-              password_label: '',
-              button_label: 'log in',
-              social_provider_text: 'continue with {{provider}}',
-              link_text: 'I already have an account',
-              email_input_placeholder: 'email',
-              password_input_placeholder: 'password',
+      <AnimatedGradientBackground>
+        <PageLayout
+          className='right-4 !bg-transparent'
+          leftComponent={<BackButton />}
+          title={
+            <div className='text-center mb-8'>
+              <h1 className='title mb-3 bg-transparent'>
+                {view === 'sign_in' ? 'login' : 'create an account'}
+              </h1>
+              <p className='subtitle text-gray-500'>
+                {view === 'sign_in' ? '' : 'to get personalized experience'}
+              </p>
+            </div>
+          }
+        ></PageLayout>
+        <Auth
+          supabaseClient={supabase}
+          appearance={{
+            theme: ThemeSupa,
+            variables: {
+              default: {
+                colors: {
+                  defaultButtonBackground: 'transparent',
+                  inputBackground: 'transparent',
+                  inputBorder: 'black',
+                  inputText: 'black',
+                  anchorTextColor: 'black',
+                  messageText: 'black',
+                  dividerBackground: 'black',
+                  inputPlaceholder: 'rgba(0,0,0,0.6)',
+                },
+              },
             },
-            sign_up: {
-              email_label: '',
-              password_label: '',
-              button_label: 'create an account',
-              social_provider_text: 'continue with {{provider}}',
-              link_text: "I don't have an account",
-              email_input_placeholder: 'email',
-              password_input_placeholder: 'password',
+            className: {
+              container: 'flex gap-3',
+              button:
+                'w-full py-4 border !border-black !rounded-full text-sm font-medium hover:!bg-gray-50 transition-all !bg-transparent !text-black h-auto',
+              input:
+                'w-full px-6 py-4 !rounded-full !border !bg-transparent placeholder:!text-black/50 focus:!outline-none focus:!border-black transition-all h-auto',
+              label: 'hidden',
+              anchor:
+                'mt-2 !text-sm !no-underline !text-black hover:underline text-center block',
+              divider: 'hidden',
             },
-          },
-        }}
-        theme='default'
-        providers={['google', 'apple']}
-        redirectTo={`${typeof window !== 'undefined' ? window.location.origin : ''}/auth/callback`}
-      />
+          }}
+          localization={{
+            variables: {
+              sign_in: {
+                email_label: '',
+                password_label: '',
+                button_label: 'log in',
+                social_provider_text: 'continue with {{provider}}',
+                link_text: 'I already have an account',
+                email_input_placeholder: 'email',
+                password_input_placeholder: 'password',
+              },
+              sign_up: {
+                email_label: '',
+                password_label: '',
+                button_label: 'create an account',
+                social_provider_text: 'continue with {{provider}}',
+                link_text: "I don't have an account",
+                email_input_placeholder: 'email',
+                password_input_placeholder: 'password',
+              },
+            },
+          }}
+          // theme='default'
+          providers={['google', 'apple']}
+          redirectTo={`${typeof window !== 'undefined' ? window.location.origin : ''}/auth/callback`}
+        />
+      </AnimatedGradientBackground>
     </>
   )
 }

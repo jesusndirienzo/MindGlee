@@ -12,12 +12,12 @@ export default function Home() {
       animate={{ opacity: 1 }}
       transition={{ duration: 0.5, delay: 0.1 }}
     >
-      <div className='space-y-2'>
+      <div>
         <h1 className='landing-welcome'>mindglee</h1>
       </div>
 
-      <div className='flex flex-col items-center max-w-[320px] w-full gap-6 mt-1'>
-        <p className='landing-tagline'>
+      <div className='flex flex-col items-center max-w-[320px] w-full gap-6'>
+        <p className='landing-tagline mb-10'>
           social anxiety relief at your fingertips
         </p>
         <Link href='/anxiety-level?next=/quick-relief/exercises&from=quick-relief'>
