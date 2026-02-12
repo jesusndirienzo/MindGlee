@@ -13,12 +13,6 @@ const features = [
       'combine techniques from different disciplines into a path that fits your goals',
   },
   {
-    icon: BarChart3,
-    title: 'smart tracking',
-    description:
-      'real-time progress monitoring using standard clinical practices',
-  },
-  {
     icon: Zap,
     title: 'quick relief',
     description:
@@ -46,11 +40,9 @@ export default function MoreDetails() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
       >
-        <h2 className='landing-heading'>a holistic path to calm</h2>
         <p className='landing-body opacity-90'>
-          Mindglee blends multiple disciplines—clinical psychology, nutrition,
-          movement, and art therapy—into one personalized journey. You choose
-          the approaches that resonate with you.
+          Your personalized multidisciplinary journey through psychology,
+          nutrition, physical and art therapy, and spirituality.
         </p>
       </motion.div>
 
@@ -90,8 +82,8 @@ export default function MoreDetails() {
           </Button>
         </Link>
         <Link href='/login'>
-          <Button variant='whiteLink'>
-            I already have an account. Log me in
+          <Button className='w-full bg-color-main text-black subtitle'>
+            start 14 day free trial
           </Button>
         </Link>
       </motion.div>

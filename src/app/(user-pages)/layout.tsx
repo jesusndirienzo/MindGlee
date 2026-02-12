@@ -10,7 +10,7 @@ export default async function ProfilePagesLayout({
   const user = await getAuthenticatedUser()
   return (
     <MoodProvider>
-      <div className='h-screen flex flex-col'>
+      <div className='h-screen flex flex-col bg-color-main'>
         {user && <NavBar />}
 
         <main className='flex-1 overflow-hidden'>

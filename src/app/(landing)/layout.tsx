@@ -7,8 +7,12 @@ export default function LandingLayout({
   children: React.ReactNode
 }) {
   return (
-    <AnimatedGradientBackground className='min-h-screen w-full'>
-      {children}
-    </AnimatedGradientBackground>
+    <>
+      {/* <style>{`body { background-color: #90caee; }`}</style> */}
+
+      <AnimatedGradientBackground className='min-h-screen w-full'>
+        {children}
+      </AnimatedGradientBackground>
+    </>
   )
 }

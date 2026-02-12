@@ -14,7 +14,11 @@ export default function AnimatedGradientBackground({
 }: AnimatedGradientBackgroundProps) {
   return (
     <div className={className}>
-      <div className='fixed inset-0 -z-10'>
+      <div
+        className='fixed inset-0 -z-10'
+        style={{ backgroundColor: '#90caee' }}
+      >
+        {' '}
         <MeshGradient
           speed={0.3}
           distortion={0.5}
