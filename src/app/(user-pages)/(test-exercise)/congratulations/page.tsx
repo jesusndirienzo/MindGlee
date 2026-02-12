@@ -42,15 +42,15 @@ export default function CongratulationsPage() {
             {/* Top Section - Content */}
             <div className='flex flex-col items-center text-center flex-1 mt-30'>
               <h1 className='title mb-12'>congratulations!</h1>
-              <p className='body max-w-md'>
-                you have completed your breathing exercise
+              <p className='body max-w-md subtitle'>
+                you have completed your exercises
                 <br />
                 take a moment to notice how you feel
               </p>
             </div>
 
             {/* Bottom Section - CTA */}
-            <div className='w-full mb-[32px]'>
+            <div className='w-full mb-[400px]'>
               {isLoggedIn === null ? (
                 <div className='h-14' />
               ) : isLoggedIn ? (
