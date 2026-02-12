@@ -133,7 +133,7 @@ export default function SupportPage() {
       <div className='shrink-0 sticky bottom-0'>
         <FixedButton
           onClick={handleContinue}
-          disabled={selectedTopicIds.length === 0}
+          disabled={selectedTopicIds.length !== 3}
         >
           continue
         </FixedButton>
