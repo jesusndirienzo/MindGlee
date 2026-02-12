@@ -13,6 +13,7 @@ import {
 
 interface Topic {
   id: string
+  sanityId: string
   name: string
   title: string
 }
@@ -35,16 +36,18 @@ export default function SupportPage() {
 
       const response = await getSituationTopics()
       if (response.success && response.data) {
-        const orderedIds = [
-          'e3577820-3e7e-4d59-ab87-d2907c185dd5',
-          'a65038b9-60fa-41eb-aac6-78ac45c01cfc',
-          '70de01c9-970d-4811-b432-7a6995b7c498',
-          '5acbe0c7-316d-472e-a9c3-31fab612b83a',
-          'de762502-19d9-42ee-bb9c-914b1c28ac18',
+        // Sanity IDs
+        const orderedSanityIds = [
+          'd57b9ab9-c793-43d1-aaf4-75c8545caf7c', // Social Situations with a person or a group
+          '6c730125-da76-4448-a6da-f2acfdb2fb9f', // Speak or Being Center of Attention
+          '6f3caa73-f99b-44ec-a881-0b50d0f5a9eb', // Business situation / job interview / exam
+          '18cef551-3af0-49a8-83da-a9b65e11c94e', // Avoidance of social situations
+          '8f7fcf00-1deb-42cc-86a3-58e682369bce', // Interaction / expressing oneself
         ]
 
-        const filteredAndOrdered = orderedIds
-          .map((id) => response.data.find((t: Topic) => t.id === id))
+        // Mapping the topics by Sanity ID
+        const filteredAndOrdered = orderedSanityIds
+          .map((sId) => response.data.find((t: Topic) => t.sanityId === sId))
           .filter(Boolean) as Topic[]
 
         setTopics(filteredAndOrdered)
