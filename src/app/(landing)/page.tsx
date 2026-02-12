@@ -13,7 +13,7 @@ export default function Home() {
       transition={{ duration: 0.5, delay: 0.1 }}
     >
       <div className='space-y-2'>
-        <h1 className='font-serif text-4xl'>mindglee</h1>
+        <h1 className='landing-welcome'>mindglee</h1>
       </div>
 
       <div className='flex flex-col items-center max-w-[320px] w-full gap-6 mt-8'>

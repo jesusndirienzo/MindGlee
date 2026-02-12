@@ -88,7 +88,7 @@
   --logo-font-size-lg: 4.5rem;
   --logo-font-size-md: 3rem;
   --logo-letter-spacing: -0.05em;
-  --landing-welcome-font-size: 1.25rem;
+  --landing-welcome-font-size: 2rem;
   --landing-tagline-font-size: 1.5rem;
   --landing-tagline-letter-spacing: -0.05em;
   --landing-heading-font-size: 1.5rem;
@@ -97,9 +97,9 @@
   --landing-body-font-size: 1rem;
   --landing-body-font-weight: 400;
   --landing-body-line-height: 1.625;
-  --landing-feature-title-font-size: 1.125rem;
+  --landing-feature-title-font-size: 1.375rem;
   --landing-feature-title-font-weight: 400;
-  --landing-feature-desc-font-size: 0.875rem;
+  --landing-feature-desc-font-size: 0.9375rem;
   --landing-feature-desc-font-weight: 400;
   --font-size-title: 28px;
   --font-weight-title: 400;

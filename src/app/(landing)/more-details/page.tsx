@@ -30,7 +30,7 @@ export default function MoreDetails() {
           animate={{ opacity: 0, height: 0 }}
           transition={{ duration: 0.3 }}
         />
-        <h1 className='font-serif text-4xl'>mindglee</h1>
+        <h1 className='landing-welcome'>mindglee</h1>
       </motion.div>
 
       <motion.div
@@ -38,7 +38,7 @@ export default function MoreDetails() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
       >
-        <p className='opacity-90'>
+        <p className='opacity-90 subtitle'>
           Your personalized multidisciplinary journey through psychology,
           nutrition, physical and art therapy, and spirituality.
         </p>
@@ -56,7 +56,7 @@ export default function MoreDetails() {
             </div>
             <div>
               <h3 className='landing-feature-title'>{feature.title}</h3>
-              <p className='landing-feature-desc opacity-90'>
+              <p className='landing-feature-desc opacity-100'>
                 {feature.description}
               </p>
             </div>
