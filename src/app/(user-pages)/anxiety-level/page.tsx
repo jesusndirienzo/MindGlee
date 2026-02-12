@@ -38,7 +38,7 @@ export default function AnxietyLevelPage() {
       <div className='flex-shrink-0'>
         <PageLayout
           leftComponent={<BackButton />}
-          title={<h1 className='title mb-2'>how are you feeling now?</h1>}
+          title={<h1 className='title mb-5'>how are you feeling now?</h1>}
         />
       </div>
 

@@ -53,7 +53,7 @@ export default function AnxietyCard({
             flex items-center gap-4 cursor-pointer
             transition-all duration-300 ease-in-out
             ${isSelected && 'ring-1 shadow-lg scale-105 z-10'}
-            ${shouldBlur && 'opacity-20 scale-100'}
+            ${shouldBlur && 'opacity-50 scale-100'}
           `}
           style={{
             backgroundColor: level.bgColor,
