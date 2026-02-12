@@ -7,16 +7,14 @@ import { motion } from 'motion/react'
 export default function Home() {
   return (
     <motion.div
-      className='flex flex-col h-[90vh] w-full items-center justify-center gap-12 text-white text-center font-semibold drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)]'
+      className='flex flex-col h-[90vh] w-full items-center justify-center gap-12 text-white text-center drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)]'
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.5, delay: 0.1 }}
     >
-      <motion.div className='space-y-2' layoutId='title-container'>
-        <motion.h1 className='logo-lg' layoutId='title'>
-          mindglee
-        </motion.h1>
-      </motion.div>
+      <div className='space-y-2'>
+        <h1 className='font-serif text-4xl'>mindglee</h1>
+      </div>
 
       <div className='flex flex-col items-center max-w-[320px] w-full gap-6 mt-8'>
         <p className='landing-tagline'>

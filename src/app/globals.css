@@ -318,6 +318,7 @@
 .logo-lg {
   font-size: var(--logo-font-size-lg);
   letter-spacing: var(--logo-letter-spacing);
+  font-family: serif !important;
 }
 
 .logo-md {
