@@ -56,7 +56,7 @@ export default function FooterNavbar() {
                 swirl={0.2}
                 frame={419299.46600032836}
                 scale={1}
-                colors={['#CCB6E6', '#A6B1EC', '#98C8DA']}
+                colors={['#A6B1EC', '#98C8DA', '#9DDDD1']}
                 style={{
                   borderRadius: 'calc(infinity * 1px)',
                   boxShadow: '#00000033 0px 0px 4px 1px',
