@@ -168,6 +168,12 @@
   --breakpoint-desktop: 1024px;
   --breakpoint-large: 1280px;
   --breakpoint-xl: 1536px;
+  --bg-color-gradient: linear-gradient(
+    to bottom right,
+    #ccb6e6,
+    #a6b1ec,
+    #9dddd1
+  );
 }
 
 .dark {
