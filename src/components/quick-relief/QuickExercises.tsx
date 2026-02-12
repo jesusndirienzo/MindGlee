@@ -31,7 +31,7 @@ export function ExerciseCard({
           <h3 className='subtitle'>{name}</h3>
           <p className='body'>{duration}</p>
         </div>
-        <div className='flex-shrink-0 bg-white/30 rounded-full p-3 backdrop-blur-sm'>
+        <div className='shrink-0 bg-white/30 rounded-full p-3 backdrop-blur-sm'>
           {icon}
         </div>
       </div>

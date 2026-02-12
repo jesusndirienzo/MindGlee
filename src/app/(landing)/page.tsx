@@ -17,10 +17,10 @@ export default function Home() {
       </div>
 
       <div className='flex flex-col items-center max-w-[320px] w-full gap-6 mt-1'>
-        <p className='landing-tagline mb-3'>
+        <p className='landing-tagline'>
           social anxiety relief at your fingertips
         </p>
-        <Link href='/quick-relief'>
+        <Link href='/anxiety-level'>
           <Button className='bg-color-main text-black subtitle'>
             try quick relief now
           </Button>

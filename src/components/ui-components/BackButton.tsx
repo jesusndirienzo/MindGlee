@@ -24,9 +24,9 @@ export function BackButton({ fallbackRoute }: BackButtonProps) {
       variant='outline'
       size='icon'
       onClick={handleBack}
-      className='rounded-full h-9 w-9 border border-black hover:bg-gray-100 transition-colors'
+      className='rounded-full h-9 w-9 border border-stone-500 hover:bg-gray-100 transition-colors'
     >
-      <ArrowLeft className='h-6 w-6 text-black' />
+      <ArrowLeft className='h-6 w-6 text-stone-500' />
     </Button>
   )
 }

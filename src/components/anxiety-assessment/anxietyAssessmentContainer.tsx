@@ -46,7 +46,7 @@ export default function AnxietyAssessmentContainer({
 
   return (
     <div className='relative flex flex-col h-screen overflow-hidden'>
-      <div className='flex-shrink-0'>
+      <div className='shrink-0'>
         <PageLayout
           leftComponent={<BackButton />}
           title={
@@ -76,7 +76,7 @@ export default function AnxietyAssessmentContainer({
         </div>
       </div>
 
-      <div className='flex-shrink-0 sticky bottom-0'>
+      <div className='shrink-0 sticky bottom-0'>
         <FixedButton onClick={handleSubmit} disabled={isLoading}>
           {isLoading ? 'Saving...' : 'continue'}
         </FixedButton>

@@ -117,7 +117,7 @@ export default function ExerciseSelectPage() {
 
   return (
     <div className='relative flex flex-col h-screen overflow-hidden'>
-      <div className='flex-shrink-0'>
+      <div className='shrink-0'>
         <PageLayout
           leftComponent={<BackButton />}
           title={
@@ -133,7 +133,6 @@ export default function ExerciseSelectPage() {
 
       <div className='flex-1 overflow-y-auto overflow-x-hidden px-4 sm:px-6 pb-40'>
         <div className='w-full max-w-md mx-auto space-y-6'>
-          {/* Duration Selector - Solo 5min habilitado */}
           <div className='flex gap-3 justify-center'>
             {DURATIONS.map((duration) => (
               <Button
@@ -178,7 +177,7 @@ export default function ExerciseSelectPage() {
           </div>
         </div>
       </div>
-      <div className='flex-shrink-0 sticky bottom-0'>
+      <div className='shrink-0 sticky bottom-0'>
         <FixedButton onClick={handleStart} disabled={!selectedExerciseId}>
           start
         </FixedButton>

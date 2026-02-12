@@ -26,7 +26,7 @@ export const PageLayout: React.FC<PageLayoutProps> = ({
   }
 
   return (
-    <div className={`${styles.container} ${className}`}>
+    <div className={`${styles.container} ${className} relative`}>
       {/* Header with floating components */}
       {(leftComponent || rightComponent) && (
         <header className={styles.header}>
@@ -34,9 +34,17 @@ export const PageLayout: React.FC<PageLayoutProps> = ({
             <div className={styles.headerLeft}>{leftComponent}</div>
           )}
           {rightComponent && (
-            <div className={styles.headerRight}>{rightComponent}</div>
+            <div className={`${styles.headerRight} lg:hidden`}>
+              {rightComponent}
+            </div>
           )}
         </header>
+      )}
+
+      {rightComponent && (
+        <div className='hidden lg:block absolute top-4 left-4 z-10'>
+          {rightComponent}
+        </div>
       )}
 
       {(title || children) && (
