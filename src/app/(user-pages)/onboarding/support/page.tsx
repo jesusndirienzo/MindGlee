@@ -72,14 +72,14 @@ export default function SupportPage() {
 
   return (
     <div className='relative flex flex-col h-screen overflow-hidden'>
-      <div className='flex-shrink-0'>
+      <div className='shrink-0'>
         <PageLayout
           leftComponent={<BackButton />}
           title={
             <div className='px-4 sm:px-6'>
               <h1 className='title mb-2'>what would you like help with?</h1>
               <p className='secondary text-gray-500 text-sm sm:text-base'>
-                select up to 3 topics that resonate with you
+                choose the three things that worry you most
               </p>
             </div>
           }
@@ -109,7 +109,7 @@ export default function SupportPage() {
         </div>
       </div>
 
-      <div className='flex-shrink-0 sticky bottom-0'>
+      <div className='shrink-0 sticky bottom-0'>
         <FixedButton
           onClick={handleContinue}
           disabled={selectedTopicIds.length === 0}
