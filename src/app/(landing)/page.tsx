@@ -17,7 +17,7 @@ export default function Home() {
       </motion.div>
 
       <motion.div
-        className='flex flex-col max-w-[280px] sm:max-w-md'
+        className='flex flex-col max-w-70 sm:max-w-md'
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
       >

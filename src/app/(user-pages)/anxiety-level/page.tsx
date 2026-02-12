@@ -1,5 +1,8 @@
 'use client'
 
+export const dynamic = 'force-dynamic'
+
+import { Suspense } from 'react'
 import { useState } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import AnxietyCheck from '@/components/anxiety-level/AnxietyCheck'
@@ -8,7 +11,7 @@ import { FixedButton } from '@/components/ui-components/FixedButton'
 import PageLayout from '@/components/page-layout/PageLayout'
 import { BackButton } from '@/components/ui-components/BackButton'
 
-export default function AnxietyLevelPage() {
+function AnxietyLevelContent() {
   const router = useRouter()
   const searchParams = useSearchParams()
   const [selected, setSelected] = useState<AnxietyLevel | null>(null)
@@ -52,5 +55,13 @@ export default function AnxietyLevelPage() {
         </FixedButton>
       </div>
     </div>
+  )
+}
+
+export default function AnxietyLevelPage() {
+  return (
+    <Suspense fallback={<div>Carregando...</div>}>
+      <AnxietyLevelContent />
+    </Suspense>
   )
 }

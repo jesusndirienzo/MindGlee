@@ -1,17 +1,10 @@
-import { NavBar } from '@/components/layout/navbar'
-import { MoodProvider } from '@/contexts/MoodContext'
-import { getAuthenticatedUser } from '@/lib/auth'
-
 export default async function ProfilePagesLayout({
   children,
 }: {
   children: React.ReactNode
 }) {
-  const user = await getAuthenticatedUser()
   return (
     <div className='h-screen flex flex-col'>
-      {user && <NavBar />}
-
       <main className='flex-1 overflow-hidden'>
         <div>{children}</div>
       </main>
