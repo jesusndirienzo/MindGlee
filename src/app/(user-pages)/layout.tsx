@@ -1,6 +1,4 @@
-import { NavBar } from '@/components/layout/navbar'
 import { MoodProvider } from '@/contexts/MoodContext'
-import { getAuthenticatedUser } from '@/lib/auth'
 
 export default async function ProfilePagesLayout({
   children,
