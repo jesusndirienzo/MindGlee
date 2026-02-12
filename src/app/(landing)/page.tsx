@@ -16,8 +16,8 @@ export default function Home() {
         <h1 className='landing-welcome'>mindglee</h1>
       </div>
 
-      <div className='flex flex-col items-center max-w-[320px] w-full gap-6 mt-8'>
-        <p className='landing-tagline'>
+      <div className='flex flex-col items-center max-w-[320px] w-full gap-6 mt-1'>
+        <p className='landing-tagline mb-3'>
           social anxiety relief at your fingertips
         </p>
         <Link href='/quick-relief'>
