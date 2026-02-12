@@ -8,21 +8,21 @@ import { Compass, BarChart3, Zap } from 'lucide-react'
 const features = [
   {
     icon: Compass,
-    title: 'Custom Journeys',
+    title: 'custom journeys',
     description:
-      'Combine techniques from different disciplines into a path that fits your goals.',
+      'combine techniques from different disciplines into a path that fits your goals',
   },
   {
     icon: BarChart3,
-    title: 'Smart Tracking',
+    title: 'smart tracking',
     description:
-      'Real-time progress monitoring using standard clinical practices.',
+      'real-time progress monitoring using standard clinical practices',
   },
   {
     icon: Zap,
-    title: 'Quick Relief',
+    title: 'quick relief',
     description:
-      'Instant, science-based exercises for high-stress moments—no account needed.',
+      'instant, science-based exercises for high-stress moments—no account needed',
   },
 ]
 
@@ -46,7 +46,7 @@ export default function MoreDetails() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
       >
-        <h2 className='landing-heading'>A Holistic Path to Calm</h2>
+        <h2 className='landing-heading'>a holistic path to calm</h2>
         <p className='landing-body opacity-90'>
           Mindglee blends multiple disciplines—clinical psychology, nutrition,
           movement, and art therapy—into one personalized journey. You choose
@@ -81,12 +81,12 @@ export default function MoreDetails() {
       >
         <Link href='/quick-relief/exercises'>
           <Button className='w-full bg-color-main text-black subtitle'>
-            Try Quick Relief Now
+            try quick relief now
           </Button>
         </Link>
         <Link href='/login'>
           <Button className='w-full bg-color-main text-black subtitle'>
-            Start Your Journey
+            start your journey
           </Button>
         </Link>
         <Link href='/login'>
