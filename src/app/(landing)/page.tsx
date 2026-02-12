@@ -31,9 +31,7 @@ export default function Home() {
           </Button>
         </Link>
         <Link href='/login'>
-          <Button className='bg-color-main text-black subtitle'>
-            Log me in
-          </Button>
+          <Button className='bg-color-main text-black subtitle'>login</Button>
         </Link>
       </div>
     </motion.div>

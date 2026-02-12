@@ -3,7 +3,7 @@
 import { Button } from '@/components/ui/button'
 import Link from 'next/link'
 import { motion } from 'motion/react'
-import { Compass, BarChart3, Zap } from 'lucide-react'
+import { Compass, Zap } from 'lucide-react'
 
 const features = [
   {
@@ -22,17 +22,15 @@ const features = [
 
 export default function MoreDetails() {
   return (
-    <div className='flex flex-col min-h-screen items-center text-white text-center font-semibold drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)] px-6 py-12'>
-      <motion.div className='space-y-2' layoutId='title-container'>
+    <div className='flex flex-col min-h-screen items-center text-white text-center drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)] px-6 py-12'>
+      <motion.div className='space-y-16'>
         <motion.p
           className='landing-welcome'
           layoutId='welcome-text'
           animate={{ opacity: 0, height: 0 }}
           transition={{ duration: 0.3 }}
         />
-        <motion.h1 className='logo-md' layoutId='title'>
-          mindglee
-        </motion.h1>
+        <h1 className='font-serif text-4xl'>mindglee</h1>
       </motion.div>
 
       <motion.div
@@ -40,7 +38,7 @@ export default function MoreDetails() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
       >
-        <p className='landing-body opacity-90'>
+        <p className='opacity-90'>
           Your personalized multidisciplinary journey through psychology,
           nutrition, physical and art therapy, and spirituality.
         </p>
