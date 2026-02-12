@@ -1,0 +1,48 @@
+'use client'
+
+import { useState } from 'react'
+import { useRouter } from 'next/navigation'
+import AnxietyCheck from '@/components/anxiety-level/AnxietyCheck'
+import { AnxietyLevel } from '@/components/anxiety-level/AnxietyCard'
+import { FixedButton } from '@/components/ui-components/FixedButton'
+import PageLayout from '@/components/page-layout/PageLayout'
+import { BackButton } from '@/components/ui-components/BackButton'
+
+export default function AnxietyLevelPage() {
+  const router = useRouter()
+  const [selected, setSelected] = useState<AnxietyLevel | null>(null)
+
+  const handleContinue = () => {
+    if (selected) {
+      // Save to localStorage
+      const records = JSON.parse(
+        localStorage.getItem('anxiety_records') || '[]'
+      )
+      records.push({
+        level: selected.level,
+        levelId: selected.id,
+        timestamp: new Date().toISOString(),
+      })
+      localStorage.setItem('anxiety_records', JSON.stringify(records))
+    }
+  }
+
+  return (
+    <div className='relative flex flex-col h-screen overflow-hidden'>
+      <div className='flex-shrink-0'>
+        <PageLayout
+          leftComponent={<BackButton />}
+          title={<h1 className='title mb-2'>how are you feeling now?</h1>}
+        />
+      </div>
+
+      <div className='flex-1 overflow-y-auto overflow-x-hidden px-4 sm:px-6 mt-20'>
+        <AnxietyCheck selectedLevel={selected} onSelectLevel={setSelected} />
+      </div>
+
+      <div className='flex-shrink-0 sticky bottom-0'>
+        <FixedButton onClick={handleContinue}>continue</FixedButton>
+      </div>
+    </div>
+  )
+}
