@@ -69,7 +69,7 @@ export default function MoreDetails() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
       >
-        <Link href='/quick-relief/exercises'>
+        <Link href='/anxiety-level?next=/quick-relief/exercises&from=quick-relief'>
           <Button className='w-full bg-color-main text-black subtitle'>
             try quick relief now
           </Button>
