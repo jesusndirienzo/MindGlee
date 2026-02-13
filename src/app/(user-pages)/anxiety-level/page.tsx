@@ -38,7 +38,7 @@ function AnxietyLevelContent() {
 
   return (
     <div className='relative flex flex-col h-screen overflow-hidden'>
-      <div className='flex-shrink-0'>
+      <div className='shrink-0'>
         <PageLayout
           leftComponent={<BackButton />}
           title={<h1 className='title mb-5'>how are you feeling now?</h1>}
@@ -49,7 +49,7 @@ function AnxietyLevelContent() {
         <AnxietyCheck selectedLevel={selected} onSelectLevel={setSelected} />
       </div>
 
-      <div className='flex-shrink-0 sticky bottom-0'>
+      <div className='shrink-0 sticky bottom-0'>
         <FixedButton onClick={handleContinue} disabled={!selected}>
           continue
         </FixedButton>
