@@ -18,6 +18,7 @@ model User {
 
   // Relations
   anxietyLogs        AnxietyLog[]
+  journalEntries     JournalEntries[]
   journeyPreferences JourneyPreference[]
   quickReliefLogs    QuickReliefLog[]
   journeyLogs        JourneyLog[]
@@ -77,6 +78,12 @@ model QuickReliefLog {
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
+model JournalEntries {
+  id                String   @id @default(uuid())
+  userId            String
+
+  user   User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
 
 model JourneyLog {
   id               String   @id @default(uuid())

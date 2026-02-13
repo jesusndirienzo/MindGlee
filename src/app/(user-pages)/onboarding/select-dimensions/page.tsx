@@ -16,9 +16,10 @@ import {
   Dumbbell,
   Apple,
   HelpCircle,
+  LucideIcon,
 } from 'lucide-react'
 
-const iconMap: Record<string, any> = {
+const iconMap: Record<string, LucideIcon> = {
   'art therapy': Palette,
   'music therapy': Music,
   spirituality: Sparkles,
@@ -69,6 +70,7 @@ export default function DimensionSelectPage() {
   }, [supabase])
 
   const dimensionsWithUI = useMemo(() => {
+    // eslint-disable-next-line react-hooks/purity
     const shuffledColors = [...CARD_COLORS].sort(() => Math.random() - 0.5)
 
     return dbDimensions.map((dim, index) => ({
