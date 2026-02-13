@@ -16,11 +16,10 @@ export interface Exercise {
   icon: React.ReactNode
 }
 
-//Mock Up
-
+// Mock Up
 export const exercises: Exercise[] = [
   {
-    id: 'exercise-1',
+    id: 'breathing-4-4-4-4',
     name: 'deep breathing',
     description: 'Meditation and breathing exercises',
     icon: <Leaf className='w-5 h-5 text-white' />,
@@ -57,7 +56,8 @@ const CARD_COLORS = [
 const DURATIONS = ['1min', '5min', '10min'] as const
 type Duration = (typeof DURATIONS)[number]
 
-const ENABLED_EXERCISE_ID = 'exercise-1'
+// 🎯 MUDANÇA: ID do exercício habilitado
+const ENABLED_EXERCISE_ID = 'breathing-4-4-4-4'
 const ENABLED_DURATION: Duration = '1min'
 
 export interface SelectedExercise {
@@ -101,7 +101,13 @@ export default function ExerciseSelectPage() {
   const handleStart = () => {
     if (!selectedExerciseId) return
 
-    // Store selected exercise in localStorage
+    // Pegar nome do exercício
+    const selectedExercise = exercises.find(
+      (ex) => ex.id === selectedExerciseId
+    )
+    const exerciseName = selectedExercise?.name || 'Exercise'
+
+    // Salvar configuração do exercício em localStorage (para referência)
     localStorage.setItem(
       'selectedExercise',
       JSON.stringify({
@@ -109,10 +115,13 @@ export default function ExerciseSelectPage() {
         duration: selectedDuration,
       })
     )
-    console.log('Selected exercise:', selectedExerciseId)
 
-    // Navigate to exercise page or workout page
-    router.push('/breathing-exercise')
+    console.log('🚀 Starting exercise:', selectedExerciseId)
+
+    // 🎯 MUDANÇA PRINCIPAL: Ir para anxiety check "BEFORE"
+    router.push(
+      `/anxiety-level?type=before&exerciseId=${selectedExerciseId}&exerciseName=${encodeURIComponent(exerciseName)}&next=/breathing-exercise`
+    )
   }
 
   return (
@@ -177,6 +186,7 @@ export default function ExerciseSelectPage() {
           </div>
         </div>
       </div>
+
       <div className='shrink-0 sticky bottom-0'>
         <FixedButton onClick={handleStart} disabled={!selectedExerciseId}>
           start

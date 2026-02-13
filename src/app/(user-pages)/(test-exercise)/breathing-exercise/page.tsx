@@ -44,11 +44,6 @@ export default function BreathingExercisePage() {
     return phases[(currentIndex + 1) % phases.length]
   }, [])
 
-  // Prefetch destination
-  useEffect(() => {
-    router.prefetch('/quick-relief?complete=true')
-  }, [router])
-
   // Countdown timer
   useEffect(() => {
     if (!isRunning || isCompleted) return
@@ -66,23 +61,17 @@ export default function BreathingExercisePage() {
     return () => clearInterval(interval)
   }, [isRunning, isCompleted])
 
-  // Navigate after completion
   useEffect(() => {
     if (!isCompleted) return
 
     const timeout = setTimeout(() => {
-      router.replace('/anxiety-level?next=/congratulations')
+      router.replace(
+        '/anxiety-level?type=after&exerciseId=deep breathing&exerciseName=deep breathing&next=/congratulations'
+      )
     }, 800)
 
     return () => clearTimeout(timeout)
   }, [isCompleted, router])
-
-  // Redirect to congratulations when exercise ends
-  useEffect(() => {
-    if (!isRunning && timeRemaining === 0) {
-      router.push('/anxiety-level?next=/congratulations')
-    }
-  }, [isRunning, timeRemaining, router])
 
   // Breathing phase cycle
   useEffect(() => {
@@ -106,7 +95,7 @@ export default function BreathingExercisePage() {
         leftComponent={<BackButton />}
         title={
           <div>
-            <h1 className='title pb-4'>breathing exercise</h1>
+            <h1 className='title pb-4'>deep breathing</h1>
             <p className='body text-gray-500 sm:text-base'>
               follow the instructions to calm your mind
               <br />
