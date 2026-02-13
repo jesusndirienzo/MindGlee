@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import prisma from '@/lib/prisma'
 import { Gender, AgeRange } from '@prisma/client'
+import { UserWithSituations } from '../types'
 
 const ageMapping: Record<string, AgeRange> = {
   'Under 18': 'UNDER_18',
@@ -17,7 +18,7 @@ const reverseAgeMapping: Record<string, string> = Object.fromEntries(
   Object.entries(ageMapping).map(([key, value]) => [value, key])
 )
 
-function formatUserResponse(user: any) {
+function formatUserResponse(user: UserWithSituations | null ) {
   if (!user) return null
 
   // Extraemos la última evaluación (si existe) del array que devuelve Prisma
@@ -32,20 +33,16 @@ function formatUserResponse(user: any) {
     location: user.location,
     helpContext: user.helpContext,
     createdAt: user.createdAt,
-<<<<<<< HEAD
-    userSituations: user.situationTopics,
-=======
     // Transformar userSituations en un array de topics con metadata
-    situationTopics:
-      user.userSituations?.map((us: any) => ({
-        id: us.situationTopic.id,
-        sanityId: us.situationTopic.sanityId,
-        name: us.situationTopic.name,
-        title: us.situationTopic.title,
-        priority: us.priority,
-        anxietyLevel: us.anxietyLevel,
-      })) || [],
->>>>>>> main
+  situationTopics:
+  user.userSituations?.map((us) => ({ 
+    id: us.situationTopic.id,
+    sanityId: us.situationTopic.sanityId,
+    name: us.situationTopic.name,
+    title: us.situationTopic.title,
+    priority: us.priority,
+    anxietyLevel: us.anxietyLevel,
+  })) || [],
     dimensions: user.dimensions,
     // Los dos valores que querías de la tabla de Sarah
     anxietyLevel: lastAssessment?.anxietyLevel || null,
@@ -55,9 +52,6 @@ function formatUserResponse(user: any) {
 
 // Definimos los includes comunes para no repetir código
 const commonInclude = {
-<<<<<<< HEAD
-  userSituations: true,
-=======
   userSituations: {
     include: {
       situationTopic: true,
@@ -66,7 +60,6 @@ const commonInclude = {
       priority: 'asc' as const,
     },
   },
->>>>>>> main
   dimensions: true,
   anxietyAssessments: {
     orderBy: { createdAt: 'desc' as const },
@@ -93,14 +86,6 @@ export async function POST(request: Request) {
         name: name,
         ageRange: ageRange ? ageMapping[ageRange] : undefined,
         gender: gender as Gender,
-<<<<<<< HEAD
-        userSituations: topics
-          ? {
-              set: topics.map((id: string) => ({ id })),
-            }
-          : undefined,
-=======
->>>>>>> main
         dimensions: dimensions
           ? {
               set: dimensions.map((id: string) => ({ id })),
