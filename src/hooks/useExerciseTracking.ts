@@ -2,6 +2,7 @@
 
 import { usePostHog } from 'posthog-js/react'
 import { useState, useCallback, useEffect } from 'react'
+import { createQuickReliefLog } from '@/app/actions/quick-relief'
 
 export type AnxietyLevel =
   | 'very-low'
@@ -62,7 +63,7 @@ export function useExerciseTracking(userId?: string) {
   }, [])
 
   const saveSession = useCallback(
-    (data: {
+    async (data: {
       exerciseId: string
       exerciseName: string
       beforeLevel: AnxietyLevel
@@ -95,12 +96,34 @@ export function useExerciseTracking(userId?: string) {
           notes: data.notes,
         }
 
-        // 1. Save locally
+        // Map anxiety level to Prisma enum
+ const anxietyMap = {
+  'very-low': 'SCALE_2',
+  'low': 'SCALE_4',
+  'moderate': 'SCALE_5',
+  'high': 'SCALE_7',
+  'very-high': 'SCALE_9',
+} as const
+
+// 1. Save to database FIRST
+const dbResult = await createQuickReliefLog(
+  data.exerciseName,
+  1,
+  anxietyMap[data.afterLevel]
+)
+
+        if (!dbResult.success) {
+          console.error('❌ Failed to save to database:', dbResult.error)
+        } else {
+          console.log('✅ Saved to database:', dbResult.data)
+        }
+
+        // 2. Save locally
         const newSessions = [session, ...sessions].slice(0, MAX_SESSIONS)
         localStorage.setItem(STORAGE_KEY, JSON.stringify(newSessions))
         setSessions(newSessions)
 
-        // 2. Send to PostHog
+        // 3. Send to PostHog
         posthog?.capture('exercise_completed', {
           exercise_id: session.exerciseId,
           exercise_name: session.exerciseName,
@@ -114,7 +137,7 @@ export function useExerciseTracking(userId?: string) {
           context: session.context,
         })
 
-        // 3. Update user properties
+        // 4. Update user properties
         posthog?.setPersonProperties({
           last_exercise_date: session.timestamp,
           last_exercise_name: session.exerciseName,

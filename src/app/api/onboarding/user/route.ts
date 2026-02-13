@@ -18,7 +18,7 @@ const reverseAgeMapping: Record<string, string> = Object.fromEntries(
   Object.entries(ageMapping).map(([key, value]) => [value, key])
 )
 
-function formatUserResponse(user: UserWithSituations | null ) {
+function formatUserResponse(user: UserWithSituations | null) {
   if (!user) return null
 
   // Extraemos la última evaluación (si existe) del array que devuelve Prisma
@@ -34,15 +34,15 @@ function formatUserResponse(user: UserWithSituations | null ) {
     helpContext: user.helpContext,
     createdAt: user.createdAt,
     // Transformar userSituations en un array de topics con metadata
-  situationTopics:
-  user.userSituations?.map((us) => ({ 
-    id: us.situationTopic.id,
-    sanityId: us.situationTopic.sanityId,
-    name: us.situationTopic.name,
-    title: us.situationTopic.title,
-    priority: us.priority,
-    anxietyLevel: us.anxietyLevel,
-  })) || [],
+    situationTopics:
+      user.userSituations?.map((us) => ({
+        id: us.situationTopic.id,
+        sanityId: us.situationTopic.sanityId,
+        name: us.situationTopic.name,
+        title: us.situationTopic.title,
+        priority: us.priority,
+        anxietyLevel: us.anxietyLevel,
+      })) || [],
     dimensions: user.dimensions,
     // Los dos valores que querías de la tabla de Sarah
     anxietyLevel: lastAssessment?.anxietyLevel || null,
