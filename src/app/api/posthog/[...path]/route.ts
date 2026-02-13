@@ -27,6 +27,13 @@ export async function POST(
 
     console.log('✅ PostHog proxy response:', response.status)
 
+    // Handle 204 No Content - return empty response
+    if (response.status === 204) {
+      return new NextResponse(null, {
+        status: 204,
+      })
+    }
+
     return new NextResponse(data, {
       status: response.status,
       headers: {
@@ -60,6 +67,13 @@ export async function GET(
     const data = await response.text()
 
     console.log('✅ PostHog proxy response:', response.status)
+
+    // Handle 204 No Content - return empty response
+    if (response.status === 204) {
+      return new NextResponse(null, {
+        status: 204,
+      })
+    }
 
     return new NextResponse(data, {
       status: response.status,

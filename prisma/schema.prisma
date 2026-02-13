@@ -95,11 +95,14 @@ model QuickReliefLog {
 }
 
 model JournalEntries {
-  id                String   @id @default(uuid())
-  userId            String
+  id           String      @id @default(uuid())
+  userId       String
+  content      String?
+  journeyLogId String?
+  createdAt    DateTime    @default(now())
 
-user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-
+  user       User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  journeyLog JourneyLog? @relation(fields: [journeyLogId], references: [id])
 }
 
 model JourneyLog {
@@ -109,7 +112,8 @@ model JourneyLog {
   duration         Int?     
   completedAt      DateTime @default(now())
 
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user           User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  journalEntries JournalEntries[]
 }
 
 model AnxietyAssessment {

@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import prisma from '@/lib/prisma'
 import { Gender, AgeRange } from '@prisma/client'
+import { UserWithSituations } from '../types'
 
 const ageMapping: Record<string, AgeRange> = {
   'Under 18': 'UNDER_18',
@@ -17,7 +18,7 @@ const reverseAgeMapping: Record<string, string> = Object.fromEntries(
   Object.entries(ageMapping).map(([key, value]) => [value, key])
 )
 
-function formatUserResponse(user: any) {
+function formatUserResponse(user: UserWithSituations | null) {
   if (!user) return null
 
   // Extraemos la última evaluación (si existe) del array que devuelve Prisma
@@ -34,7 +35,7 @@ function formatUserResponse(user: any) {
     createdAt: user.createdAt,
     // Transformar userSituations en un array de topics con metadata
     situationTopics:
-      user.userSituations?.map((us: any) => ({
+      user.userSituations?.map((us) => ({
         id: us.situationTopic.id,
         sanityId: us.situationTopic.sanityId,
         name: us.situationTopic.name,
