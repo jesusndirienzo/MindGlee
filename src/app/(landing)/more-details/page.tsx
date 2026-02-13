@@ -72,12 +72,12 @@ export default function MoreDetails() {
         animate={{ opacity: 1 }}
       >
         <Link href='/anxiety-level?next=/quick-relief/exercises&from=quick-relief'>
-          <Button className='bg-color-main text-black subtitle border-color-main shadow-md/20'>
+          <Button className='w-full subtitle py-6 bg-transparent text-white font-semibold rounded-full border border-white/40 hover:bg-white hover:border-white/60 transition-all duration-300 shadow-lg hover:shadow-2xl hover:-translate-y-1'>
             try quick relief now
           </Button>
         </Link>
         <Link href='/login'>
-          <Button className='bg-color-main text-black subtitle border-color-main shadow-md/20'>
+          <Button className='w-full subtitle py-6 bg-transparent text-white font-semibold rounded-full border border-white/40 hover:bg-white hover:border-white/60 transition-all duration-300 shadow-lg hover:shadow-2xl hover:-translate-y-1'>
             start your journey
           </Button>
         </Link>
