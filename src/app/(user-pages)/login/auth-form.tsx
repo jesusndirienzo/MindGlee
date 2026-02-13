@@ -57,13 +57,15 @@ export default function AuthForm() {
       <AnimatedGradientBackground>
         <PageLayout
           className='right-4 !bg-transparent'
-          leftComponent={<BackButton />}
+          leftComponent={
+            <BackButton className='!border-white !text-white hover:!bg-white/10' />
+          }
           title={
             <div className='text-center mb-8'>
-              <h1 className='title mb-3 bg-transparent'>
+              <h1 className='title mb-3 bg-transparent text-white'>
                 {view === 'sign_in' ? 'login' : 'create an account'}
               </h1>
-              <p className='subtitle text-gray-500'>
+              <p className='subtitle text-white'>
                 {view === 'sign_in' ? '' : 'to get personalized experience'}
               </p>
             </div>
@@ -76,26 +78,26 @@ export default function AuthForm() {
             variables: {
               default: {
                 colors: {
-                  defaultButtonBackground: 'transparent',
+                  defaultButtonBackground: 'white',
                   inputBackground: 'transparent',
-                  inputBorder: 'black',
-                  inputText: 'black',
-                  anchorTextColor: 'black',
-                  messageText: 'black',
-                  dividerBackground: 'black',
-                  inputPlaceholder: 'rgba(0,0,0,0.6)',
+                  inputBorder: 'white',
+                  inputText: 'white',
+                  anchorTextColor: 'white',
+                  messageText: 'white',
+                  dividerBackground: 'white',
+                  inputPlaceholder: 'white',
                 },
               },
             },
             className: {
               container: 'flex gap-3',
               button:
-                'w-full py-4 border !border-black !rounded-full text-sm font-medium hover:!bg-gray-50 transition-all !bg-transparent !text-black h-auto',
+                'w-full py-4 border !border-white !rounded-full text-sm font-medium hover:!bg-gray-50 transition-all !bg-transparent !text-white h-auto',
               input:
-                'w-full px-6 py-4 !rounded-full !border !bg-transparent placeholder:!text-black/50 focus:!outline-none focus:!border-black transition-all h-auto',
+                'w-full px-6 py-4 !rounded-full !border !bg-transparent placeholder:!text-white/50 focus:!outline-none focus:!border-white transition-all h-auto',
               label: 'hidden',
               anchor:
-                'mt-2 !text-sm !no-underline !text-black hover:underline text-center block',
+                'mt-2 !text-sm !no-underline !text-white hover:underline text-center block',
               divider: 'hidden',
             },
           }}

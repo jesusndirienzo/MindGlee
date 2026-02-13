@@ -6,9 +6,10 @@ import { ArrowLeft } from 'lucide-react'
 
 interface BackButtonProps {
   fallbackRoute?: string
+  className?: string
 }
 
-export function BackButton({ fallbackRoute }: BackButtonProps) {
+export function BackButton({ fallbackRoute, className }: BackButtonProps) {
   const router = useRouter()
 
   const handleBack = () => {
@@ -24,9 +25,9 @@ export function BackButton({ fallbackRoute }: BackButtonProps) {
       variant='outline'
       size='icon'
       onClick={handleBack}
-      className='rounded-full h-9 w-9 border border-stone-500 hover:bg-gray-100 transition-colors'
+      className={`rounded-full h-9 w-9 border border-stone-500 hover:bg-gray-100 transition-colors ${className || ''}`}
     >
-      <ArrowLeft className='h-6 w-6 text-stone-500' />
+      <ArrowLeft className={`h-6 w-6 text-stone-500 ${className || ''}`} />
     </Button>
   )
 }
