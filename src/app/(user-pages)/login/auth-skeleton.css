@@ -19,6 +19,15 @@
   font-size: 16px !important;
 }
 
+button[type='submit'] {
+  background-color: var(--bg-color-main) !important;
+}
+
+/* Override any hover states */
+button[type='submit']:hover {
+  background-color: var(--bg-color-main) !important;
+}
+
 /* Target all inputs and buttons inside auth container */
 input[type='email'],
 input[type='password'],

@@ -92,7 +92,7 @@ export default function AuthForm() {
             className: {
               container: 'flex gap-3',
               button:
-                'w-full !bg-white/5 py-4 border !border-white !rounded-full font-medium transition-all !bg-transparent !text-white h-auto placeholder:!text-base text-shadow-sm/15',
+                'w-full py-4 border !border-white !rounded-full font-medium transition-all !text-black h-auto placeholder:!text-base !bg-color-main shadow-md/20',
               input:
                 'w-full !bg-white/5 px-6 py-4 !rounded-full !border !bg-transparent placeholder:!text-white/90 focus:!outline-none focus:!border-white transition-all h-auto text-shadow-md/20 !border-white',
               label: 'hidden',
