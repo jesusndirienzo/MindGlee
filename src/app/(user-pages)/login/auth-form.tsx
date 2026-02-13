@@ -58,7 +58,10 @@ export default function AuthForm() {
         <PageLayout
           className='right-4 !bg-transparent'
           leftComponent={
-            <BackButton className='!border-white !text-white hover:!bg-white/10 drop-shadow-md' />
+            <BackButton
+              fallbackRoute='/'
+              className='!border-white !text-white hover:!bg-white/10 drop-shadow-md'
+            />
           }
           title={
             <div className='text-center mb-8'>

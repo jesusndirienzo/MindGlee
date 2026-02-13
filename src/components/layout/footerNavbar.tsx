@@ -16,7 +16,7 @@ export default function FooterNavbar() {
   const isJourneyPage = pathname === '/your-journey'
 
   const handleQuickReliefClick = () => {
-    router.push('/anxiety-level?next=/quick-relief/exercises&from=quick-relief')
+    router.push('/quick-relief/exercises')
   }
 
   return (

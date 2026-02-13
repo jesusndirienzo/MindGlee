@@ -32,7 +32,16 @@ function formatUserResponse(user: any) {
     location: user.location,
     helpContext: user.helpContext,
     createdAt: user.createdAt,
-    situationTopics: user.situationTopics,
+    // Transformar userSituations en un array de topics con metadata
+    situationTopics:
+      user.userSituations?.map((us: any) => ({
+        id: us.situationTopic.id,
+        sanityId: us.situationTopic.sanityId,
+        name: us.situationTopic.name,
+        title: us.situationTopic.title,
+        priority: us.priority,
+        anxietyLevel: us.anxietyLevel,
+      })) || [],
     dimensions: user.dimensions,
     // Los dos valores que querías de la tabla de Sarah
     anxietyLevel: lastAssessment?.anxietyLevel || null,
@@ -42,7 +51,14 @@ function formatUserResponse(user: any) {
 
 // Definimos los includes comunes para no repetir código
 const commonInclude = {
-  situationTopics: true,
+  userSituations: {
+    include: {
+      situationTopic: true,
+    },
+    orderBy: {
+      priority: 'asc' as const,
+    },
+  },
   dimensions: true,
   anxietyAssessments: {
     orderBy: { createdAt: 'desc' as const },
@@ -62,29 +78,48 @@ export async function POST(request: Request) {
       )
     }
 
-    const updatedUser = await prisma.user.update({
+    // Actualizar datos básicos del usuario
+    await prisma.user.update({
       where: { id: userId },
       data: {
         name: name,
         ageRange: ageRange ? ageMapping[ageRange] : undefined,
         gender: gender as Gender,
-        situationTopics: topics
-          ? {
-              set: topics.map((id: string) => ({ id })),
-            }
-          : undefined,
         dimensions: dimensions
           ? {
               set: dimensions.map((id: string) => ({ id })),
             }
           : undefined,
       },
+    })
+
+    // Si se enviaron topics, actualizar la tabla pivot UserSituation
+    if (topics && Array.isArray(topics) && topics.length > 0) {
+      // Primero, eliminar todas las situaciones existentes del usuario
+      await prisma.userSituation.deleteMany({
+        where: { userId },
+      })
+
+      // Después, crear las nuevas relaciones en la tabla pivot
+      await prisma.userSituation.createMany({
+        data: topics.map((topicId: string, index: number) => ({
+          userId,
+          situationTopicId: topicId,
+          priority: index + 1, // La prioridad se basa en el orden del array (1, 2, 3...)
+          anxietyLevel: null, // Puedes cambiar esto si recibes anxietyLevel desde el frontend
+        })),
+      })
+    }
+
+    // Obtener el usuario actualizado con todas sus relaciones
+    const updatedUser = await prisma.user.findUnique({
+      where: { id: userId },
       include: commonInclude,
     })
 
     return NextResponse.json(formatUserResponse(updatedUser))
   } catch (error) {
-    console.error(error)
+    console.error('Error updating user:', error)
     return NextResponse.json({ error: 'Error updating user' }, { status: 500 })
   }
 }
@@ -108,7 +143,7 @@ export async function GET(request: Request) {
 
     return NextResponse.json(allUsers.map(formatUserResponse))
   } catch (error) {
-    console.error(error)
+    console.error('Error fetching users:', error)
     return NextResponse.json({ error: 'Error fetching users' }, { status: 500 })
   }
 }

@@ -20,7 +20,7 @@ export default function Home() {
         <p className='landing-tagline mb-10 text-shadow-md/20'>
           social anxiety relief at your fingertips
         </p>
-        <Link href='/anxiety-level?next=/quick-relief/exercises&from=quick-relief'>
+        <Link href='/quick-relief/exercises'>
           <Button className='bg-color-main text-black subtitle border-color-main shadow-md/20'>
             try quick relief now
           </Button>
