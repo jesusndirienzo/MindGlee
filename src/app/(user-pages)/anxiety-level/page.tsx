@@ -138,7 +138,7 @@ function AnxietyLevelContent() {
 
   return (
     <div className='relative flex flex-col h-screen overflow-hidden'>
-      <div className='flex-shrink-0'>
+      <div className='shrink-0'>
         <PageLayout
           leftComponent={<BackButton />}
           title={<h1 className='title mb-5'>{getTitle()}</h1>}
@@ -163,9 +163,9 @@ function AnxietyLevelContent() {
         )}
       </div>
 
-      <div className='flex-shrink-0 sticky bottom-0'>
-        <FixedButton onClick={handleContinue} disabled={!selected || saving}>
-          {saving ? 'saving...' : 'continue'}
+      <div className='shrink-0 sticky bottom-0'>
+        <FixedButton onClick={handleContinue} disabled={!selected}>
+          continue
         </FixedButton>
       </div>
     </div>

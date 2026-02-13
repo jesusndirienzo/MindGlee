@@ -15,6 +15,28 @@ export async function getSituationTopics() {
   }
 }
 
+// New fetcher to get only the topics selected by the user in order
+export async function getUserSelectedTopics(userId: string) {
+  try {
+    const userSituations = await prisma.userSituation.findMany({
+      where: { userId },
+      orderBy: { priority: 'asc' },
+      include: { situationTopic: true },
+    })
+
+    const topics = userSituations.map((us) => ({
+      ...us.situationTopic,
+      priority: us.priority,
+      anxietyLevel: us.anxietyLevel,
+    }))
+
+    return { success: true, data: topics }
+  } catch (error) {
+    console.error('Error fetching user selected topics:', error)
+    return { success: false, error: 'Failed to fetch user topics' }
+  }
+}
+
 export async function getDimensions() {
   try {
     const dimensions = await prisma.dimension.findMany()
@@ -42,17 +64,58 @@ export async function updateBasicProfile(
   return user
 }
 
+// Updated to use the new UserSituation pivot table
 export async function saveUserSituations(userId: string, topicIds: string[]) {
-  const user = await prisma.user.update({
-    where: { id: userId },
-    data: {
-      situationTopics: {
-        set: topicIds.map((id) => ({ id })),
+  try {
+    // 1. Delete existing selections for this user to avoid conflicts
+    await prisma.userSituation.deleteMany({
+      where: { userId },
+    })
+
+    // 2. Create the new relations with priority metadata
+    const user = await prisma.user.update({
+      where: { id: userId },
+      data: {
+        userSituations: {
+          create: topicIds.map((id, index) => ({
+            situationTopicId: id,
+            priority: index + 1, // Store 1, 2, 3
+          })),
+        },
       },
-    },
-  })
-  revalidatePath('/onboarding/support')
-  return user
+    })
+
+    revalidatePath('/onboarding/support')
+    return { success: true, data: user }
+  } catch (error) {
+    console.error('Error saving user situations:', error)
+    return { success: false, error: 'Failed to save situations' }
+  }
+}
+
+// New action to update the anxiety level for a specific topic
+export async function updateSituationAnxiety(
+  userId: string,
+  topicId: string,
+  level: number
+) {
+  try {
+    await prisma.userSituation.update({
+      where: {
+        userId_situationTopicId: {
+          userId,
+          situationTopicId: topicId,
+        },
+      },
+      data: {
+        anxietyLevel: level,
+      },
+    })
+    return { success: true }
+  } catch (error) {
+    console.error('Error updating anxiety level:', error)
+    return { success: false }
+  }
 }
 
 export async function saveUserDimensions(
