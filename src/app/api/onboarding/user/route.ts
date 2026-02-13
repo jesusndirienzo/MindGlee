@@ -32,7 +32,7 @@ function formatUserResponse(user: any) {
     location: user.location,
     helpContext: user.helpContext,
     createdAt: user.createdAt,
-    situationTopics: user.situationTopics,
+    userSituations: user.situationTopics,
     dimensions: user.dimensions,
     // Los dos valores que querías de la tabla de Sarah
     anxietyLevel: lastAssessment?.anxietyLevel || null,
@@ -42,7 +42,7 @@ function formatUserResponse(user: any) {
 
 // Definimos los includes comunes para no repetir código
 const commonInclude = {
-  situationTopics: true,
+  userSituations: true,
   dimensions: true,
   anxietyAssessments: {
     orderBy: { createdAt: 'desc' as const },
@@ -68,7 +68,7 @@ export async function POST(request: Request) {
         name: name,
         ageRange: ageRange ? ageMapping[ageRange] : undefined,
         gender: gender as Gender,
-        situationTopics: topics
+        userSituations: topics
           ? {
               set: topics.map((id: string) => ({ id })),
             }
