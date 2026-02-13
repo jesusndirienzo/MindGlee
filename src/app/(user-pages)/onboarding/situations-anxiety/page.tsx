@@ -8,12 +8,16 @@ import { BackButton } from '@/components/ui-components/BackButton'
 import { FixedButton } from '@/components/ui-components/FixedButton'
 import AnxietyCheck from '@/components/anxiety-level/AnxietyCheck'
 import { AnxietyLevel } from '@/components/anxiety-level/AnxietyCard'
-import { getSituationTopics } from '@/app/actions/onboarding'
+import {
+  getUserSelectedTopics,
+  updateSituationAnxiety,
+} from '@/app/actions/onboarding'
 
 interface Topic {
   id: string
   title: string
   sanityId: string
+  priority: number
 }
 
 function SituationsAnxietyContent() {
@@ -21,20 +25,13 @@ function SituationsAnxietyContent() {
   const searchParams = useSearchParams()
   const supabase = createClient()
 
+  // Get the current step from URL (1, 2, or 3)
   const step = parseInt(searchParams.get('step') || '1')
 
-  // CAMBIO AQUÍ: Datos de prueba iniciales para evitar el loading infinito
-  const [topics, setTopics] = useState<Topic[]>([
-    {
-      id: '1',
-      title: 'Social Situations with a person or a group',
-      sanityId: 's1',
-    },
-    { id: '2', title: 'interaction / expressing oneself', sanityId: 's2' },
-    { id: '3', title: 'speak or being center of attention', sanityId: 's3' },
-  ])
+  const [userId, setUserId] = useState<string | null>(null)
+  const [topics, setTopics] = useState<Topic[]>([])
   const [selectedLevel, setSelectedLevel] = useState<AnxietyLevel | null>(null)
-  const [isLoading, setIsLoading] = useState(false) // CAMBIO AQUÍ: Empezamos en false
+  const [isLoading, setIsLoading] = useState(true)
 
   useEffect(() => {
     const loadUserTopics = async () => {
@@ -43,9 +40,11 @@ function SituationsAnxietyContent() {
           data: { user },
         } = await supabase.auth.getUser()
         if (!user) return
+        setUserId(user.id)
 
-        const response = await getSituationTopics()
-        if (response.success && response.data && response.data.length > 0) {
+        // Fetch SituationTopics previously selected in SupportPage, ordered by priority
+        const response = await getUserSelectedTopics(user.id)
+        if (response.success && response.data) {
           setTopics(response.data as Topic[])
         }
       } catch (error) {
@@ -57,16 +56,25 @@ function SituationsAnxietyContent() {
     loadUserTopics()
   }, [supabase])
 
+  // Get the specific SituationTopic for the current step
   const currentTopic = topics[step - 1]
 
-  const handleContinue = () => {
-    if (!selectedLevel) return
+  const handleContinue = async () => {
+    if (!selectedLevel || !userId || !currentTopic) return
 
-    if (step < 3) {
-      setSelectedLevel(null)
-      router.push(`/onboarding/situations-anxiety?step=${step + 1}`)
-    } else {
-      router.push('/onboarding/select-dimensions')
+    try {
+      // Store the anxiety level (1-5) for the current topic in the DB
+      await updateSituationAnxiety(userId, currentTopic.id, selectedLevel.level)
+
+      // Navigate to the next step or the next page in the onboarding flow
+      if (step < topics.length) {
+        setSelectedLevel(null) // Reset selection for the next topic
+        router.push(`/onboarding/situations-anxiety?step=${step + 1}`)
+      } else {
+        router.push('/onboarding/select-dimensions')
+      }
+    } catch (error) {
+      console.error('Error saving anxiety level:', error)
     }
   }
 
