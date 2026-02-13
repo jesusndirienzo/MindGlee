@@ -6,8 +6,9 @@ const LEVELS: AnxietyLevel[] = [
   {
     id: 'everything-ok',
     level: 1,
-    label: 'everything is a-ok!',
-    description: 'I feel calm and in control',
+    label: 'I feel calm and in control',
+    description:
+      'I’m the calmest I’ve ever been! I’m smiling and feeling happy!',
     svgPath: '/emoji-1.svg',
     color: '#C2E3A8',
     bgColor: '#C2E3A880',
@@ -15,8 +16,8 @@ const LEVELS: AnxietyLevel[] = [
   {
     id: 'mildly-worried',
     level: 2,
-    label: "I'm midly worried",
-    description: 'I feel slightly anxious',
+    label: 'I feel slightly anxious',
+    description: "things are bothering me, but I'm coping",
     svgPath: '/emoji-2.svg',
     color: '#DEE3A8',
     bgColor: '#DEE3A880',
@@ -24,8 +25,9 @@ const LEVELS: AnxietyLevel[] = [
   {
     id: 'moderately-worried',
     level: 3,
-    label: "I'm moderately worried",
-    description: 'I feel moderately anxious',
+    label: 'I feel moderately anxious',
+    description:
+      'easy things are becoming difficult, I may need some extra self-care strategies',
     svgPath: '/emoji-3.svg',
     color: '#FED287',
     bgColor: '#FED28780',
@@ -33,8 +35,8 @@ const LEVELS: AnxietyLevel[] = [
   {
     id: 'out-of-control',
     level: 4,
-    label: "I'm feeling more out of control",
-    description: 'I feel very anxious',
+    label: 'I feel very anxious',
+    description: "I'm unable to do things the way I usually do them",
     svgPath: '/emoji-4.svg',
     color: '#FEBB9A',
     bgColor: '#FEBB9A80',
@@ -42,8 +44,8 @@ const LEVELS: AnxietyLevel[] = [
   {
     id: 'not-functioning',
     level: 5,
-    label: "I'm not functioning anymore",
-    description: 'I feel overwhelmed',
+    label: 'I feel overwhelmed',
+    description: "I'm feeling disconnected from reality",
     svgPath: '/emoji-5.svg',
     color: '#F7ADAF',
     bgColor: '#F7ADAF80',
