@@ -1,15 +1,18 @@
 'use client'
 
-import AnimatedImageBackground from '@/components/AnimatedImageBackground'
-
+import AnimatedGradientBackground from '@/components/AnimatedGradientBackground'
 export default function LandingLayout({
   children,
 }: {
   children: React.ReactNode
 }) {
   return (
-    <AnimatedImageBackground className='min-h-screen w-full'>
-      {children}
-    </AnimatedImageBackground>
+    <>
+      {/* <style>{`body { background-color: #90caee; }`}</style> */}
+
+      <AnimatedGradientBackground className='min-h-screen w-full'>
+        {children}
+      </AnimatedGradientBackground>
+    </>
   )
 }

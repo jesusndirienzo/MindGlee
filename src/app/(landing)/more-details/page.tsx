@@ -3,42 +3,34 @@
 import { Button } from '@/components/ui/button'
 import Link from 'next/link'
 import { motion } from 'motion/react'
-import { Compass, BarChart3, Zap } from 'lucide-react'
+import { Compass, Zap } from 'lucide-react'
 
 const features = [
   {
     icon: Compass,
-    title: 'Custom Journeys',
+    title: 'custom journeys',
     description:
-      'Combine techniques from different disciplines into a path that fits your goals.',
-  },
-  {
-    icon: BarChart3,
-    title: 'Smart Tracking',
-    description:
-      'Real-time progress monitoring using standard clinical practices.',
+      'combine techniques from different disciplines into a path that fits your goals',
   },
   {
     icon: Zap,
-    title: 'Quick Relief',
+    title: 'quick relief',
     description:
-      'Instant, science-based exercises for high-stress moments—no account needed.',
+      'instant, science-based exercises for high-stress moments—no account needed',
   },
 ]
 
 export default function MoreDetails() {
   return (
-    <div className='flex flex-col min-h-screen items-center text-white text-center font-semibold drop-shadow-[0_2px_8px_rgba(0,0,0,0.5)] px-6 py-12'>
-      <motion.div className='space-y-2' layoutId='title-container'>
+    <div className='flex flex-col min-h-screen items-center text-white text-center px-6 py-12'>
+      <motion.div className='space-y-16'>
         <motion.p
           className='landing-welcome'
           layoutId='welcome-text'
           animate={{ opacity: 0, height: 0 }}
           transition={{ duration: 0.3 }}
         />
-        <motion.h1 className='logo-md' layoutId='title'>
-          mindglee
-        </motion.h1>
+        <h1 className='landing-welcome text-shadow-md/30'>mindglee</h1>
       </motion.div>
 
       <motion.div
@@ -46,11 +38,9 @@ export default function MoreDetails() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
       >
-        <h2 className='landing-heading'>A Holistic Path to Calm</h2>
-        <p className='landing-body opacity-90'>
-          Mindglee blends multiple disciplines—clinical psychology, nutrition,
-          movement, and art therapy—into one personalized journey. You choose
-          the approaches that resonate with you.
+        <p className='subtitle text-shadow-md/15'>
+          Your personalized multidisciplinary journey through psychology,
+          nutrition, physical and art therapy, and spirituality.
         </p>
       </motion.div>
 
@@ -65,8 +55,10 @@ export default function MoreDetails() {
               <feature.icon className='w-5 h-5' />
             </div>
             <div>
-              <h3 className='landing-feature-title'>{feature.title}</h3>
-              <p className='landing-feature-desc opacity-90'>
+              <h3 className='subtitle text-shadow-md/15 mb-2'>
+                {feature.title}
+              </h3>
+              <p className='landing-feature-desc text-shadow-md/15'>
                 {feature.description}
               </p>
             </div>
@@ -79,19 +71,19 @@ export default function MoreDetails() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
       >
-        <Link href='/quick-relief/exercises'>
-          <Button className='w-full bg-color-main text-black subtitle'>
-            Try Quick Relief Now
+        <Link href='/anxiety-level?next=/quick-relief/exercises&from=quick-relief'>
+          <Button className='bg-color-main text-black subtitle border-color-main shadow-md/20'>
+            try quick relief now
           </Button>
         </Link>
         <Link href='/login'>
-          <Button className='w-full bg-color-main text-black subtitle'>
-            Start Your Journey
+          <Button className='bg-color-main text-black subtitle border-color-main shadow-md/20'>
+            start your journey
           </Button>
         </Link>
         <Link href='/login'>
-          <Button variant='whiteLink'>
-            I already have an account. Log me in
+          <Button className='bg-color-main text-black subtitle border-color-main shadow-md/20'>
+            start 14 day free trial
           </Button>
         </Link>
       </motion.div>
