@@ -94,7 +94,7 @@ function SituationsAnxietyContent() {
           title={
             <div className='px-4 sm:px-6'>
               <h1 className='title mb-2'>
-                How anxious do you feel in {currentTopic.title.toLowerCase()}?
+                how anxious do you feel in {currentTopic.title.toLowerCase()}?
               </h1>
             </div>
           }
