@@ -31,7 +31,7 @@ export default function Home() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
       >
-        <Link href='/anxiety-level?next=/quick-relief/exercises&from=quick-relief'>
+        <Link href='/quick-relief/exercises'>
           <Button className='w-full bg-color-main text-black subtitle'>
             Try Quick Relief Now
           </Button>

@@ -8,7 +8,7 @@ import { useRouter, useSearchParams } from 'next/navigation'
 import {
   useExerciseTracking,
   type AnxietyLevel as TrackingLevel,
-} from '@/app/hooks/useExerciseTracking'
+} from '@/hooks/useExerciseTracking'
 import AnxietyCheck from '@/components/anxiety-level/AnxietyCheck'
 import { AnxietyLevel } from '@/components/anxiety-level/AnxietyCard'
 import { FixedButton } from '@/components/ui-components/FixedButton'

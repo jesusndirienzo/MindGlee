@@ -1,8 +1,9 @@
 import type { Metadata } from 'next'
-
 import './globals.css'
 import { Toaster } from 'sonner'
 import { AppDesignWrapper } from '@/components/app-wrapper/AppDesignWrapper'
+import { PostHogProvider, PostHogPageView } from '@/providers/PostHogProvider'
+import { Suspense } from 'react'
 
 export const metadata: Metadata = {
   title: 'MindGlee',
@@ -17,10 +18,15 @@ export default function RootLayout({
   return (
     <html lang='es'>
       <body className='bg-color-main h-screen overflow-hidden'>
-        <AppDesignWrapper>
-          <main>{children}</main>
-        </AppDesignWrapper>
-        <Toaster />
+        <PostHogProvider>
+          <Suspense fallback={null}>
+            <PostHogPageView />
+          </Suspense>
+          <AppDesignWrapper>
+            <main>{children}</main>
+          </AppDesignWrapper>
+          <Toaster />
+        </PostHogProvider>
       </body>
     </html>
   )
