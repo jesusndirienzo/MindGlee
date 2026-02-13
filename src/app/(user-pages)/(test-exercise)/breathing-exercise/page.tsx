@@ -44,11 +44,6 @@ export default function BreathingExercisePage() {
     return phases[(currentIndex + 1) % phases.length]
   }, [])
 
-  // Prefetch destination
-  useEffect(() => {
-    router.prefetch('/quick-relief?complete=true')
-  }, [router])
-
   // Countdown timer
   useEffect(() => {
     if (!isRunning || isCompleted) return
@@ -66,23 +61,19 @@ export default function BreathingExercisePage() {
     return () => clearInterval(interval)
   }, [isRunning, isCompleted])
 
-  // Navigate after completion
+  // Navigate after completion → IR PARA ANXIETY CHECK "AFTER"
   useEffect(() => {
     if (!isCompleted) return
 
     const timeout = setTimeout(() => {
-      router.replace('/anxiety-level?next=/congratulations')
+      // 🎯 MUDANÇA: Ir para anxiety check "AFTER"
+      router.replace(
+        '/anxiety-level?type=after&exerciseId=breathing-4-4-4-4&exerciseName=Box Breathing&next=/congratulations'
+      )
     }, 800)
 
     return () => clearTimeout(timeout)
   }, [isCompleted, router])
-
-  // Redirect to congratulations when exercise ends
-  useEffect(() => {
-    if (!isRunning && timeRemaining === 0) {
-      router.push('/anxiety-level?next=/congratulations')
-    }
-  }, [isRunning, timeRemaining, router])
 
   // Breathing phase cycle
   useEffect(() => {
