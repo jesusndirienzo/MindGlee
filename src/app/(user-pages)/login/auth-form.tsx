@@ -58,11 +58,11 @@ export default function AuthForm() {
         <PageLayout
           className='right-4 !bg-transparent'
           leftComponent={
-            <BackButton className='!border-white !text-white hover:!bg-white/10' />
+            <BackButton className='!border-white !text-white hover:!bg-white/10 drop-shadow-md' />
           }
           title={
             <div className='text-center mb-8'>
-              <h1 className='title mb-3 bg-transparent text-white'>
+              <h1 className='title mb-3 bg-transparent text-white text-shadow-md/20'>
                 {view === 'sign_in' ? 'login' : 'create an account'}
               </h1>
               <p className='subtitle text-white'>
@@ -92,12 +92,12 @@ export default function AuthForm() {
             className: {
               container: 'flex gap-3',
               button:
-                'w-full py-4 border !border-white !rounded-full text-sm font-medium hover:!bg-gray-50 transition-all !bg-transparent !text-white h-auto',
+                'w-full !bg-white/5 py-4 border !border-white !rounded-full font-medium transition-all !bg-transparent !text-white h-auto placeholder:!text-base text-shadow-sm/15',
               input:
-                'w-full px-6 py-4 !rounded-full !border !bg-transparent placeholder:!text-white/50 focus:!outline-none focus:!border-white transition-all h-auto',
+                'w-full !bg-white/5 px-6 py-4 !rounded-full !border !bg-transparent placeholder:!text-white/90 focus:!outline-none focus:!border-white transition-all h-auto text-shadow-md/20 !border-white',
               label: 'hidden',
               anchor:
-                'mt-2 !text-sm !no-underline !text-white hover:underline text-center block',
+                'mt-2 !text-base !no-underline !text-white hover:underline text-center block text-shadow-sm/15',
               divider: 'hidden',
             },
           }}

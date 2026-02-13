@@ -7,6 +7,38 @@
   animation: pulse-blue 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
 
+/* Force larger font sizes on Supabase Auth elements */
+.supabase-auth-ui input,
+.supabase-auth-ui button,
+.supabase-auth-ui a {
+  font-size: 16px !important;
+}
+
+/* Specifically target input placeholders */
+.supabase-auth-ui input::placeholder {
+  font-size: 16px !important;
+}
+
+/* Target all inputs and buttons inside auth container */
+input[type='email'],
+input[type='password'],
+button[type='submit'] {
+  font-size: 16px !important;
+}
+
+/* Target links */
+a {
+  font-size: 16px !important;
+}
+
+/* Target Supabase social provider buttons */
+button[data-provider],
+.supabase-auth-button,
+.supabase-auth-ui [class*='provider'] button,
+button:has(svg) {
+  font-size: 16px !important;
+}
+
 @keyframes pulse-blue {
   0%,
   100% {
