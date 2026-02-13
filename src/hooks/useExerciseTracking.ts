@@ -38,7 +38,7 @@ const levelToValue = (level: AnxietyLevel): number => {
 }
 
 const STORAGE_KEY = 'mindglee_exercise_sessions'
-const MAX_SESSIONS = 100 // Manter últimas 100 sessões
+const MAX_SESSIONS = 100
 
 export function useExerciseTracking(userId?: string) {
   const posthog = usePostHog()
