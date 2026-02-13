@@ -150,15 +150,15 @@ function AnxietyLevelContent() {
 
         {measurementType === 'before' && (
           <div className='mt-4 p-4 bg-blue-50 border border-blue-200 rounded-lg text-sm text-blue-800'>
-            <p className='font-medium'>📝 Before Exercise</p>
-            <p>We'll check again after you complete the exercise</p>
+            <p className='font-medium'>before exercise</p>
+            <p>we'll check again after you complete the exercise</p>
           </div>
         )}
 
         {measurementType === 'after' && (
           <div className='mt-4 p-4 bg-green-50 border border-green-200 rounded-lg text-sm text-green-800'>
-            <p className='font-medium'>✅ After Exercise</p>
-            <p>Let us know how you're feeling now</p>
+            <p className='font-medium'>after exercise</p>
+            <p>let us know how you're feeling now</p>
           </div>
         )}
       </div>
@@ -174,7 +174,7 @@ function AnxietyLevelContent() {
 
 export default function AnxietyLevelPage() {
   return (
-    <Suspense fallback={<div>Carregando...</div>}>
+    <Suspense fallback={<div>loading...</div>}>
       <AnxietyLevelContent />
     </Suspense>
   )

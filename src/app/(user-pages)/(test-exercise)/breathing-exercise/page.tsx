@@ -61,14 +61,12 @@ export default function BreathingExercisePage() {
     return () => clearInterval(interval)
   }, [isRunning, isCompleted])
 
-  // Navigate after completion → IR PARA ANXIETY CHECK "AFTER"
   useEffect(() => {
     if (!isCompleted) return
 
     const timeout = setTimeout(() => {
-      // 🎯 MUDANÇA: Ir para anxiety check "AFTER"
       router.replace(
-        '/anxiety-level?type=after&exerciseId=breathing-4-4-4-4&exerciseName=Box Breathing&next=/congratulations'
+        '/anxiety-level?type=after&exerciseId=deep breathing&exerciseName=deep breathing&next=/congratulations'
       )
     }, 800)
 
@@ -97,7 +95,7 @@ export default function BreathingExercisePage() {
         leftComponent={<BackButton />}
         title={
           <div>
-            <h1 className='title pb-4'>breathing exercise</h1>
+            <h1 className='title pb-4'>deep breathing</h1>
             <p className='body text-gray-500 sm:text-base'>
               follow the instructions to calm your mind
               <br />
