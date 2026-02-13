@@ -27,6 +27,9 @@ const sanityClient = createClient({
 async function main() {
   console.log('🌱🌱🌱 Starting synchronization...🌱🌱🌱')
 
+  await prisma.situationTopic.deleteMany({})
+  await prisma.dimension.deleteMany({})
+
   const topics = await sanityClient.fetch(
     `*[_type == "situationTopic"]{ _id, name, title }`
   )

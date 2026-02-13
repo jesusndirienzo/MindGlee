@@ -3,7 +3,6 @@
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { createClient } from '@/utils/supabase/client'
-import { BackButton } from '@/components/ui-components/BackButton'
 import { FixedButton } from '@/components/ui-components/FixedButton'
 import PageLayout from '@/components/page-layout/PageLayout'
 import { updateBasicProfile } from '@/app/actions/onboarding'
@@ -63,7 +62,7 @@ export default function AboutYouPage() {
     <div className='relative flex flex-col min-h-dvh overflow-hidden'>
       <div className='shrink-0'>
         <PageLayout
-          leftComponent={<BackButton fallbackRoute='/onboarding' />}
+          leftComponent={<div className='h-10 w-10' />}
           title={
             <div className='px-4 sm:px-6'>
               <h1 className='title mb-2'>a few things about you</h1>

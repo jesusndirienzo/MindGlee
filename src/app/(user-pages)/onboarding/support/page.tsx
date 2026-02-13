@@ -13,6 +13,7 @@ import {
 
 interface Topic {
   id: string
+  sanityId: string
   name: string
   title: string
 }
@@ -28,16 +29,28 @@ export default function SupportPage() {
 
   useEffect(() => {
     const initPage = async () => {
-      // 1. Obtener usuario
       const {
         data: { user },
       } = await supabase.auth.getUser()
       if (user) setUserId(user.id)
 
-      // 2. Obtener topics de la DB (que vienen de Sanity)
       const response = await getSituationTopics()
       if (response.success && response.data) {
-        setTopics(response.data as Topic[])
+        // Sanity IDs
+        const orderedSanityIds = [
+          'd57b9ab9-c793-43d1-aaf4-75c8545caf7c', // Social Situations with a person or a group
+          '6c730125-da76-4448-a6da-f2acfdb2fb9f', // Speak or Being Center of Attention
+          '6f3caa73-f99b-44ec-a881-0b50d0f5a9eb', // Business situation / job interview / exam
+          '18cef551-3af0-49a8-83da-a9b65e11c94e', // Avoidance of social situations
+          '8f7fcf00-1deb-42cc-86a3-58e682369bce', // Interaction / expressing oneself
+        ]
+
+        // Mapping the topics by Sanity ID
+        const filteredAndOrdered = orderedSanityIds
+          .map((sId) => response.data.find((t: Topic) => t.sanityId === sId))
+          .filter(Boolean) as Topic[]
+
+        setTopics(filteredAndOrdered)
       }
       setIsLoading(false)
     }
@@ -57,7 +70,7 @@ export default function SupportPage() {
 
     try {
       await saveUserSituations(userId, selectedTopicIds)
-      router.push('/onboarding/anxiety-assessment')
+      router.push('/onboarding/situations-anxiety')
     } catch (error) {
       console.error('Error saving topics:', error)
     }
@@ -72,14 +85,14 @@ export default function SupportPage() {
 
   return (
     <div className='relative flex flex-col h-screen overflow-hidden'>
-      <div className='flex-shrink-0'>
+      <div className='shrink-0'>
         <PageLayout
           leftComponent={<BackButton />}
           title={
             <div className='px-4 sm:px-6'>
               <h1 className='title mb-2'>what would you like help with?</h1>
               <p className='secondary text-gray-500 text-sm sm:text-base'>
-                select up to 3 topics that resonate with you
+                choose the three things that worry you most
               </p>
             </div>
           }
@@ -90,18 +103,26 @@ export default function SupportPage() {
         <div className='w-full max-w-md mx-auto py-4'>
           <div className='flex flex-col gap-3 justify-center'>
             {topics.map((topic) => {
-              const isSelected = selectedTopicIds.includes(topic.id)
+              const priorityIndex = selectedTopicIds.indexOf(topic.id)
+              const isSelected = priorityIndex !== -1
               return (
                 <button
                   key={topic.id}
                   onClick={() => toggleTopic(topic.id)}
-                  className={`px-6 py-2 rounded-full border text-sm transition-all duration-200 ${
+                  className={`relative flex items-center justify-center px-6 py-4 rounded-2xl border text-sm transition-all duration-200 ${
                     isSelected
-                      ? 'bg-stone-300 text-gray-900 border-stone-300 shadow-xs'
-                      : 'bg-transparent text-gray-600 shadow-xs'
+                      ? 'bg-transparent text-gray-600 border-gray-200 shadow-xs'
+                      : 'bg-transparent text-gray-600 border-gray-200 shadow-xs'
                   }`}
                 >
-                  {topic.title.toLowerCase()}
+                  {isSelected && (
+                    <span className='absolute left-4 flex h-5 w-5 items-center justify-center rounded-full bg-gray-400 text-[10px] text-white'>
+                      {priorityIndex + 1}
+                    </span>
+                  )}
+                  <span className={isSelected ? 'ml-4' : ''}>
+                    {topic.title.toLowerCase()}
+                  </span>
                 </button>
               )
             })}
@@ -109,10 +130,10 @@ export default function SupportPage() {
         </div>
       </div>
 
-      <div className='flex-shrink-0 sticky bottom-0'>
+      <div className='shrink-0 sticky bottom-0'>
         <FixedButton
           onClick={handleContinue}
-          disabled={selectedTopicIds.length === 0}
+          disabled={selectedTopicIds.length !== 3}
         >
           continue
         </FixedButton>

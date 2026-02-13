@@ -1,12 +1,12 @@
 **Local Database Setup & Synchronization**
 
-- This project uses # Supabase Local (Docker in my case), Prisma 7, and Sanity CMS. To ensure a consistent development environment without affecting the production/staging databases, follow these steps.
+- This project uses # Supabase Local (Docker in my case, but it will work with the local PostgreSQL previously installed for previous projects), Prisma 7, and Sanity CMS. To ensure a consistent development environment without affecting the production/staging databases, follow these steps.
 
 ---
 
 **Prerequisites**
 
-- Docker must be installed and running.
+- Docker must be installed and running. (In my case, but it will work with the local PostgreSQL previously installed for previous projects)
 - Environment variables must be set in `.env.local`.
 
 ---
