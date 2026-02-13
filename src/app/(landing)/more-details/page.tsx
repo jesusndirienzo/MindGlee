@@ -30,7 +30,7 @@ export default function MoreDetails() {
           animate={{ opacity: 0, height: 0 }}
           transition={{ duration: 0.3 }}
         />
-        <h1 className='landing-welcome text-shadow-md/40'>mindglee</h1>
+        <h1 className='landing-welcome text-shadow-md/30'>mindglee</h1>
       </motion.div>
 
       <motion.div
@@ -38,7 +38,7 @@ export default function MoreDetails() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
       >
-        <p className='subtitle text-shadow-md/30'>
+        <p className='subtitle text-shadow-md/15'>
           Your personalized multidisciplinary journey through psychology,
           nutrition, physical and art therapy, and spirituality.
         </p>
@@ -50,16 +50,15 @@ export default function MoreDetails() {
         animate={{ opacity: 1 }}
       >
         {features.map((feature) => (
-          <div
-            key={feature.title}
-            className='flex items-start gap-4 text-left text-shadow-md/30'
-          >
+          <div key={feature.title} className='flex items-start gap-4 text-left'>
             <div className='p-2 bg-white/20 rounded-xl shrink-0'>
               <feature.icon className='w-5 h-5' />
             </div>
             <div>
-              <h3 className='subtitle'>{feature.title}</h3>
-              <p className='landing-feature-desc opacity-100'>
+              <h3 className='subtitle text-shadow-md/15 mb-2'>
+                {feature.title}
+              </h3>
+              <p className='landing-feature-desc text-shadow-md/15'>
                 {feature.description}
               </p>
             </div>
