@@ -16,7 +16,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang='es'>
-      <body className='bg-color-main h-screen overflow-hidden'>
+      <body className='h-screen overflow-hidden bg-color-main'>
         <AppDesignWrapper>
           <main>{children}</main>
         </AppDesignWrapper>
