@@ -97,20 +97,20 @@ export function useExerciseTracking(userId?: string) {
         }
 
         // Map anxiety level to Prisma enum
- const anxietyMap = {
-  'very-low': 'SCALE_2',
-  'low': 'SCALE_4',
-  'moderate': 'SCALE_5',
-  'high': 'SCALE_7',
-  'very-high': 'SCALE_9',
-} as const
+        const anxietyMap = {
+          'very-low': 'SCALE_2',
+          low: 'SCALE_4',
+          moderate: 'SCALE_5',
+          high: 'SCALE_7',
+          'very-high': 'SCALE_9',
+        } as const
 
-// 1. Save to database FIRST
-const dbResult = await createQuickReliefLog(
-  data.exerciseName,
-  1,
-  anxietyMap[data.afterLevel]
-)
+        // 1. Save to database FIRST
+        const dbResult = await createQuickReliefLog(
+          data.exerciseName,
+          1,
+          anxietyMap[data.afterLevel]
+        )
 
         if (!dbResult.success) {
           console.error('❌ Failed to save to database:', dbResult.error)
