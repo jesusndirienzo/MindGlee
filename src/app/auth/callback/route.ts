@@ -8,6 +8,8 @@ export async function GET(request: Request) {
   const code = searchParams.get('code')
   // if "next" is in param, use it as the redirect URL
   const next = searchParams.get('next') ?? '/'
+  const forwardedHost = request.headers.get('x-forwarded-host') // original origin before load balancer
+  const finalOrigin = `https://${forwardedHost}` || origin
 
   const cookieStore = await cookies()
   const supabase = createClient(cookieStore)
@@ -15,7 +17,7 @@ export async function GET(request: Request) {
   if (code) {
     const { error } = await supabase.auth.exchangeCodeForSession(code)
     if (error) {
-      return NextResponse.redirect(`${origin}/auth/auth-code-error`)
+      return NextResponse.redirect(`${finalOrigin}/auth/auth-code-error`)
     }
   }
 
@@ -41,24 +43,23 @@ export async function GET(request: Request) {
           email: user.email!,
         },
       })
-      return NextResponse.redirect(`${origin}/onboarding/about-you`)
+      return NextResponse.redirect(`${finalOrigin}/onboarding/about-you`)
     } else if (!dbUser.name) {
       console.log('User found but name is missing. Redirecting to onboarding.')
-      return NextResponse.redirect(`${origin}/onboarding/about-you`)
+      return NextResponse.redirect(`${finalOrigin}/onboarding/about-you`)
     }
 
     // User is fully onboarded, proceed to next
-    const forwardedHost = request.headers.get('x-forwarded-host') // original origin before load balancer
     const isLocalEnv = process.env.NODE_ENV === 'development'
     if (isLocalEnv) {
-      return NextResponse.redirect(`${origin}${next}`)
+      return NextResponse.redirect(`${finalOrigin}${next}`)
     } else if (forwardedHost) {
       return NextResponse.redirect(`https://${forwardedHost}${next}`)
     } else {
-      return NextResponse.redirect(`${origin}${next}`)
+      return NextResponse.redirect(`${finalOrigin}${next}`)
     }
   }
 
   // No user found, and no code to exchange
-  return NextResponse.redirect(`${origin}/login`)
+  return NextResponse.redirect(`${finalOrigin}/login`)
 }

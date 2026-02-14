@@ -10,4 +10,4 @@ CREATE TYPE "AnxietyLevel" AS ENUM ('SCALE_1', 'SCALE_2', 'SCALE_3', 'SCALE_4', 
 
 -- AlterTable
 ALTER TABLE "QuickReliefLog" DROP COLUMN "userInput",
-ADD COLUMN     "anxietyLevel" "AnxietyLevel" NOT NULL;
+ADD COLUMN     "anxietyLevel" "AnxietyLevel";

@@ -85,7 +85,7 @@ model JourneyPreference {
 model QuickReliefLog {
   id                String   @id @default(uuid())
   userId            String
-  anxietyLevel      AnxietyLevel
+  anxietyLevel      AnxietyLevel?
   llmCategory       String   
   requestedDuration Int?     
   sanityActivityId  String   

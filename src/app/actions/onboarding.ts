@@ -39,6 +39,7 @@ export async function getUserSelectedTopics(userId: string) {
 
 export async function getDimensions() {
   try {
+    // TODO: Change this fetch to get them from Sanity
     const dimensions = await prisma.dimension.findMany()
     return { success: true, data: dimensions }
   } catch (error) {
