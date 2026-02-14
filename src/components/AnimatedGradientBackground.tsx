@@ -31,7 +31,7 @@ export default function AnimatedGradientBackground({
           }}
         />
         {/* Dark overlay */}
-        <div className='fixed inset-0 bg-gray-700/40' />
+        <div className='fixed inset-0 bg-gray-700/20' />
       </div>
 
       {/* Content */}
