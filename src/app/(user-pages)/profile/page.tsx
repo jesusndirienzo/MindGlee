@@ -5,16 +5,16 @@ import { Avatar } from '@/components/ui/avatar'
 
 export default function Profile() {
   return (
-    <div>
-      <PageLayout
-        leftComponent={<BackButton />}
-        title={
-          <div className='px-4 sm:px-6'>
-            <Avatar />
-            <h1 className='title'>profile page</h1>
-          </div>
-        }
-      ></PageLayout>
+    <div className='relative flex flex-col h-screen overflow-hidden'>
+      <div className='shrink-0'>
+        <PageLayout leftComponent={<BackButton />} title={<h1>profile</h1>} />
+      </div>
+
+      <div className='flex-1 overflow-y-auto overflow-x-hidden min-h-0'>
+        <div className='min-h-full flex items-center'>
+          <div className='w-full max-w-md mx-auto space-y-3 relative flex flex-col justify-center items-center'></div>
+        </div>
+      </div>
       <FooterNavbar />
     </div>
   )

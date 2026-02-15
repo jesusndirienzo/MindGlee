@@ -29,11 +29,7 @@ export default async function JourneyDetailPage({
       <div className='shrink-0'>
         <PageLayout
           leftComponent={<BackButton />}
-          title={
-            <div>
-              <h1>{journey.name}</h1>
-            </div>
-          }
+          title={<h1>{journey.name}</h1>}
         />
       </div>
 
