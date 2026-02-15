@@ -90,41 +90,45 @@ export default function BreathingExercisePage() {
   }
 
   return (
-    <div>
-      <PageLayout
-        leftComponent={<BackButton />}
-        title={
-          <div>
-            <h1 className='title pb-4'>deep breathing</h1>
-            <p className='body text-gray-500 sm:text-base'>
-              follow the instructions to calm your mind
-              <br />
-              just let the rhythm guide you
-            </p>
-          </div>
-        }
-      ></PageLayout>
+    <div className='relative flex flex-col h-screen overflow-hidden'>
+      <div className='shrink-0'>
+        <PageLayout
+          leftComponent={<BackButton />}
+          title={
+            <div>
+              <h1>deep breathing</h1>
+              <p className='secondary text-gray-500 mt-1'>
+                follow the instructions to calm your mind
+                <br />
+                just let the rhythm guide you
+              </p>
+            </div>
+          }
+        />
+      </div>
 
-      <div className='flex-1 flex flex-col items-center justify-center mt-25'>
-        <BreathingBubble phase={phase}>
-          <span className='title text-white drop-shadow-md'>
-            {formatTime(timeRemaining)}
-          </span>
-        </BreathingBubble>
+      <div className='flex-1 overflow-y-auto overflow-x-hidden min-h-0'>
+        <div className='w-full min-h-full max-w-md mx-auto flex flex-col gap-12 items-center justify-center'>
+          <BreathingBubble phase={phase}>
+            <span className='title text-white drop-shadow-md'>
+              {formatTime(timeRemaining)}
+            </span>
+          </BreathingBubble>
 
-        {/* Instructions */}
-        <AnimatePresence mode='wait'>
-          <motion.p
-            key={phase}
-            initial={{ opacity: 0, y: 0 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 0 }}
-            transition={{ duration: 1, ease: 'easeInOut' }}
-            className='mt-20 body text-gray-500'
-          >
-            {PHASE_INSTRUCTIONS[phase]}
-          </motion.p>
-        </AnimatePresence>
+          {/* Instructions */}
+          <AnimatePresence mode='wait'>
+            <motion.p
+              key={phase}
+              initial={{ opacity: 0, y: 0 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 0 }}
+              transition={{ duration: 1, ease: 'easeInOut' }}
+              className='body text-gray-500'
+            >
+              {PHASE_INSTRUCTIONS[phase]}
+            </motion.p>
+          </AnimatePresence>
+        </div>
       </div>
 
       <FixedButton onClick={handleStop}>close</FixedButton>
