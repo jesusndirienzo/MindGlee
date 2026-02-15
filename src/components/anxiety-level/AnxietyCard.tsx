@@ -70,11 +70,11 @@ export default function AnxietyCard({
       <PopoverTrigger asChild>
         <div
           className={`
-            w-full px-6 py-5 rounded-2xl shadow-md h-[80px]
+            w-auto mx-1 px-6 py-5 rounded-2xl shadow-md h-[70px]
             flex items-center gap-4 cursor-pointer
             transition-all duration-300 ease-in-out
-            ${isSelected && 'ring-1 shadow-lg scale-105 z-10'}
-            ${shouldBlur && 'opacity-50 scale-100'}
+            ${isSelected && 'ring-1 shadow-lg z-10'}
+            ${shouldBlur && 'opacity-50'}
           `}
           style={{
             backgroundColor: level.bgColor,
@@ -94,7 +94,7 @@ export default function AnxietyCard({
         </div>
       </PopoverTrigger>
       <PopoverContent
-        className='w-95 z-50'
+        className='w-85 z-50'
         side='bottom'
         align='center'
         sideOffset={5}

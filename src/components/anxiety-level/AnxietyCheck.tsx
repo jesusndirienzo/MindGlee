@@ -61,7 +61,7 @@ export default function AnxietyCheck({ selectedLevel, onSelectLevel }: Props) {
   const hasSelection = selectedLevel !== null
 
   return (
-    <div className='w-full max-w-md mx-auto py-4 relative'>
+    <div className='w-full max-w-md mx-auto relative'>
       {hasSelection && (
         <div
           className='fixed inset-0 z-0'
@@ -70,7 +70,7 @@ export default function AnxietyCheck({ selectedLevel, onSelectLevel }: Props) {
       )}
 
       {/* Cards */}
-      <div className='space-y-4 relative'>
+      <div className='space-y-3 relative flex flex-col justify-center item-center'>
         {LEVELS.map((level, index) => {
           const isSelected = selectedLevel?.id === level.id
           const shouldBlur = hasSelection && !isSelected

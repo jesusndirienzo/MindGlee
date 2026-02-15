@@ -56,7 +56,6 @@ export default function AuthForm() {
     <>
       <AnimatedGradientBackground>
         <PageLayout
-          className='right-4 !bg-transparent'
           leftComponent={
             <BackButton
               fallbackRoute='/'
@@ -64,8 +63,8 @@ export default function AuthForm() {
             />
           }
           title={
-            <div className='text-center mb-8'>
-              <h1 className='title mb-3 bg-transparent text-white text-shadow-md/20'>
+            <div>
+              <h1 className='title bg-transparent text-white text-shadow-md/20'>
                 {view === 'sign_in' ? 'login' : 'create an account'}
               </h1>
               <p className='subtitle text-white'>

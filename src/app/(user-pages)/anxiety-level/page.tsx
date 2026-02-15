@@ -141,33 +141,24 @@ function AnxietyLevelContent() {
       <div className='shrink-0'>
         <PageLayout
           leftComponent={<BackButton />}
-          title={<h1 className='title mb-5'>{getTitle()}</h1>}
+          title={<h1>{getTitle()}</h1>}
         />
       </div>
 
-      <div className='flex-1 overflow-y-auto overflow-x-hidden px-4 sm:px-6 mt-20'>
-        <AnxietyCheck selectedLevel={selected} onSelectLevel={setSelected} />
-
-        {measurementType === 'before' && (
-          <div className='mt-4 p-4 bg-blue-50 border border-blue-200 rounded-lg text-sm text-blue-800'>
-            <p className='font-medium'>before exercise</p>
-            <p>we'll check again after you complete the exercise</p>
+      <div className='flex-1 overflow-y-auto overflow-x-hidden min-h-0'>
+        <div className='min-h-full flex items-center py-6'>
+          <div className='w-full max-w-md mx-auto'>
+            <AnxietyCheck
+              selectedLevel={selected}
+              onSelectLevel={setSelected}
+            />
           </div>
-        )}
-
-        {measurementType === 'after' && (
-          <div className='mt-4 p-4 bg-green-50 border border-green-200 rounded-lg text-sm text-green-800'>
-            <p className='font-medium'>after exercise</p>
-            <p>let us know how you're feeling now</p>
-          </div>
-        )}
+        </div>
       </div>
 
-      <div className='shrink-0 sticky bottom-0'>
-        <FixedButton onClick={handleContinue} disabled={!selected}>
-          continue
-        </FixedButton>
-      </div>
+      <FixedButton onClick={handleContinue} disabled={!selected}>
+        continue
+      </FixedButton>
     </div>
   )
 }

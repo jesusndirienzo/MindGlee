@@ -92,8 +92,8 @@ function SituationsAnxietyContent() {
         <PageLayout
           leftComponent={<BackButton />}
           title={
-            <div className='px-4 sm:px-6'>
-              <h1 className='title mb-2'>
+            <div>
+              <h1>
                 how anxious do you feel in {currentTopic.title.toLowerCase()}?
               </h1>
             </div>
@@ -101,7 +101,7 @@ function SituationsAnxietyContent() {
         />
       </div>
 
-      <div className='flex-1 overflow-y-auto px-4 sm:px-6 mt-2 pb-40'>
+      <div className='flex-1 overflow-y-auto overflow-x-hidden'>
         <AnxietyCheck
           selectedLevel={selectedLevel}
           onSelectLevel={setSelectedLevel}

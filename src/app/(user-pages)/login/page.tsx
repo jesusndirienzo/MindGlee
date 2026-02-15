@@ -10,7 +10,7 @@ export default async function LoginPage() {
   }
 
   return (
-    <div className='flex flex-col items-center min-h-screen px-7 font-sans tracking-tight'>
+    <div className='flex flex-col items-center min-h-screen font-sans tracking-tight'>
       <div className='w-full max-w-sm'>
         <AuthFormWrapper />
       </div>

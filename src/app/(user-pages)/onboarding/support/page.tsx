@@ -89,18 +89,18 @@ export default function SupportPage() {
         <PageLayout
           leftComponent={<BackButton />}
           title={
-            <div className='px-4 sm:px-6'>
-              <h1 className='title mb-2'>what would you like help with?</h1>
-              <p className='secondary text-gray-500 text-sm sm:text-base'>
-                choose the three things that worry you most
+            <div>
+              <h1>what would you like to work on?</h1>
+              <p className='secondary text-gray-500 mt-2'>
+                select your top three priorities
               </p>
             </div>
           }
         />
       </div>
 
-      <div className='flex-1 overflow-y-auto px-4 sm:px-6 pb-40'>
-        <div className='w-full max-w-md mx-auto py-4'>
+      <div className='flex-1 overflow-y-auto'>
+        <div className='w-full max-w-md mx-auto'>
           <div className='flex flex-col gap-3 justify-center'>
             {topics.map((topic) => {
               const priorityIndex = selectedTopicIds.indexOf(topic.id)
@@ -109,14 +109,14 @@ export default function SupportPage() {
                 <button
                   key={topic.id}
                   onClick={() => toggleTopic(topic.id)}
-                  className={`relative flex items-center justify-center px-6 py-4 rounded-2xl border text-sm transition-all duration-200 ${
+                  className={`relative flex items-center justify-center py-4 rounded-xl border text-sm transition-all duration-200 ${
                     isSelected
                       ? 'bg-transparent text-gray-600 border-gray-200 shadow-xs'
                       : 'bg-transparent text-gray-600 border-gray-200 shadow-xs'
                   }`}
                 >
                   {isSelected && (
-                    <span className='absolute left-4 flex h-5 w-5 items-center justify-center rounded-full bg-gray-400 text-[10px] text-white'>
+                    <span className='absolute left-3 flex h-5 w-5 items-center justify-center rounded-full bg-gray-400 text-[12px] text-white'>
                       {priorityIndex + 1}
                     </span>
                   )}

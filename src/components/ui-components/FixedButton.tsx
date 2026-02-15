@@ -18,7 +18,7 @@ export function FixedButton({
   variant,
 }: FixedButtonProps) {
   return (
-    <div className='fixed bottom-0 left-0 right-0 px-9 sm:px-6 py-8 bg-color-main'>
+    <div className='sticky bottom-0 left-0 right-0 px-5 sm:px-5 pb-9 pt-4 bg-color-main'>
       <div className='w-full max-w-md mx-auto'>
         <Button
           formAction={formAction}

@@ -1,5 +1,4 @@
 import React, { ReactNode } from 'react'
-import styles from './PageLayout.module.css'
 
 interface PageLayoutProps {
   leftComponent?: ReactNode
@@ -26,18 +25,12 @@ export const PageLayout: React.FC<PageLayoutProps> = ({
   }
 
   return (
-    <div className={`${styles.container} ${className} relative`}>
+    <div className='relative'>
       {/* Header with floating components */}
       {(leftComponent || rightComponent) && (
-        <header className={styles.header}>
-          {leftComponent && (
-            <div className={styles.headerLeft}>{leftComponent}</div>
-          )}
-          {rightComponent && (
-            <div className={`${styles.headerRight} lg:hidden`}>
-              {rightComponent}
-            </div>
-          )}
+        <header>
+          {leftComponent && <div>{leftComponent}</div>}
+          {rightComponent && <div>{rightComponent}</div>}
         </header>
       )}
 
@@ -47,17 +40,15 @@ export const PageLayout: React.FC<PageLayoutProps> = ({
         </div>
       )}
 
-      {(title || children) && (
-        <div className={styles.content} style={contentStyle}>
-          {title && (
-            <div className={styles.titleContainer} data-align='center'>
-              {title}
-            </div>
-          )}
-
-          {children && <div className={styles.contentArea}>{children}</div>}
+      {title && (
+        <div className={`text-center mt-10`}>
+          <div className='title' data-align='center'>
+            {title}
+          </div>
         </div>
       )}
+
+      {children && <div>{children}</div>}
     </div>
   )
 }

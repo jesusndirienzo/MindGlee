@@ -6,8 +6,8 @@ export function AppDesignWrapper({ children }: { children: React.ReactNode }) {
       className='
      w-full
       box-border
-      px-4
-      py-4
+      px-5
+      py-5
       lg:px-0
       lg:py-0
       lg:mt-app-top
