@@ -73,27 +73,31 @@ export default function YourJourney() {
   )
 
   return (
-    <div className='relative flex flex-col h-screen'>
-      <PageLayout
-        title={
-          <div>
-            <h1 className='title mt-20'>your journeys</h1>
-          </div>
-        }
-      ></PageLayout>
+    <div className='relative flex flex-col h-screen overflow-hidden'>
+      <div className='shrink-0'>
+        <PageLayout
+          title={
+            <div>
+              <h1>your journeys</h1>
+            </div>
+          }
+        />
+      </div>
 
-      <div className='flex justify-center px-4'>
-        <div className='flex flex-col gap-4 w-full max-w-md'>
-          {journeys.map((journey) => (
-            <JourneyCard
-              key={journey.id}
-              href={`/your-journey/${journey.id}`}
-              name={journey.name}
-              exercisesLeft={journey.exercisesLeft}
-              totalExercises={journey.totalExercises}
-              color={journey.color}
-            />
-          ))}
+      <div className='flex-1 overflow-y-auto overflow-x-hidden min-h-0'>
+        <div className='min-h-full flex items-center'>
+          <div className='w-full max-w-md mx-auto space-y-3 relative flex flex-col justify-center item-center'>
+            {journeys.map((journey) => (
+              <JourneyCard
+                key={journey.id}
+                href={`/your-journey/${journey.id}`}
+                name={journey.name}
+                exercisesLeft={journey.exercisesLeft}
+                totalExercises={journey.totalExercises}
+                color={journey.color}
+              />
+            ))}
+          </div>
         </div>
       </div>
       <FooterNavbar />

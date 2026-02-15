@@ -20,35 +20,31 @@ export default function FooterNavbar() {
   }
 
   return (
-    <div className='fixed bottom-0 left-0 w-full bg-color-main z-50'>
-      <div className='relative'>
-        {/* Separator line positioned to intersect circle center */}
-        <Separator className='absolute top-10 w-full' />
+    <footer className='sticky bottom-0 left-0 right-0 bg-color-main'>
+      <div className=' relative'>
+        {/* Separator line - intersects circle center */}
+        <Separator className='absolute top-8' />
 
-        <div className='flex justify-around items-end py-12 px-6 relative mt-4'>
+        {/* Navigation items */}
+        <nav className='flex justify-around items-end pb-10 relative'>
+          {/* Left nav item - conditional */}
           {isJourneyPage ? (
-            <Link
-              href='/profile'
-              className='flex flex-col items-center gap-1 mt-4'
-            >
-              <CircleUserRound size={30} strokeWidth={1} />
-              <span className='text-xs'>profile</span>
-            </Link>
+            <NavItem href='/profile' icon={CircleUserRound} label='profile' />
           ) : (
-            <Link
+            <NavItem
               href='/your-journey'
-              className='flex flex-col items-center gap-1 mt-4'
-            >
-              <ChartNoAxesColumnIncreasing size={30} strokeWidth={1} />
-              <span className='text-xs'>journey</span>
-            </Link>
+              icon={ChartNoAxesColumnIncreasing}
+              label='journey'
+              className='mt-4'
+            />
           )}
 
-          {/* Center circle button positioned on separator */}
-          <div className='flex flex-col items-center gap-1'>
+          {/* Center circle button */}
+          <div className='flex flex-col items-center'>
             <button
               onClick={handleQuickReliefClick}
-              className='relative cursor-pointer bg-transparent border-0 p-0 bottom-12'
+              className='relative -mb-12 cursor-pointer'
+              aria-label='quick relief'
             >
               <MeshGradient
                 speed={0.4}
@@ -57,29 +53,40 @@ export default function FooterNavbar() {
                 frame={419299.46600032836}
                 scale={1}
                 colors={['#A6B1EC', '#98C8DA', '#9DDDD1']}
-                style={{
-                  borderRadius: 'calc(infinity * 1px)',
-                  boxShadow: '#00000033 0px 0px 4px 1px',
-                  height: '80px',
-                  opacity: '100%',
-                  rotate: '0deg',
-                  width: '80px',
-                }}
-                className='absolute left-1/2 -translate-x-1/2 top-0 w-20 h-20 border border-background'
+                className='w-[70px] h-[70px] rounded-full shadow-md border border-background'
               />
             </button>
-            <span className='text-xs mt-12.5 text-center'>quick relief</span>
+            <span className='text-xs text-center mt-[54px]'>quick relief</span>
           </div>
 
-          <Link
+          {/* Right nav item */}
+          <NavItem
             href='/settings'
-            className='flex flex-col items-center gap-1 mt-4'
-          >
-            <Settings size={30} strokeWidth={1} />
-            <span className='text-xs'>settings</span>
-          </Link>
-        </div>
+            icon={Settings}
+            label='settings'
+            className='mt-4'
+          />
+        </nav>
       </div>
-    </div>
+    </footer>
+  )
+}
+
+interface NavItemProps {
+  href: string
+  icon: React.ComponentType<{ size: number; strokeWidth: number }>
+  label: string
+  className?: string
+}
+
+function NavItem({ href, icon: Icon, label, className = '' }: NavItemProps) {
+  return (
+    <Link
+      href={href}
+      className={`flex flex-col items-center gap-1 ${className}`}
+    >
+      <Icon size={25} strokeWidth={1} />
+      <span className='text-xs'>{label}</span>
+    </Link>
   )
 }

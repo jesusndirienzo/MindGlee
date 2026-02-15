@@ -124,20 +124,18 @@ export default function DimensionSelectPage() {
 
       <div className='flex-1 overflow-y-auto overflow-x-hidden min-h-0'>
         <div className='min-h-full flex items-center'>
-          <div className='w-full max-w-md mx-auto pt-3 py-1'>
-            <div className='space-y-3 relative flex flex-col justify-center item-center'>
-              {dimensionsWithUI.map((dim) => (
-                <DimensionCard
-                  key={dim.id}
-                  name={dim.name}
-                  description={dim.description}
-                  icon={dim.IconComponent}
-                  isSelected={selectedIds.includes(dim.id)}
-                  onSelect={() => toggleDimension(dim.id)}
-                  color={dim.color}
-                />
-              ))}
-            </div>
+          <div className=' w-full max-w-md mx-auto pt-3 py-1 space-y-3 relative flex flex-col justify-center item-center'>
+            {dimensionsWithUI.map((dim) => (
+              <DimensionCard
+                key={dim.id}
+                name={dim.name}
+                description={dim.description}
+                icon={dim.IconComponent}
+                isSelected={selectedIds.includes(dim.id)}
+                onSelect={() => toggleDimension(dim.id)}
+                color={dim.color}
+              />
+            ))}
           </div>
         </div>
       </div>
