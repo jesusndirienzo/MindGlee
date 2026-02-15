@@ -70,7 +70,7 @@ export default function AnxietyCard({
       <PopoverTrigger asChild>
         <div
           className={`
-            w-auto mx-1 px-6 py-5 rounded-2xl shadow-md h-[70px]
+            w-auto mx-1 px-6 py-5 rounded-2xl shadow-md h-[65px]
             flex items-center gap-4 cursor-pointer
             transition-all duration-300 ease-in-out
             ${isSelected && 'ring-1 shadow-lg z-10'}
@@ -85,8 +85,8 @@ export default function AnxietyCard({
             <Image
               src={level.svgPath}
               alt={level.label}
-              width={50}
-              height={50}
+              width={45}
+              height={45}
             />
           </div>
 

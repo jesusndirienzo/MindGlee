@@ -59,14 +59,13 @@ export default function AboutYouPage() {
   }
 
   return (
-    <div className='relative flex flex-col min-h-dvh overflow-hidden'>
+    <div className='relative flex flex-col h-screen overflow-hidden'>
       <div className='shrink-0'>
         <PageLayout
-          leftComponent={<div className='h-10 w-10' />}
           title={
-            <div className='px-4 sm:px-6'>
-              <h1 className='title mb-2'>a few things about you</h1>
-              <p className='secondary text-gray-500 text-sm sm:text-base'>
+            <div>
+              <h1 className='title'>a few things about you</h1>
+              <p className='secondary text-gray-500 mt-1'>
                 it helps us personalize your experience
               </p>
             </div>
@@ -74,70 +73,72 @@ export default function AboutYouPage() {
         />
       </div>
 
-      <div className='flex-1 overflow-y-auto px-4 sm:px-6 pb-40'>
-        <div className='w-full max-w-md mx-auto py-4 space-y-6'>
-          <div className='flex flex-col gap-2'>
-            <label className='secondary text-center'>
-              what should we call you?
-            </label>
-            <input
-              type='text'
-              placeholder='e.g. alex, sam, jamie'
-              className='w-full p-3 text-sm rounded-xl border border-gray-200 bg-transparent focus:outline-none placeholder:text-gray-400'
-              value={formData.name}
-              onChange={(e) =>
-                setFormData({ ...formData, name: e.target.value })
-              }
-            />
-          </div>
+      <div className='flex-1 overflow-y-auto overflow-x-hidden min-h-0'>
+        <div className='min-h-full flex flex-col items-center justify-center'>
+          <div className='flex flex-col gap-10 w-full max-w-md'>
+            <div className='flex flex-col items-center'>
+              <label className='secondary text-center'>
+                what should we call you?
+              </label>
+              <input
+                type='text'
+                placeholder='e.g. alex, sam, jamie'
+                className='w-full p-3 text-sm rounded-xl border border-gray-200 bg-transparent focus:outline-none placeholder:text-gray-400'
+                value={formData.name}
+                onChange={(e) =>
+                  setFormData({ ...formData, name: e.target.value })
+                }
+              />
+            </div>
 
-          <div className='flex flex-col gap-3'>
-            <label className='secondary text-center'>how old are you?</label>
-            <select
-              className={`w-full p-3 text-sm rounded-xl border border-gray-200 bg-transparent focus:outline-none ${
-                formData.ageRange === '' ? 'text-gray-400' : 'text-gray-900'
-              }`}
-              value={formData.ageRange}
-              onChange={(e) =>
-                setFormData({
-                  ...formData,
-                  ageRange: e.target.value as AgeRange,
-                })
-              }
-            >
-              <option value='' disabled>
-                type your age here
-              </option>
-              {ageRangeOptions.map((range) => (
-                <option key={range} value={range} className='text-gray-900'>
-                  {ageRangeLabels[range]}
+            <div className='flex flex-col items-center'>
+              <label className='secondary text-center'>how old are you?</label>
+              <select
+                className={`w-full p-3 text-sm rounded-xl border border-gray-200 bg-transparent focus:outline-none ${
+                  formData.ageRange === '' ? 'text-gray-400' : 'text-gray-900'
+                }`}
+                value={formData.ageRange}
+                onChange={(e) =>
+                  setFormData({
+                    ...formData,
+                    ageRange: e.target.value as AgeRange,
+                  })
+                }
+              >
+                <option value='' disabled>
+                  type your age here
                 </option>
-              ))}
-            </select>
-          </div>
+                {ageRangeOptions.map((range) => (
+                  <option key={range} value={range} className='text-gray-900'>
+                    {ageRangeLabels[range]}
+                  </option>
+                ))}
+              </select>
+            </div>
 
-          <div className='flex flex-col gap-2'>
-            <label className='secondary text-center'>
-              what is your gender?
-            </label>
-            <select
-              className={`w-full p-3 text-sm rounded-xl border border-gray-200 bg-transparent focus:outline-none ${
-                formData.gender === '' ? 'text-gray-400' : 'text-gray-900'
-              }`}
-              value={formData.gender}
-              onChange={(e) =>
-                setFormData({ ...formData, gender: e.target.value as Gender })
-              }
-            >
-              <option value='' disabled>
-                select your gender
-              </option>
-              {Object.values(Gender).map((g) => (
-                <option key={g} value={g} className='text-gray-900'>
-                  {g.toLowerCase().replace(/_/g, ' ')}
+            <div className='flex flex-col items-center'>
+              <label className='secondary text-center'>
+                what is your gender?
+              </label>
+              <select
+                className={`w-full p-3 text-sm rounded-xl border border-gray-200 bg-transparent focus:outline-none ${
+                  formData.gender === '' ? 'text-gray-400' : 'text-gray-900'
+                }`}
+                value={formData.gender}
+                onChange={(e) =>
+                  setFormData({ ...formData, gender: e.target.value as Gender })
+                }
+              >
+                <option value='' disabled>
+                  select your gender
                 </option>
-              ))}
-            </select>
+                {Object.values(Gender).map((g) => (
+                  <option key={g} value={g} className='text-gray-900'>
+                    {g.toLowerCase().replace(/_/g, ' ')}
+                  </option>
+                ))}
+              </select>
+            </div>
           </div>
         </div>
       </div>

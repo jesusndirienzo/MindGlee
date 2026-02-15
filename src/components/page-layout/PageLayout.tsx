@@ -25,30 +25,33 @@ export const PageLayout: React.FC<PageLayoutProps> = ({
   }
 
   return (
-    <div className='relative'>
-      {/* Header with floating components */}
-      {(leftComponent || rightComponent) && (
-        <header>
-          {leftComponent && <div>{leftComponent}</div>}
-          {rightComponent && <div>{rightComponent}</div>}
-        </header>
-      )}
-
-      {rightComponent && (
-        <div className='hidden lg:block absolute top-4 left-4 z-10'>
-          {rightComponent}
+    <div className={`relative ${className}`}>
+      <header className='grid grid-cols-3 h-10'>
+        {/* Left Component */}
+        <div className='justify-self-start'>
+          {leftComponent || <div className='w-10 h-10' />}
         </div>
-      )}
 
+        {/* Center (empty) */}
+        <div />
+
+        {/* Right Component */}
+        <div className='justify-self-end'>
+          {rightComponent || <div className='w-10 h-10' />}
+        </div>
+      </header>
+
+      {/* Title */}
       {title && (
-        <div className={`text-center mt-10`}>
+        <div className='text-center flex flex-col mt-4'>
           <div className='title' data-align='center'>
             {title}
           </div>
         </div>
       )}
 
-      {children && <div>{children}</div>}
+      {/* Children */}
+      {children && <div style={contentStyle}>{children}</div>}
     </div>
   )
 }

@@ -101,18 +101,20 @@ function SituationsAnxietyContent() {
         />
       </div>
 
-      <div className='flex-1 overflow-y-auto overflow-x-hidden'>
-        <AnxietyCheck
-          selectedLevel={selectedLevel}
-          onSelectLevel={setSelectedLevel}
-        />
+      <div className='flex-1 overflow-y-auto overflow-x-hidden min-h-0'>
+        <div className='min-h-full flex items-end pb-3'>
+          <div className='w-full max-w-md mx-auto'>
+            <AnxietyCheck
+              selectedLevel={selectedLevel}
+              onSelectLevel={setSelectedLevel}
+            />
+          </div>
+        </div>
       </div>
 
-      <div className='shrink-0 sticky bottom-0'>
-        <FixedButton onClick={handleContinue} disabled={!selectedLevel}>
-          continue
-        </FixedButton>
-      </div>
+      <FixedButton onClick={handleContinue} disabled={!selectedLevel}>
+        continue
+      </FixedButton>
     </div>
   )
 }

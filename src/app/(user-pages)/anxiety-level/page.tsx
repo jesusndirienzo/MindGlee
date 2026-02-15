@@ -146,7 +146,7 @@ function AnxietyLevelContent() {
       </div>
 
       <div className='flex-1 overflow-y-auto overflow-x-hidden min-h-0'>
-        <div className='min-h-full flex items-center py-6'>
+        <div className='min-h-full flex items-center'>
           <div className='w-full max-w-md mx-auto'>
             <AnxietyCheck
               selectedLevel={selected}

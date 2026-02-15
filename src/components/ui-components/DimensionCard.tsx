@@ -23,12 +23,12 @@ export function DimensionCard({
     <Card
       onClick={onSelect}
       className={cn(
-        'flex items-center gap-5 h-[80px] px-5',
+        'flex items-center gap-5 h-[70px] px-5',
         'transition-colors duration-300',
         isSelected ? color : 'bg-inherent'
       )}
     >
-      <Icon strokeWidth={1.5} className='h-6 w-6' />
+      <Icon strokeWidth={1.5} color='#474747' className='h-6 w-6' />
 
       <div className='flex flex-col flex-1'>
         <span className='body'>{name}</span>

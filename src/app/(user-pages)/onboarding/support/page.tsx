@@ -90,8 +90,8 @@ export default function SupportPage() {
           leftComponent={<BackButton />}
           title={
             <div>
-              <h1>what would you like to work on?</h1>
-              <p className='secondary text-gray-500 mt-2'>
+              <h1>how can we help you?</h1>
+              <p className='secondary text-gray-500 mt-1'>
                 select your top three priorities
               </p>
             </div>
@@ -99,9 +99,9 @@ export default function SupportPage() {
         />
       </div>
 
-      <div className='flex-1 overflow-y-auto'>
-        <div className='w-full max-w-md mx-auto'>
-          <div className='flex flex-col gap-3 justify-center'>
+      <div className='flex-1 overflow-y-auto overflow-x-hidden min-h-0'>
+        <div className='min-h-full flex flex-col items-center justify-center'>
+          <div className='flex flex-col gap-4 w-full max-w-md'>
             {topics.map((topic) => {
               const priorityIndex = selectedTopicIds.indexOf(topic.id)
               const isSelected = priorityIndex !== -1
@@ -109,20 +109,18 @@ export default function SupportPage() {
                 <button
                   key={topic.id}
                   onClick={() => toggleTopic(topic.id)}
-                  className={`relative flex items-center justify-center py-4 rounded-xl border text-sm transition-all duration-200 ${
+                  className={`relative flex items-center justify-center py-4 px-4 pl-6 rounded-xl border secondary transition-all duration-200 ${
                     isSelected
                       ? 'bg-transparent text-gray-600 border-gray-200 shadow-xs'
                       : 'bg-transparent text-gray-600 border-gray-200 shadow-xs'
                   }`}
                 >
                   {isSelected && (
-                    <span className='absolute left-3 flex h-5 w-5 items-center justify-center rounded-full bg-gray-400 text-[12px] text-white'>
+                    <span className='absolute left-3 flex h-5 w-5 items-center justify-center rounded-full bg-stone-400 text-[12px] text-white'>
                       {priorityIndex + 1}
                     </span>
                   )}
-                  <span className={isSelected ? 'ml-4' : ''}>
-                    {topic.title.toLowerCase()}
-                  </span>
+                  <span>{topic.title.toLowerCase()}</span>
                 </button>
               )
             })}
@@ -130,14 +128,12 @@ export default function SupportPage() {
         </div>
       </div>
 
-      <div className='shrink-0 sticky bottom-0'>
-        <FixedButton
-          onClick={handleContinue}
-          disabled={selectedTopicIds.length !== 3}
-        >
-          continue
-        </FixedButton>
-      </div>
+      <FixedButton
+        onClick={handleContinue}
+        disabled={selectedTopicIds.length !== 3}
+      >
+        continue
+      </FixedButton>
     </div>
   )
 }

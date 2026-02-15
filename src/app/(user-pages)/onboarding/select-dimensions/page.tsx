@@ -100,52 +100,51 @@ export default function DimensionSelectPage() {
   if (isLoading)
     return (
       <div className='flex h-screen items-center justify-center'>
-        Loading...
+        loading...
       </div>
     )
 
   return (
     <div className='relative flex flex-col h-screen overflow-hidden'>
-      <div className='flex-shrink-0'>
+      <div className='shrink-0'>
         <PageLayout
           leftComponent={<BackButton />}
           title={
-            <div className='px-4 sm:px-6'>
-              <h1 className='title mb-2'>personalize your journey</h1>
-              <p className='secondary text-gray-500 text-sm sm:text-base'>
-                choose what feels most helpful for you
+            <div>
+              <h1>personalize your journey</h1>
+              <p className='secondary text-gray-500 mt-1'>
+                choose what resonates with you
                 <br />
-                you can always change them later
+                you can change anytime
               </p>
             </div>
           }
         />
       </div>
 
-      <div className='flex-1 overflow-y-auto overflow-x-hidden px-4 sm:px-6 pb-40'>
-        <div className='w-full max-w-md mx-auto space-y-2 py-4'>
-          {dimensionsWithUI.map((dim) => (
-            <DimensionCard
-              key={dim.id}
-              name={dim.name}
-              description={dim.description}
-              icon={dim.IconComponent}
-              isSelected={selectedIds.includes(dim.id)}
-              onSelect={() => toggleDimension(dim.id)}
-              color={dim.color}
-            />
-          ))}
+      <div className='flex-1 overflow-y-auto overflow-x-hidden min-h-0'>
+        <div className='min-h-full flex items-center'>
+          <div className='w-full max-w-md mx-auto pt-3 py-1'>
+            <div className='space-y-3 relative flex flex-col justify-center item-center'>
+              {dimensionsWithUI.map((dim) => (
+                <DimensionCard
+                  key={dim.id}
+                  name={dim.name}
+                  description={dim.description}
+                  icon={dim.IconComponent}
+                  isSelected={selectedIds.includes(dim.id)}
+                  onSelect={() => toggleDimension(dim.id)}
+                  color={dim.color}
+                />
+              ))}
+            </div>
+          </div>
         </div>
       </div>
 
-      <div className='flex-shrink-0 sticky bottom-0'>
-        <FixedButton
-          onClick={handleContinue}
-          disabled={selectedIds.length === 0}
-        >
-          begin your journey
-        </FixedButton>
-      </div>
+      <FixedButton onClick={handleContinue} disabled={selectedIds.length === 0}>
+        begin your journey
+      </FixedButton>
     </div>
   )
 }
